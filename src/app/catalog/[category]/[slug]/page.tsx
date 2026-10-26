@@ -19,6 +19,7 @@ import { naira } from '@/lib/booking'
 import { categoryLabels, specLabel, splitHighlights, getAppUrl, categoryHrefs } from '@/lib/utils'
 import { findSubcategory } from '@/lib/taxonomy'
 import { priceCaption } from '@/lib/listing-views'
+import { OG, listingPreviewText } from '@/lib/og'
 import { prisma } from '@/lib/prisma'
 import { MapPin, Check, MessageCircle } from 'lucide-react'
 import OpenConcierge from '@/components/concierge/OpenConcierge'
@@ -52,10 +53,23 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const listing = await prisma.listing.findFirst({ where: { slug, published: true } })
   if (!listing) return { title: 'Not Found' }
   const place = listing.location.split(',').map((x) => x.trim()).filter(Boolean).slice(0, 2).join(', ')
+  const preview = listingPreviewText({
+    title: listing.title,
+    priceDisplay: listing.priceDisplay,
+    price: listing.price ? Number(listing.price) : null,
+    location: listing.location,
+    description: listing.description,
+    mode: String(listing.mode),
+    priceNote: priceCaption(listing.category, listing.subcategory, String(listing.mode)).suffix,
+  })
   return pageMeta({
     title: listingTitle(listing),
     description: trimDescription(`${listing.description} Available through Lux Catalog${place ? ` in ${place}` : ''}.`, 155),
     path: `${categoryHrefs[listing.category] ?? '/catalog'}/${listing.slug}`,
+    // A listing shared on its own shows its own photo, its name, its price and place.
+    image: { path: OG.listing(listing.slug), alt: listing.title },
+    previewTitle: preview.title,
+    previewDescription: preview.description,
   })
 }
 

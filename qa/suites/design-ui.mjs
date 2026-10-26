@@ -106,7 +106,8 @@ for (const [vp, metrics] of [['phone', PHONE], ['desktop', DESKTOP]]) {
     check(`${tag}: the wordmark is "Lux Catalog" in Newsreader`, r.wordmark === 'Newsreader|Lux Catalog', r.wordmark)
     for (const pr of r.prices) {
       check(`${tag}: price "${pr.text}" uses tabular lining figures`, /tabular-nums/.test(pr.nums) && /lining-nums/.test(pr.nums), pr.nums)
-      check(`${tag}: its naira sign is small and light`, pr.curSize > 0 && pr.curSize <= pr.size * 0.7, pr)
+      // Words such as "Price on request" have no currency sign to size; every real figure does.
+      check(`${tag}: its naira sign is small and light`, !/^[₦$]/.test(pr.text) || (pr.curSize > 0 && pr.curSize <= pr.size * 0.7), pr)
     }
     if (p === '/' || p.includes(SALE)) check(`${tag}: prices are present`, p === '/' ? true : r.prices.length >= 1, r.prices.length)
     if (p === '/') motionHome[vp] = await ev('document.getAnimations().length')

@@ -1,10 +1,11 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ArrowUp, RotateCcw, X } from 'lucide-react'
-import { greeting, starters, type Starter } from '@/lib/lux-chat'
+import { compactAmount, greeting, starters, type BudgetPreset, type Starter } from '@/lib/lux-chat'
+import { formatNaira, parseAmount } from '@/lib/budget'
 import { whatsappLink } from '@/lib/contact'
 import { useSession } from '@/lib/auth-client'
 import Turnstile, { captchaHeaders } from '@/components/auth/Turnstile'
@@ -13,7 +14,8 @@ type Card = {
   slug: string; title: string; href: string; image: string | null; priceDisplay: string; priceNote: string
   availability: 'available' | 'unavailable' | 'unchecked'; reason: string; bookHref?: string
 }
-type Msg = { role: 'user' | 'assistant'; content: string; cards?: Card[]; chips?: Starter[]; handoff?: boolean }
+type BudgetControl = { kind: string; current?: number; presets: BudgetPreset[]; actions: { label: string; text: string }[] }
+type Msg = { role: 'user' | 'assistant'; content: string; cards?: Card[]; chips?: Starter[]; handoff?: boolean; budget?: BudgetControl }
 
 const KEY = 'lux-chat-v1'
 const ink = '#14130f'
@@ -93,7 +95,7 @@ export default function LuxChat({ onClose }: { onClose: () => void }) {
         })
         const d = await res.json().catch(() => ({}))
         if (!res.ok) throw new Error(d.error || 'Something went wrong. Please try again.')
-        setMsgs((m) => [...m, { role: 'assistant', content: d.reply, cards: d.cards, chips: d.chips, handoff: d.handoff }])
+        setMsgs((m) => [...m, { role: 'assistant', content: d.reply, cards: d.cards, chips: d.chips, handoff: d.handoff, budget: d.budget }])
       } catch (err) {
         setMsgs((m) => [...m, { role: 'assistant', content: (err as Error).message || 'Something went wrong. Please try again.', chips: starters() }])
       } finally {
@@ -105,6 +107,9 @@ export default function LuxChat({ onClose }: { onClose: () => void }) {
   )
 
   const last = msgs[msgs.length - 1]
+  // Only the newest answer carries a live budget row, so there is never more than one.
+  let budgetAt = -1
+  msgs.forEach((m, i) => { if (m.budget) budgetAt = i })
   // On a listing page, questions about that listing come first until the visitor says something.
   const activeChips = !touched && listingSlug ? chips : last?.role === 'assistant' ? last.chips ?? [] : msgs.length === 0 ? chips : []
 
@@ -163,6 +168,7 @@ export default function LuxChat({ onClose }: { onClose: () => void }) {
                   ))}
                 </ul>
               )}
+              {m.budget && i === budgetAt && <BudgetRow control={m.budget} busy={busy} onSend={(t) => void send(t)} />}
               {m.handoff && i === msgs.length - 1 && <Handoff msgs={msgs} onDone={(t) => setMsgs((x) => [...x, { role: 'assistant', content: t, chips: starters() }])} />}
             </div>
           ))}
@@ -336,5 +342,66 @@ function Handoff({ msgs, onDone }: { msgs: Msg[]; onDone: (thanks: string) => vo
         {busy ? 'Sending…' : 'Send to the team'}
       </button>
     </form>
+  )
+}
+
+// The budget, always at hand under the results: what is in force, quick amounts,
+// cheaper / a bit more / any budget, and a box for any amount.
+function BudgetRow({ control, busy, onSend }: { control: BudgetControl; busy: boolean; onSend: (text: string) => void }) {
+  const uid = useId()
+  const [text, setText] = useState('')
+  const [error, setError] = useState<string | null>(null)
+
+  function set(e: React.FormEvent) {
+    e.preventDefault()
+    const v = parseAmount(text)
+    if (v === null) {
+      setError(/[$€£]|usd|dollar/i.test(text) ? 'We price in naira. Please give the amount in ₦, for example 500k.' : 'That amount does not look right. Try something like 500k or 2b.')
+      return
+    }
+    setError(null)
+    setText('')
+    onSend(`under ${compactAmount(v)}`)
+  }
+
+  const pill = { border: `1px solid ${ink}`, color: ink, background: 'transparent' }
+  return (
+    <div data-lux-budget className="space-y-2 p-3" style={{ background: '#fbf9f4', border: `1px solid ${rule}` }}>
+      <p data-lux-budget-current className="text-xs tracking-[0.12em] uppercase" style={{ color: stone }}>
+        {control.current ? `Budget: up to ${formatNaira(control.current)}` : 'No budget set'}
+      </p>
+      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        {control.presets.map((p) => (
+          <button key={p.text} type="button" data-lux-budget-chip disabled={busy} onClick={() => onSend(p.text)} className="shrink-0 min-h-11 px-3 text-xs whitespace-nowrap disabled:opacity-60" style={pill}>
+            {p.label}
+          </button>
+        ))}
+      </div>
+      {control.actions.length > 0 && (
+        <div className="flex gap-2 flex-wrap">
+          {control.actions.map((a) => (
+            <button key={a.label} type="button" data-lux-budget-action disabled={busy} onClick={() => onSend(a.text)} className="min-h-11 px-3 text-xs tracking-[0.1em] uppercase disabled:opacity-60" style={{ background: ink, color: '#f4f0e8' }}>
+              {a.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <form onSubmit={set} className="flex items-end gap-2" noValidate>
+        <div className="flex-1">
+          <label htmlFor={`${uid}-amt`} className="block text-[11px] tracking-[0.12em] uppercase mb-1" style={{ color: stone }}>
+            Or type an amount (₦)
+          </label>
+          <input id={`${uid}-amt`} data-lux-budget-input value={text} onChange={(e) => setText(e.target.value)} autoComplete="off" placeholder="e.g. 500k or 2b" className="w-full h-11 px-3 text-base" style={{ background: '#f4f0e8', border: `1px solid ${rule}`, color: ink }} />
+        </div>
+        <button type="submit" data-lux-budget-set disabled={busy} className="min-h-11 px-4 text-xs tracking-[0.12em] uppercase disabled:opacity-60" style={{ background: ink, color: '#f4f0e8' }}>
+          Set
+        </button>
+      </form>
+      {error && (
+        <p data-lux-budget-error role="alert" className="text-xs" style={{ color: '#8a3b2e' }}>
+          {error}
+        </p>
+      )}
+    </div>
   )
 }

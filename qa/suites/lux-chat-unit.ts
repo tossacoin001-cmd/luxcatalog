@@ -1,7 +1,7 @@
 // Lux, the chat: the pure rules (greeting by the visitor's hour, tappable
 // questions, reading a plain-language message). Written before the build,
 // 2026-10-22. Run: npx tsx qa/suites/lux-chat-unit.ts
-import { greeting, starters, readMessage, bandKeyFor, mergeReads, nudgeText } from '../../src/lib/lux-chat'
+import { greeting, starters, readMessage, bandKeyFor, mergeReads, nudgeText, budgetPresets, compactAmount } from '../../src/lib/lux-chat'
 
 let pass = 0, fail = 0
 const check = (n: string, ok: boolean, x: unknown = '') => (ok ? (pass++, console.log(`  PASS ${n}`)) : (fail++, console.log(`  FAIL ${n} ${typeof x === 'string' ? x : JSON.stringify(x)}`)))
@@ -116,6 +116,35 @@ m = rd('hello', 'thanks')
 check('greetings do not invent a request', !m.kind && m.thanks, m)
 check('only the latest message decides what is being asked now', rd('how do I pay?', 'a villa to buy').asks.length === 0)
 check('an empty conversation does not crash', (() => { try { mergeReads([]); return true } catch { return false } })())
+
+console.log('9. Changing the budget in the middle of a search')
+check('"any budget" and its cousins clear the budget', ['any budget', 'no budget', 'no limit', 'budget does not matter', 'remove the budget', 'without a budget'].every((t) => readMessage(t, THU).clearBudget === true))
+check('a normal message does not clear it', !readMessage('a villa under 500m', THU).clearBudget)
+check('"cheaper" and its cousins mean lower', ['cheaper', 'something less expensive', 'a lower budget', 'more affordable please'].every((t) => readMessage(t, THU).budgetShift === 'down'))
+check('"a bit more" and its cousins mean higher', ['a bit more', 'a higher budget', 'I can stretch', 'something more expensive', 'increase my budget'].every((t) => readMessage(t, THU).budgetShift === 'up'))
+check('"change my budget" with no figure is a request to choose one', ['let me change my budget', 'I want to adjust my budget', 'different budget'].every((t) => readMessage(t, THU).wantsBudgetChange === true))
+check('"change my budget to 300m" is a figure, not a request to choose', readMessage('change my budget to 300m', THU).budget === 300_000_000 && !readMessage('change my budget to 300m', THU).wantsBudgetChange)
+let b = rd('I want to buy a villa', 'under 500m', 'any budget')
+check('clearing removes the earlier budget and keeps the kind', b.kind === 'home_buy' && b.budget === undefined, b)
+b = rd('I want to buy a villa', 'under 500m', 'cheaper')
+check('cheaper lowers the budget by about 30% to a tidy figure', b.budget === 350_000_000, b)
+b = rd('I want to buy a villa', 'under 500m', 'a bit more')
+check('a bit more raises it by about 30% to a tidy figure', b.budget === 650_000_000, b)
+b = rd('a shortlet 21 Nov to 24 Nov', 'under 250k a night', 'cheaper', 'cheaper')
+check('twice cheaper goes lower again (250k, then 180k, then 130k) and the dates stay', b.budget === 130_000 && b.start === '2026-11-21', b)
+b = rd('I want to buy a villa', 'cheaper')
+check('"cheaper" with no budget yet changes nothing (it cannot guess)', b.budget === undefined && b.kind === 'home_buy', b)
+b = rd('I want to buy a villa', 'under 500m', 'any budget', 'under 800m')
+check('a budget can be set again after clearing', b.budget === 800_000_000, b)
+b = rd('I want to buy a villa', 'under 500m', 'actually I want to buy a Ferrari')
+check('changing what is wanted still starts afresh', b.kind === 'car_buy' && b.budget === undefined, b)
+check('the tidy rounding keeps two significant figures', (() => { const x = rd('I want to buy a villa', 'under 480m', 'cheaper').budget; return x === 340_000_000 })())
+const presets = budgetPresets('home_buy')
+check('presets for buying a home rise and read "Under ₦…"', presets.length >= 3 && presets.every((p, i) => /^Under ₦/.test(p.label) && (i === 0 || p.amount > presets[i - 1].amount)), presets)
+check('each preset carries the sentence that is sent', presets.every((p) => /^under \d/.test(p.text) && readMessage(p.text, THU).budget === p.amount), presets)
+check('nightly stays have smaller presets than buying', budgetPresets('stay')[0].amount < presets[0].amount)
+check('a kind with no price bands has no presets', budgetPresets('experience').length === 0)
+check('"₦" amounts of every size are read back from what we send', [250_000, 5_000_000, 1_500_000_000].every((n) => readMessage(`under ${compactAmount(n)}`, THU).budget === n))
 
 console.log('8. The one-line hello next to the icon')
 check('morning, afternoon, evening', nudgeText(9) === 'Good morning. Need a hand?' && nudgeText(14) === 'Good afternoon. Need a hand?' && nudgeText(19) === 'Good evening. Need a hand?', [nudgeText(9), nudgeText(14), nudgeText(19)])

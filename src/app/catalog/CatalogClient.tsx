@@ -1,11 +1,13 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect, useCallback } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Search, SlidersHorizontal, X } from 'lucide-react'
 import AssetCard from '@/components/AssetCard'
 import { EASE_OUT_EXPO } from '@/components/motion/Reveal'
 import { categoryHrefs, categoryLabels } from '@/lib/utils'
+import BudgetFilter from '@/components/BudgetFilter'
+import { budgetFromSearch, budgetToSearch, inBudget, formatNaira, type Budget } from '@/lib/budget'
 
 interface Listing {
   id: string
@@ -48,6 +50,23 @@ export default function CatalogClient({ listings: allListings }: { listings: Lis
   const [status, setStatus] = useState('all')
   const [sort, setSort] = useState('featured')
   const [showFilters, setShowFilters] = useState(false)
+  const [budget, setBudgetState] = useState<Budget>({})
+  const budgetOn = budget.min !== undefined || budget.max !== undefined
+
+  // A budget in the address (a shared link, a reload) is applied once the page is up.
+  useEffect(() => {
+    setBudgetState(budgetFromSearch(window.location.search))
+  }, [])
+
+  // Changing the budget updates the address too, without adding history entries.
+  const setBudget = useCallback((b: Budget) => {
+    setBudgetState(b)
+    const url = new URL(window.location.href)
+    url.searchParams.delete('min')
+    url.searchParams.delete('max')
+    for (const [k, v] of new URLSearchParams(budgetToSearch(b))) url.searchParams.set(k, v)
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash)
+  }, [])
 
   const filtered = useMemo(() => {
     let list = [...allListings]
@@ -65,13 +84,28 @@ export default function CatalogClient({ listings: allListings }: { listings: Lis
 
     if (category !== 'all') list = list.filter((l) => l.category === category)
     if (status !== 'all') list = list.filter((l) => l.status === status)
+    if (budgetOn) list = list.filter((l) => inBudget(l.price, budget.min, budget.max))
 
     if (sort === 'featured') list = [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0))
     if (sort === 'price_asc') list = [...list].sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity))
     if (sort === 'price_desc') list = [...list].sort((a, b) => (b.price ?? 0) - (a.price ?? 0))
 
     return list
-  }, [search, category, status, sort, allListings])
+  }, [search, category, status, sort, allListings, budgetOn, budget.min, budget.max])
+
+  // Listings with no figure cannot be compared with a budget; say how many are hidden.
+  const hiddenNoPrice = useMemo(() => {
+    if (!budgetOn) return 0
+    let list = allListings.filter((l) => l.price === null)
+    if (search.trim()) {
+      const q = search.toLowerCase()
+      list = list.filter((l) => l.title.toLowerCase().includes(q) || l.location.toLowerCase().includes(q) || l.country.toLowerCase().includes(q) || categoryLabels[l.category]?.toLowerCase().includes(q))
+    }
+    if (category !== 'all') list = list.filter((l) => l.category === category)
+    if (status !== 'all') list = list.filter((l) => l.status === status)
+    return list.length
+  }, [allListings, budgetOn, search, category, status])
+
 
   return (
     <div className="max-w-7xl mx-auto px-5 md:px-12 py-10">
@@ -135,7 +169,7 @@ export default function CatalogClient({ listings: allListings }: { listings: Lis
             }}
           >
             <SlidersHorizontal size={13} />
-            {status !== 'all' ? 'Filters (1)' : 'Filters'}
+            {(status !== 'all' ? 1 : 0) + (budgetOn ? 1 : 0) > 0 ? `Filters (${(status !== 'all' ? 1 : 0) + (budgetOn ? 1 : 0)})` : 'Filters'}
           </button>
         </div>
       </div>
@@ -192,6 +226,8 @@ export default function CatalogClient({ listings: allListings }: { listings: Lis
             </div>
           </div>
 
+          <BudgetFilter budget={budget} onChange={setBudget} hiddenNoPrice={hiddenNoPrice} />
+
           {/* Status filter */}
           <div className="mb-8">
             <p
@@ -220,9 +256,9 @@ export default function CatalogClient({ listings: allListings }: { listings: Lis
           </div>
 
           {/* Reset */}
-          {(category !== 'all' || status !== 'all' || search) && (
+          {(category !== 'all' || status !== 'all' || search || budgetOn) && (
             <button
-              onClick={() => { setCategory('all'); setStatus('all'); setSearch('') }}
+              onClick={() => { setCategory('all'); setStatus('all'); setSearch(''); setBudget({}) }}
               className="min-h-11 text-xs tracking-wider underline"
               style={{ color: '#5e584c', fontFamily: 'var(--font-inter)' }}
             >
@@ -239,7 +275,7 @@ export default function CatalogClient({ listings: allListings }: { listings: Lis
             className="text-xs tracking-wider mb-6"
             style={{ color: '#5e584c', fontFamily: 'var(--font-inter)' }}
           >
-            {filtered.length} asset{filtered.length !== 1 ? 's' : ''} found
+            {filtered.length} asset{filtered.length !== 1 ? 's' : ''} found{budgetOn ? ` · budget ${budget.min !== undefined && budget.max !== undefined ? `${formatNaira(budget.min)} to ${formatNaira(budget.max)}` : budget.max !== undefined ? `up to ${formatNaira(budget.max)}` : `from ${formatNaira(budget.min!)}`}` : ''}
           </p>
 
           {filtered.length === 0 ? (
@@ -248,7 +284,7 @@ export default function CatalogClient({ listings: allListings }: { listings: Lis
                 No assets match your criteria
               </p>
               <p className="text-sm" style={{ color: '#5e584c', fontFamily: 'var(--font-inter)' }}>
-                Try broadening your search or clearing filters.
+                {budgetOn ? 'Nothing fits that budget. Try a higher budget, or clear it to see everything.' : 'Try broadening your search or clearing filters.'}
               </p>
             </div>
           ) : (

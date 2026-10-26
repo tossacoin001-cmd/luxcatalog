@@ -41,7 +41,7 @@ await q('drop schema if exists bk_copy cascade'); await q('create schema bk_copy
 for (const t of tables) await q(`create table bk_copy."${t}" (like public."${t}" including all)`)
 const r1 = await restore({ url: DB, dir, schema: 'bk_copy' })
 check('the restore reports every table and row', r1.tables >= 30 && r1.rows === Object.values(m.tables).reduce((n, t) => n + (t.rows ?? 0), 0), r1)
-check('the copy equals the original, table by table, row by row', (await Promise.all(tables.map(async (t) => { const a = (await q(`select coalesce(md5(string_agg(j,'' order by j)),md5('')) s from (select row_to_json(x)::text j from public."${t}" x) y`))[0].s; const b = (await q(`select coalesce(md5(string_agg(j,'' order by j)),md5('')) s from (select row_to_json(x)::text j from bk_copy."${t}" x) y`))[0].s; return a === b }))).every(Boolean))
+check('the copy equals the backup, table by table, row by row (checked again here, independently of the tool)', (await Promise.all(tables.map(async (t) => { if (m.tables[t]?.missing) return true; const got = (await q(`select coalesce(md5(string_agg(j,'' order by j)),md5('')) s from (select row_to_json(x)::text j from bk_copy."${t}" x) y`))[0].s; return got === m.tables[t].md5 }))).every(Boolean))
 check('the awkward listing came back exactly', (await q(`select a.title = b.title and a.description = b.description and a.images = b.images and a.features = b.features and a.price = b.price and a.specs::text = b.specs::text ok from public."Listing" a join bk_copy."Listing" b on a.id = b.id where a.slug=$1`, [slug]))[0]?.ok === true)
 
 console.log('3. It refuses to overwrite')
@@ -81,6 +81,12 @@ check('restore with a failing connection also hides it', o.status === 1 && !(o.s
 o = run('scripts/db-backup.mjs', { BACKUP_DATABASE_URL: DB, BACKUP_DIR: join(work, 'cli2') })
 check('the real command line works end to end and prints no connection string', o.status === 0 && /Backup written/.test(o.stdout) && !/postgres:\/\//.test(o.stdout + o.stderr), o.stdout.slice(-200) + o.stderr)
 check('backups are written under their own folder with the time in the name', readdirSync(join(work, 'cli2')).length === 1)
+// The connection string can live in a private, git-ignored file instead of a terminal or a chat.
+writeFileSync('.env.backup.local', `# private\nBACKUP_DATABASE_URL="${DB}"\n`)
+o = run('scripts/db-backup.mjs', { BACKUP_DATABASE_URL: '', BACKUP_DIR: join(work, 'cli3') })
+rmSync('.env.backup.local', { force: true })
+check('the private file .env.backup.local is used when no variable is set, and the string is still never printed', o.status === 0 && /Backup written/.test(o.stdout) && !/postgres:\/\//.test(o.stdout + o.stderr), o.stdout.slice(-200) + o.stderr)
+check('that private file is ignored by git (it can never be committed by mistake)', spawnSync('git', ['check-ignore', '.env.backup.local'], { encoding: 'utf8' }).status === 0)
 
 for (const s of ['bk_copy', 'bk_missing', 'bk_bad', 'bk_fk']) await q(`drop schema if exists ${s} cascade`)
 await q(`delete from "Listing" where slug=$1`, [slug])

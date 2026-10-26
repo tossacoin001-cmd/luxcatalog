@@ -1,7 +1,8 @@
 import { prisma } from '@/lib/prisma'
 import { DATED_KINDS, KINDS, kindMatchesListing, type KindKey, type Need } from '@/lib/discover-brief'
 import { answerBriefData, listingAvailability } from '@/lib/discover-brief-server'
-import { mergeReads, readMessage, starters, type Read, type Starter } from '@/lib/lux-chat'
+import { budgetPresets, mergeReads, readMessage, starters, type BudgetPreset, type Read, type Starter } from '@/lib/lux-chat'
+import { formatNaira } from '@/lib/budget'
 import { KNOWLEDGE } from '@/lib/lux-knowledge'
 
 // Lux answers from real listings only. Our own rules read the message and pick
@@ -12,7 +13,22 @@ export type LuxCard = {
   slug: string; title: string; href: string; image: string | null; priceDisplay: string; priceNote: string
   availability: 'available' | 'unavailable' | 'unchecked'; reason: string; bookHref?: string
 }
-export type LuxReply = { reply: string; cards: LuxCard[]; chips: Starter[]; handoff?: boolean; engine: 'lux' }
+// The customer's budget, shown under the results so it can be changed in one
+// tap: the amount in force, quick amounts for this kind of thing, and (once a
+// budget is set) cheaper, a bit more, or no budget at all.
+export type BudgetControl = { kind: KindKey; current?: number; presets: BudgetPreset[]; actions: { label: string; text: string }[] }
+export type LuxReply = { reply: string; cards: LuxCard[]; chips: Starter[]; handoff?: boolean; budget?: BudgetControl; engine: 'lux' }
+
+function budgetControl(kind: KindKey, current?: number): BudgetControl | undefined {
+  const presets = budgetPresets(kind)
+  if (!presets.length) return undefined
+  return {
+    kind,
+    ...(current ? { current } : {}),
+    presets,
+    actions: current ? [{ label: 'Cheaper', text: 'cheaper' }, { label: 'A bit more', text: 'a bit more' }, { label: 'Any budget', text: 'any budget' }] : [],
+  }
+}
 
 const lagosToday = () => new Date(Date.now() + 3_600_000).toISOString().slice(0, 10)
 const pretty = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
@@ -100,15 +116,20 @@ export async function luxAnswer(messages: LuxMessage[], listingSlug?: string): P
     ])
   }
 
+  // "Change my budget" with no figure: ask, and put the choices in front of them.
+  if (last.wantsBudgetChange) {
+    return reply(`Of course. What budget would you like for ${meta.noun}? Choose one below, or type an amount.`, FOLLOW_UPS.slice(1), [], { budget: budgetControl(kind, m.budget) })
+  }
+
   const need = toNeed(m)!
   const data = await answerBriefData({ needs: [need], location: m.locations }, { maxPrice: m.budget })
   const group = data.groups[0]
   const cards = cardsFrom(group?.matches ?? [])
 
   if (!cards.length) {
-    const why = m.budget ? ' within that budget' : ''
+    const why = m.budget ? ` within ${formatNaira(m.budget)}` : ''
     const missing = group?.missing?.length ? ` (${group.missing.join(', ')})` : ''
-    return reply(`I don’t have ${meta.noun}${why} right now${missing}. I can ask the team to source it for you, or you can change the budget.`, FOLLOW_UPS)
+    return reply(`I don’t have ${meta.noun}${why} right now${missing}. I can ask the team to source it for you, or you can change the budget below.`, FOLLOW_UPS, [], { budget: budgetControl(kind, m.budget) })
   }
 
   const dated = !!(need.start && need.end)
@@ -117,8 +138,8 @@ export async function luxAnswer(messages: LuxMessage[], listingSlug?: string): P
     ? free
       ? `Here ${cards.length === 1 ? 'is' : 'are'} ${cards.length} ${meta.label.toLowerCase()} for ${pretty(need.start!)} to ${pretty(need.end!)}; ${free === cards.length ? 'all' : free} free on those dates.`
       : `Nothing I can confirm as free for ${pretty(need.start!)} to ${pretty(need.end!)}. These are the closest; a specialist can look further.`
-    : `Here ${cards.length === 1 ? 'is' : 'are'} ${cards.length} ${meta.label.toLowerCase()} I found${m.budget ? ' within your budget' : ''}.${DATED_KINDS.includes(kind) ? ' Tell me your dates and I’ll check they are free.' : ''}`
-  return reply(lead, FOLLOW_UPS, cards)
+    : `Here ${cards.length === 1 ? 'is' : 'are'} ${cards.length} ${meta.label.toLowerCase()} I found${m.budget ? ` within your budget of up to ${formatNaira(m.budget)}` : last.clearBudget ? ' with no budget limit' : ''}.${DATED_KINDS.includes(kind) ? ' Tell me your dates and I’ll check they are free.' : ''}`
+  return reply(lead, FOLLOW_UPS, cards, { budget: budgetControl(kind, m.budget) })
 }
 
 function cardsFrom(matches: { slug: string; title: string; priceDisplay: string; priceNote: string; image: string | null; reason: string; availability: 'available' | 'unavailable' | 'unchecked'; href: string }[]): LuxCard[] {

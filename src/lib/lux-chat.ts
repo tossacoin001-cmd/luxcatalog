@@ -5,6 +5,7 @@
 // elsewhere, so this can only ever narrow a search, never invent an item.
 import { AREAS } from '@/lib/discover'
 import { bandsFor, type KindKey } from '@/lib/discover-brief'
+import { formatNaira } from '@/lib/budget'
 
 const MAX_INPUT = 600
 
@@ -58,6 +59,10 @@ export type Read = {
   services?: string[]
   budget?: number
   usdOnly?: boolean
+  // Changing a budget mid-search: remove it, nudge it, or ask to pick a new one.
+  clearBudget?: boolean
+  budgetShift?: 'up' | 'down'
+  wantsBudgetChange?: boolean
   bedrooms?: number
   guests?: number
   nights?: number
@@ -248,6 +253,10 @@ export function readMessage(input: unknown, today: string): Read {
   const b = readBudget(t)
   if (b.budget !== undefined) out.budget = b.budget
   if (b.usdOnly) out.usdOnly = true
+  if (/\b(any budget|no budget|no limit|no upper limit|budget (does not|doesn't|doesnt|is not|isn't) (matter|an issue)|(remove|drop|clear|ignore) (the |my )?budget|without (a |any )?budget)\b/.test(t)) out.clearBudget = true
+  else if (/\b(cheaper|less expensive|less costly|more affordable|(lower|smaller|reduce|decrease) (the |my )?(budget|price))\b/.test(t)) out.budgetShift = 'down'
+  else if (/\b(a bit more|bit higher|more expensive|stretch|(higher|bigger|increase|raise|up) (the |my )?(budget|price))\b/.test(t)) out.budgetShift = 'up'
+  else if (b.budget === undefined && /\b(change|adjust|set|edit|update|different|new|pick)\b[^.]{0,24}\bbudget\b/.test(t)) out.wantsBudgetChange = true
 
   const areas = AREA_WORDS.filter(([, re]) => re.test(` ${t} `)).map(([k]) => k)
   if (areas.length) out.locations = areas
@@ -291,7 +300,11 @@ export function mergeReads(reads: Read[]): Read {
     }
     // New dates replace old ones as a pair.
     if (r.start && !r.end) delete out.end
+    // A budget that is cleared or nudged in a later message (never invented from nothing).
+    if (r.clearBudget && r.budget === undefined) delete out.budget
+    if (r.budgetShift && r.budget === undefined && out.budget) out.budget = shiftBudget(out.budget, r.budgetShift)
   }
+  if (latest?.wantsBudgetChange) out.wantsBudgetChange = true
   if (out.start && !out.end && out.nights) {
     out.end = new Date(Date.parse(`${out.start}T00:00:00Z`) + out.nights * 86_400_000).toISOString().slice(0, 10)
   }
@@ -303,4 +316,29 @@ export function mergeReads(reads: Read[]): Read {
 export function nudgeText(hour: number): string {
   const head = greeting(hour).split(/(?<=[.?])\s/)[0]
   return `${head} Need a hand?`
+}
+
+// ---- Budget helpers ------------------------------------------------------------
+
+// A figure the way people write it: 500m, 250k, 1.5b (or full digits if untidy).
+export function compactAmount(n: number): string {
+  const f = formatNaira(n)
+  return /[kmb]$/.test(f) ? f.slice(1) : String(Math.round(n))
+}
+
+// "A bit more" and "cheaper": about 30% either way, kept to two significant
+// figures so the number stays tidy (500m becomes 650m or 350m).
+export function shiftBudget(amount: number, dir: 'up' | 'down'): number {
+  const raw = amount * (dir === 'up' ? 1.3 : 0.7)
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)) - 1)
+  return Math.round(Math.round(raw / mag) * mag)
+}
+
+export type BudgetPreset = { label: string; text: string; amount: number }
+
+// Quick amounts for a kind, taken from the same budget ladder Discover uses.
+export function budgetPresets(kind: KindKey): BudgetPreset[] {
+  return bandsFor(kind)
+    .filter((b) => b.key !== 'any' && Number.isFinite(b.max))
+    .map((b) => ({ label: `Under ${formatNaira(b.max)}`, text: `under ${compactAmount(b.max)}`, amount: b.max }))
 }

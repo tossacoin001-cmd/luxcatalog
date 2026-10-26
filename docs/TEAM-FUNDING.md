@@ -1,6 +1,6 @@
 # Team rewards: where the money comes from, and how trust is protected
 
-Written 2026-10-24, after the Founder's answers on `docs/TEAM-PROGRAM.md`. Decided: **no withdrawable tokens (D7 yes)**; everyone sees their own rank, the top five and "most improved", only the Founder sees everyone (D10 yes). The rates below are proposals until the Founder confirms D8.
+Written 2026-10-24, after the Founder's answers on `docs/TEAM-PROGRAM.md`. Decided: **no withdrawable tokens (D7 yes)**; the commission rates in section 8 (D8 confirmed); everyone sees their own rank, the top five and "most improved", only the Founder sees everyone (D10 yes). The accountant's questions are in `docs/ACCOUNTANT-QUESTIONS.md`.
 
 ## 1. The rule that protects everyone
 
@@ -80,7 +80,7 @@ When a business pays someone a commission, Nigerian tax rules can require the bu
 ## 8. Decisions
 
 - D7 no tokens: **yes (Founder, 2026-10-24).**
-- D8 rates (proposed, only for stays, hire, cruises and services): 10% of net fee for a client or partner you brought (12 months); 15% for an enquiry you personally close (one booking); a fixed bonus for a teammate who completes a first paid booking. Rentals and sales: no percentage, a fixed fee agreed per deal with legal advice.
+- D8 rates: **confirmed by the Founder 2026-10-24** ("looks good"), only for stays, hire, cruises and services: 10% of net fee for a client or partner you brought (12 months); 15% for an enquiry you personally close (one booking); a fixed bonus for a teammate who completes a first paid booking. Rentals and sales: no percentage, a fixed fee agreed per deal with legal advice.
 - D9 monthly pool: only once there is revenue.
 - D10 scoreboard: **yes (Founder, 2026-10-24).**
 - D11 tax: explained above; one accountant visit before the first payout.

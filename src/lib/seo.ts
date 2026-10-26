@@ -114,7 +114,7 @@ export function organizationLd(base: string, opts: { sameAs?: string[]; email?: 
     '@id': `${root}/#organization`,
     name: SITE.name,
     url: root,
-    logo: `${root}/icon`,
+    logo: `${root}/icons/icon-512.png`,
     description: homeDescription(),
     areaServed: { '@type': 'Country', name: SITE.country },
     address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressCountry: 'NG' },

@@ -10,6 +10,12 @@ const PROTECTED_PREFIXES = ['/admin', '/dashboard', '/saved', '/account']
 
 export function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl
+  // A web address with a broken % sequence (a typo, a probe) is a plain 400, never a server error.
+  try {
+    decodeURIComponent(pathname)
+  } catch {
+    return new NextResponse('Bad request', { status: 400 })
+  }
   if (!PROTECTED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
     return NextResponse.next()
   }
@@ -22,5 +28,6 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/dashboard/:path*', '/saved/:path*', '/account/:path*'],
+  // Pages and picture routes only: the API is left alone (uploads must not pass through here).
+  matcher: ['/((?!api/|_next/static|_next/image|favicon.ico|icons/|icon.svg|apple-icon.png).*)'],
 }

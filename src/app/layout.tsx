@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Newsreader, Hanken_Grotesk } from 'next/font/google'
 import { Toaster } from 'sonner'
 import CurrencyProvider from '@/components/CurrencyProvider'
@@ -39,12 +39,12 @@ export const metadata: Metadata = {
   },
 }
 
+// The colour of the phone's address bar: the page's own ivory.
+export const viewport: Viewport = { themeColor: '#f4f0e8' }
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${newsreader.variable} ${hanken.variable}`} suppressHydrationWarning>
-      <head>
-        <link rel="icon" href="/logo.svg" type="image/svg+xml" />
-      </head>
       <body className="min-h-screen" style={{ fontFamily: 'var(--font-inter)' }}>
         <MotionProvider>
           <CurrencyProvider>

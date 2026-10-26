@@ -95,9 +95,9 @@ for (const p of ['/', '/catalog', '/catalog/real-estate', LISTING[0]]) {
   check(`${p}: twitter card is the large-image kind with an image`, meta(h, 'twitter:card') === 'summary_large_image' && !!meta(h, 'twitter:image'), meta(h, 'twitter:card'))
   check(`${p}: og and twitter titles agree`, meta(h, 'og:title', 'property') === meta(h, 'twitter:title'))
 }
-const og = await get('/opengraph-image')
-check('the shared preview image loads as a PNG of a sensible size', og.status === 200 && /image\/png/.test(og.headers.get('content-type') ?? '') && og.buf.length > 4000 && og.buf.length < 600000, `${og.status} ${og.headers.get('content-type')} ${og.buf.length}`)
-check('it is 1200 by 630 (the size every platform expects)', og.buf.length > 24 && og.buf.readUInt32BE(16) === 1200 && og.buf.readUInt32BE(20) === 630, og.buf.length > 24 ? [og.buf.readUInt32BE(16), og.buf.readUInt32BE(20)] : 'short')
+const og = await get('/og/home')
+check('the shared preview image loads as a JPEG photo of a sensible size', og.status === 200 && /image\/jpeg/.test(og.headers.get('content-type') ?? '') && og.buf.length > 20000 && og.buf.length <= 300000, `${og.status} ${og.headers.get('content-type')} ${og.buf.length}`)
+check('it is 1200 by 630 (the size every platform expects)', og.buf.length > 2 && (() => { let i = 2; while (i < og.buf.length) { if (og.buf[i] !== 0xff) return false; const m = og.buf[i + 1]; const len = og.buf.readUInt16BE(i + 2); if (m >= 0xc0 && m <= 0xc3) return og.buf.readUInt16BE(i + 7) === 1200 && og.buf.readUInt16BE(i + 5) === 630; i += 2 + len } return false })())
 const og2 = meta(pages['/'].text, 'og:image', 'property')
 check('the address in the page serves that same image', og2 && (await get(new URL(og2).pathname)).status === 200)
 
@@ -185,7 +185,7 @@ check('it has name, short name, start address, display and colours', mj?.name &&
 check('its name is the brand', /Lux Catalog/.test(mj?.name ?? ''))
 check('every icon it lists loads as an image', await (async () => { for (const i of mj?.icons ?? []) { const r = await get(new URL(i.src, BASE).pathname); if (r.status !== 200 || !/image/.test(r.headers.get('content-type') ?? '')) return [i.src, r.status] } return (mj?.icons ?? []).length >= 2 })())
 check('the page links to the manifest and an icon', /rel="manifest"/.test(head(pages['/'].text)) && /rel="icon"/.test(head(pages['/'].text)))
-check('there is an Apple touch icon', (await get('/apple-icon')).status === 200)
+check('there is an Apple touch icon, and it loads', await (async () => { const m = head(pages['/'].text).match(/<link[^>]*rel="apple-touch-icon"[^>]*href="([^"]*)"/); return !!m && (await get(new URL(m[1], BASE).pathname)).status === 200 })())
 check('favicon.ico still loads', (await get('/favicon.ico')).status === 200)
 
 console.log('12. Verification codes appear only when set')

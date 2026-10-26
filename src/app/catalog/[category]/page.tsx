@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { categoryTitle, categoryDescription, breadcrumbLd } from '@/lib/seo'
 import { pageMeta } from '@/lib/seo-metadata'
+import { OG } from '@/lib/og'
 import JsonLd from '@/components/JsonLd'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const { category } = await params
   const key = categorySlugMap[category]
   if (!key) return { title: 'Not Found' }
-  return pageMeta({ title: categoryTitle(key), description: categoryDescription(key), path: `/catalog/${category}` })
+  return pageMeta({ title: categoryTitle(key), description: categoryDescription(key), path: `/catalog/${category}`, image: { path: OG.category(category), alt: `${categoryLabels[key]} on Lux Catalog` } })
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {

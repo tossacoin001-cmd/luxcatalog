@@ -11,6 +11,18 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import pg from 'pg'
 
+// Optional: read BACKUP_DATABASE_URL / RESTORE_DATABASE_URL from a private file
+// (.env.backup.local, ignored by git) so the string never has to be typed into
+// a terminal history or a chat. One line per setting: NAME=value
+import { existsSync as _exists, readFileSync as _read } from 'node:fs'
+function loadPrivateEnv(file = '.env.backup.local') {
+  if (!_exists(file)) return
+  for (const line of _read(file, 'utf8').split(/\r?\n/)) {
+    const m = /^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/.exec(line)
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '')
+  }
+}
+
 export function tablesFromSchema(schemaText) {
   // Prisma model name = table name unless @@map("other") is given.
   const out = []
@@ -50,6 +62,7 @@ export async function backup({ url, outDir, schemaPath = 'prisma/schema.prisma',
 }
 
 if (import.meta.url === `file:///${process.argv[1]?.replace(/\\/g, '/')}` || process.argv[1]?.endsWith('db-backup.mjs')) {
+  loadPrivateEnv()
   const url = process.env.BACKUP_DATABASE_URL
   if (!url) {
     console.error('Set BACKUP_DATABASE_URL to the database connection string first (it is never printed).')

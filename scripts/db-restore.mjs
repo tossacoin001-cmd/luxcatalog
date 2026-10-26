@@ -11,6 +11,18 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import pg from 'pg'
 
+// Optional: read BACKUP_DATABASE_URL / RESTORE_DATABASE_URL from a private file
+// (.env.backup.local, ignored by git) so the string never has to be typed into
+// a terminal history or a chat. One line per setting: NAME=value
+import { existsSync as _exists, readFileSync as _read } from 'node:fs'
+function loadPrivateEnv(file = '.env.backup.local') {
+  if (!_exists(file)) return
+  for (const line of _read(file, 'utf8').split(/\r?\n/)) {
+    const m = /^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/.exec(line)
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '')
+  }
+}
+
 const q = (name) => `"${name.replace(/"/g, '""')}"`
 const BATCH = 200
 
@@ -83,6 +95,7 @@ export async function restore({ url, dir, schema = 'public', log = () => {} }) {
 }
 
 if (process.argv[1]?.endsWith('db-restore.mjs')) {
+  loadPrivateEnv()
   const url = process.env.RESTORE_DATABASE_URL
   const dir = process.argv[2] && resolve(process.argv[2])
   if (!url || !dir) {

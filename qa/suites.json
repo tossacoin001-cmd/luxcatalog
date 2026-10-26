@@ -10,7 +10,9 @@
     "seo-unit",
     "owner-unit",
     "team-profile-unit",
-    "lux-chat-unit"
+    "lux-chat-unit",
+    "budget-unit",
+    "share-preview-unit"
   ],
   "e2e": [
     "phase-a-e2e",
@@ -36,7 +38,8 @@
     "lux-chat-e2e",
     "security-e2e",
     "health-e2e",
-    "db-backup-e2e"
+    "db-backup-e2e",
+    "share-preview-e2e"
   ],
   "ui": [
     "phase-a-ui",
@@ -56,6 +59,7 @@
     "site-audit-ui",
     "design-ui",
     "team-manage-ui",
-    "lux-chat-ui"
+    "lux-chat-ui",
+    "budget-ui"
   ]
 }
