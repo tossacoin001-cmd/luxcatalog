@@ -88,6 +88,8 @@ export default function AccountClient({ user, requireTwoFactor }: { user: Accoun
         type="button"
         onClick={async () => {
           await signOut()
+          // A full reload on purpose: no signed-in state may survive in the page.
+          // eslint-disable-next-line @next/next/no-location-assign-relative-destination
           window.location.href = '/'
         }}
         className="inline-flex items-center gap-2 text-xs tracking-[0.18em] uppercase hover:text-lux-gold transition-colors"

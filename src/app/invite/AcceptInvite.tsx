@@ -25,6 +25,8 @@ export default function AcceptInvite({ token, invitedEmail, currentEmail }: { to
       return
     }
     // Staff access needs 2FA; admin-auth sends them to set it up first.
+    // A full reload on purpose: the new role must be read fresh from the server.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.href = '/admin'
   }
 

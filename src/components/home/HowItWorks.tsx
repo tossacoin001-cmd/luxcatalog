@@ -44,7 +44,7 @@ export default function HowItWorks() {
           <Reveal key={s.title} delay={0.15 * i} className="relative text-center px-2">
             <div
               className="relative mx-auto mb-6 flex items-center justify-center w-14 h-14 rounded-full"
-              style={{ background: '#fbf9f4', border: '1px solid rgba(20,19,15,0.25)', boxShadow: '0 0 0 6px #080c08' }}
+              style={{ background: '#fbf9f4', border: '1px solid rgba(20,19,15,0.25)', boxShadow: '0 0 0 6px #f4f0e8' }}
             >
               <s.icon size={20} style={{ color: '#7a5c24' }} />
             </div>

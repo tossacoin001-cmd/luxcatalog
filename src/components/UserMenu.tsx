@@ -78,6 +78,8 @@ export default function UserMenu({ showStaffLink = true }: { showStaffLink?: boo
             className={item}
             onClick={async () => {
               await signOut()
+              // A full reload on purpose: no signed-in state may survive in the page.
+              // eslint-disable-next-line @next/next/no-location-assign-relative-destination
               window.location.href = '/'
             }}
           >

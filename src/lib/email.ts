@@ -69,13 +69,13 @@ export async function verifyEmailTransport(): Promise<boolean> {
 export function actionEmail({ heading, body, actionLabel, actionUrl }: { heading: string; body: string; actionLabel: string; actionUrl: string }) {
   const text = `${heading}\n\n${body}\n\n${actionLabel}: ${actionUrl}\n\nIf you didn't request this, you can ignore this email.`
   const html = `
-<div style="background:#080c08;padding:40px 16px;font-family:Arial,Helvetica,sans-serif">
-  <div style="max-width:480px;margin:0 auto;background:#0f1a10;border:1px solid #1e2e1f;padding:32px">
-    <p style="color:#C9A84C;font-size:11px;letter-spacing:3px;text-transform:uppercase;margin:0 0 16px">Lux Catalog</p>
-    <h1 style="color:#f5f0e8;font-family:Georgia,serif;font-weight:normal;font-size:24px;margin:0 0 16px">${heading}</h1>
-    <p style="color:#9a8f7a;font-size:14px;line-height:1.6;margin:0 0 24px">${body}</p>
-    <a href="${actionUrl}" style="display:inline-block;background:#C9A84C;color:#080c08;text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:12px 24px">${actionLabel}</a>
-    <p style="color:#908673;font-size:12px;line-height:1.6;margin:24px 0 0">If you didn't request this, you can ignore this email.</p>
+<div style="background:#f4f0e8;padding:40px 16px;font-family:Arial,Helvetica,sans-serif">
+  <div style="max-width:480px;margin:0 auto;background:#fbf9f4;border:1px solid #d6cfbf;padding:32px">
+    <p style="color:#7a5c24;font-size:11px;letter-spacing:3px;text-transform:uppercase;margin:0 0 16px">Lux Catalog</p>
+    <h1 style="color:#14130f;font-family:Georgia,serif;font-weight:normal;font-size:24px;margin:0 0 16px">${heading}</h1>
+    <p style="color:#5e584c;font-size:14px;line-height:1.6;margin:0 0 24px">${body}</p>
+    <a href="${actionUrl}" style="display:inline-block;background:#14130f;color:#f4f0e8;text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:12px 24px">${actionLabel}</a>
+    <p style="color:#5e584c;font-size:12px;line-height:1.6;margin:24px 0 0">If you didn't request this, you can ignore this email.</p>
   </div>
 </div>`
   return { text, html }

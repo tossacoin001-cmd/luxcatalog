@@ -3,15 +3,19 @@
 // well on phones without media queries). Every block also has a plain-text
 // twin so the text/plain part is genuinely readable.
 
+// The site's own look: ivory ground, ink text, one brass accent (globals.css).
 const C = {
-  bg: '#080c08',
-  card: '#0f1a10',
-  line: '#1e2e1f',
-  gold: '#C9A84C',
-  goldLight: '#e4c878',
-  text: '#f5f0e8',
-  muted: '#b3a993',
-  subtle: '#908673',
+  bg: '#f4f0e8',
+  card: '#fbf9f4',
+  line: '#d6cfbf',
+  gold: '#7a5c24',
+  goldLight: '#14130f', // prices: weight is spent on the price, in ink
+  ink: '#14130f',
+  text: '#14130f',
+  muted: '#5e584c',
+  subtle: '#5e584c',
+  ok: '#2f6b45',
+  alert: '#8a3b2e',
 }
 const SERIF = "Georgia,'Times New Roman',serif"
 const SANS = 'Arial,Helvetica,sans-serif'
@@ -76,12 +80,12 @@ function blockHtml(b: Block): string {
     case 'bullets':
       return `<tr><td style="padding:0 0 10px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${b.items
         .map((i) => {
-          const dot = i.tone === 'alert' ? '#e85c4c' : i.tone === 'warn' ? '#e8a84c' : C.gold
+          const dot = i.tone === 'alert' ? C.alert : i.tone === 'warn' ? C.gold : i.tone === 'ok' ? C.ok : C.subtle
           return `<tr><td width="18" style="vertical-align:top;padding:7px 0"><div style="width:7px;height:7px;background:${dot};margin-top:6px"></div></td><td style="padding:5px 0;font-family:${SANS};font-size:14px;line-height:1.6;color:${C.muted}">${esc(i.text)}</td></tr>`
         })
         .join('')}</table></td></tr>`
     case 'cta':
-      return `<tr><td style="padding:18px 0 6px"><a href="${esc(b.url)}" style="display:inline-block;background:${C.gold};color:${C.bg};font-family:${SANS};font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:14px 26px">${esc(b.label)}</a></td></tr>`
+      return `<tr><td style="padding:18px 0 6px"><a href="${esc(b.url)}" style="display:inline-block;background:${C.ink};color:${C.bg};font-family:${SANS};font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:14px 26px">${esc(b.label)}</a></td></tr>`
   }
 }
 
@@ -103,13 +107,13 @@ function blockText(b: Block): string {
 }
 
 export function renderEmail(c: EmailContent): { html: string; text: string } {
-  const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>${esc(c.eyebrow)}</title></head>
+  const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(c.eyebrow)}</title></head>
 <body style="margin:0;padding:0;background:${C.bg}">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(c.preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.bg}"><tr><td align="center" style="padding:28px 14px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
   <tr><td style="padding:0 0 22px;border-bottom:1px solid ${C.line}">
-    <span style="font-family:${SERIF};font-size:20px;letter-spacing:6px;color:${C.gold}">LUX</span>
+    <span style="font-family:${SERIF};font-size:20px;letter-spacing:6px;color:${C.ink}">LUX</span>
     <span style="font-family:${SANS};font-size:10px;letter-spacing:4px;color:${C.subtle};padding-left:6px">CATALOG</span>
   </td></tr>
   <tr><td style="padding:26px 0 6px;font-family:${SANS};font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${C.gold}">${esc(c.eyebrow)}</td></tr>
