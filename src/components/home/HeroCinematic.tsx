@@ -66,7 +66,7 @@ export default function HeroCinematic() {
 
   return (
     <section
-      className="relative min-h-[100svh] flex flex-col justify-end overflow-hidden"
+      className="on-dark relative min-h-[100svh] flex flex-col justify-end overflow-hidden"
       style={{ background: '#14130f' }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -179,14 +179,14 @@ export default function HeroCinematic() {
           >
             <Link
               href="/catalog"
-              className="group inline-flex items-center justify-center gap-3 min-h-[52px] px-8 text-xs tracking-[0.2em] uppercase transition-transform duration-300 active:scale-[0.98]"
+              className="group inline-flex items-center justify-center gap-3 min-h-[52px] px-4 sm:px-8 whitespace-nowrap text-xs tracking-[0.12em] sm:tracking-[0.2em] uppercase transition-transform duration-300 active:scale-[0.98]"
               style={{ background: '#f4f0e8', color: '#14130f', fontFamily: 'var(--font-inter)' }}
             >
               Explore the Collection
               <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
             <OpenConcierge
-              className="inline-flex items-center justify-center gap-3 min-h-[52px] px-8 text-xs tracking-[0.2em] uppercase transition-colors duration-300 hover:bg-[rgba(244,240,232,0.12)]"
+              className="inline-flex items-center justify-center gap-3 min-h-[52px] px-4 sm:px-8 whitespace-nowrap text-xs tracking-[0.12em] sm:tracking-[0.2em] uppercase transition-colors duration-300 hover:bg-[rgba(244,240,232,0.12)]"
               style={{ border: '1px solid rgba(244,240,232,0.55)', color: '#f4f0e8', fontFamily: 'var(--font-inter)' }}
             >
               <MessageCircle size={15} />

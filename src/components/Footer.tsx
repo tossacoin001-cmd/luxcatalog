@@ -38,7 +38,7 @@ export default function Footer() {
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-20">
         {/* Top row */}
-        <div className="flex flex-col md:flex-row gap-12 md:gap-0 justify-between">
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-0 justify-between">
           {/* Brand */}
           <div className="max-w-xs">
             <Link href="/" className="inline-flex items-center min-h-11" aria-label="Lux Catalog, home">
@@ -74,7 +74,7 @@ export default function Footer() {
           </div>
 
           {/* Link columns */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-10 md:gap-16">
+          <div className="grid grid-cols-[repeat(2,max-content)] justify-between md:grid-cols-3 gap-x-4 gap-y-10 md:gap-x-16">
             {Object.entries(footerLinks).map(([heading, links]) => (
               <div key={heading}>
                 <h4
@@ -88,7 +88,7 @@ export default function Footer() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="inline-flex items-center min-h-11 text-sm transition-colors hover:text-lux-text"
+                        className="inline-flex items-center min-h-11 whitespace-nowrap text-sm transition-colors hover:text-lux-text"
                         style={{ color: '#5e584c', fontFamily: 'var(--font-inter)' }}
                       >
                         {link.label}

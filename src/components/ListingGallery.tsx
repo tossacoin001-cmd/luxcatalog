@@ -258,7 +258,7 @@ function Lightbox({ images, title, index, onIndexChange, onClose }: LightboxProp
       role="dialog"
       aria-modal="true"
       aria-label={`${title} photos`}
-      className="fixed inset-0 z-[100] flex flex-col"
+      className="on-dark fixed inset-0 z-[100] flex flex-col"
       style={{ background: '#0c0b09' }}
     >
       <div className="flex items-center justify-between px-4 md:px-8 py-4" style={{ color: '#f4f0e8', fontFamily: 'var(--font-inter)' }}>

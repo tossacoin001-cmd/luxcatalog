@@ -7,6 +7,7 @@
   --color-lux-surface2: #ece6d9;
   --color-lux-border:   #d6cfbf;   /* rule */
   --color-lux-border2:  #c4bcaa;
+  --color-lux-field:    #878070;   /* edge of a form box */
 
   /* Brass: for text and thin marks only (7:1 on the ground) */
   --color-lux-gold:       #7a5c24;
@@ -172,6 +173,20 @@ h1, h2, h3, h4 {
   outline-offset: 3px;
 }
 
+/* On dark photos and the photo viewer the ink outline would vanish. */
+.on-dark :focus-visible {
+  outline-color: #f4f0e8;
+}
+
+/* Form boxes need an edge people can see (3:1 or better on our grounds). Set
+   here once, over the inline borders the forms carry. */
+input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']), select, textarea {
+  border-color: var(--color-lux-field) !important;
+}
+input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']):focus, select:focus, textarea:focus {
+  border-color: #14130f !important;
+}
+
 /* Remove the 300ms tap delay and grey tap flash on touch devices. */
 a, button, [role='button'], label, summary {
   touch-action: manipulation;
@@ -210,6 +225,17 @@ a, button, [role='button'], label, summary {
 .animate-marquee {
   animation: marquee 40s linear infinite;
 }
+.ticker:hover .animate-marquee,
+.ticker:has(input:checked) .animate-marquee {
+  animation-play-state: paused;
+}
+.ticker .ticker-play,
+.ticker:has(input:checked) .ticker-pause {
+  display: none;
+}
+.ticker:has(input:checked) .ticker-play {
+  display: block;
+}
 
 /* Scroll cue: a gold drop travelling down a hairline. */
 @keyframes scrollcue {
@@ -223,11 +249,10 @@ a, button, [role='button'], label, summary {
 
 /* Images fade in once decoded instead of popping. */
 .img-fade {
-  opacity: 0;
   transition: opacity var(--dur-slow) var(--ease-out-expo), transform 1.2s var(--ease-out-expo);
 }
-.img-fade[data-loaded='true'] {
-  opacity: 1;
+.img-fade[data-loaded='false'] {
+  opacity: 0;
 }
 
 /* Hide native scrollbars on horizontal snap rails, keep them scrollable. */

@@ -27,7 +27,7 @@ export default function UserMenu({ showStaffLink = true }: { showStaffLink?: boo
     return (
       <Link
         href="/sign-in"
-        className="hidden md:inline-flex text-xs tracking-[0.18em] uppercase text-lux-text-muted hover:text-lux-text transition-colors"
+        className="hidden lg:inline-flex whitespace-nowrap text-xs tracking-[0.18em] uppercase text-lux-text-muted hover:text-lux-text transition-colors"
         style={{ fontFamily: 'var(--font-inter)' }}
       >
         Sign In
