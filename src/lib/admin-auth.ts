@@ -4,6 +4,7 @@ import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { AREA_KEYS, cleanAreas, type Area } from '@/lib/access'
 import { isTrustedAdmin, ownerEmailFromEnv } from '@/lib/owner'
+import { clientIp } from '@/lib/protect'
 
 // Roles live on our own User row:
 // - 'partner': an outside brand or owner; manages only their own listings.
@@ -141,8 +142,8 @@ export async function requireListingsApi(): Promise<Staff | null> {
 }
 
 export async function audit(actorId: string | null, action: string, target?: string, detail?: Record<string, unknown>) {
-  const h = await headers()
-  const ipAddress = h.get('x-forwarded-for')?.split(',')[0]?.trim() ?? null
+  const ip = clientIp(await headers())
+  const ipAddress = ip === 'local' ? null : ip
   await prisma.auditLog.create({
     data: { actorId, action, target, detail: detail as never, ipAddress },
   })

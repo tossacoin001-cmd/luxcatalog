@@ -39,7 +39,9 @@
     "security-e2e",
     "health-e2e",
     "db-backup-e2e",
-    "share-preview-e2e"
+    "share-preview-e2e",
+    "auth-e2e",
+    "ratelimit-e2e"
   ],
   "ui": [
     "phase-a-ui",
@@ -60,6 +62,7 @@
     "design-ui",
     "team-manage-ui",
     "lux-chat-ui",
-    "budget-ui"
+    "budget-ui",
+    "a11y-polish-ui"
   ]
 }

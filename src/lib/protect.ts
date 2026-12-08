@@ -1,28 +1,38 @@
+import { isIP } from 'node:net'
 import { prisma } from '@/lib/prisma'
 
 // Abuse protection for public endpoints (enquiries, Discover, booking
 // holds). Sign-in has its own limits from the auth library.
 
-// The visitor's address. On Vercel the platform sets x-forwarded-for, so the
-// first entry is the real client; locally there is none.
+// The visitor's address. Vercel replaces x-forwarded-for with the address it
+// saw, so a visitor cannot choose it there. Anything that is not an address is
+// ignored. Locally there is none.
 export function clientIp(headers: Headers) {
-  return headers.get('x-forwarded-for')?.split(',')[0]?.trim() || headers.get('x-real-ip') || 'local'
+  for (const name of ['x-forwarded-for', 'x-real-ip']) {
+    const value = headers.get(name)?.split(',')[0]?.trim()
+    if (value && isIP(value)) return value
+  }
+  return 'local'
 }
 
 // Fixed-window limit stored in the shared RateLimit table (keys prefixed so
 // they never collide with the auth library's). Returns false once `limit`
-// requests have been made in the current window.
+// requests have been made in the current window. One statement, so requests
+// arriving together cannot all slip through.
+// For our rows `lastRequest` holds when the window ENDS: the auth library
+// deletes rows whose time is more than a few minutes old, which would
+// otherwise end an hourly limit early.
 export async function rateLimit(key: string, limit: number, windowMs: number): Promise<boolean> {
-  const k = `lux:${key}`
-  const now = Date.now()
-  const row = await prisma.rateLimit.findUnique({ where: { key: k } })
-  if (!row || now - Number(row.lastRequest) > windowMs) {
-    await prisma.rateLimit.upsert({ where: { key: k }, create: { id: crypto.randomUUID(), key: k, count: 1, lastRequest: BigInt(now) }, update: { count: 1, lastRequest: BigInt(now) } })
-    return true
-  }
-  if (row.count >= limit) return false
-  await prisma.rateLimit.update({ where: { key: k }, data: { count: { increment: 1 } } })
-  return true
+  const now = BigInt(Date.now())
+  const ends = now + BigInt(windowMs)
+  const [row] = await prisma.$queryRaw<{ count: number }[]>`
+    INSERT INTO "RateLimit" ("id", "key", "count", "lastRequest")
+    VALUES (${crypto.randomUUID()}, ${`lux:${key}`}, 1, ${ends})
+    ON CONFLICT ("key") DO UPDATE SET
+      "count" = CASE WHEN "RateLimit"."lastRequest" <= ${now} THEN 1 ELSE LEAST("RateLimit"."count", ${limit}) + 1 END,
+      "lastRequest" = CASE WHEN "RateLimit"."lastRequest" <= ${now} THEN ${ends} ELSE "RateLimit"."lastRequest" END
+    RETURNING "count"`
+  return row.count <= limit
 }
 
 // Cloudflare Turnstile check for forms used without an account. Passes when
