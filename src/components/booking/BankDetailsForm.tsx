@@ -30,7 +30,7 @@ export default function BankDetailsForm({ initial, endpoint = '/api/partner/payo
     return () => {
       cancelled = true
     }
-  }, [editing, banks.length])
+  }, [editing, banks.length, endpoint])
 
   async function check() {
     setBusy('check')

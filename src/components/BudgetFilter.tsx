@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useState } from 'react'
+import { useId, useState } from 'react'
 import { CATALOG_PRESETS, formatNaira, parseAmount, type Budget } from '@/lib/budget'
 
 const sans = { fontFamily: 'var(--font-inter)' }
@@ -28,11 +28,15 @@ export default function BudgetFilter({
   const active = budget.min !== undefined || budget.max !== undefined
 
   // The boxes follow the applied budget (a link, a clear, a quick amount).
-  useEffect(() => {
+  // Adjusted during render, not in an effect, so there is no extra pass.
+  const appliedKey = `${budget.min ?? ''}|${budget.max ?? ''}`
+  const [shownKey, setShownKey] = useState(appliedKey)
+  if (shownKey !== appliedKey) {
+    setShownKey(appliedKey)
     setMin(compact(budget.min))
     setMax(compact(budget.max))
     setError(null)
-  }, [budget.min, budget.max])
+  }
 
   function apply(e?: React.FormEvent) {
     e?.preventDefault()

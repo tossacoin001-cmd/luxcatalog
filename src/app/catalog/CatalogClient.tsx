@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useEffect, useCallback } from 'react'
+import { useState, useMemo, useCallback, useSyncExternalStore } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Search, SlidersHorizontal, X } from 'lucide-react'
 import AssetCard from '@/components/AssetCard'
@@ -37,6 +37,9 @@ const statusFilters = [
   { key: 'sold', label: 'Sold' },
 ]
 
+// The address is only read, never watched: the page itself changes it (replaceState).
+const noSubscribe = () => () => {}
+
 const sortOptions = [
   { key: 'featured', label: 'Featured First' },
   { key: 'price_asc', label: 'Price: Low to High' },
@@ -50,17 +53,16 @@ export default function CatalogClient({ listings: allListings }: { listings: Lis
   const [status, setStatus] = useState('all')
   const [sort, setSort] = useState('featured')
   const [showFilters, setShowFilters] = useState(false)
-  const [budget, setBudgetState] = useState<Budget>({})
+  // A budget in the address (a shared link, a reload) applies once the page is
+  // up: the server renders with none, the browser reads it from the address.
+  const urlSearch = useSyncExternalStore(noSubscribe, () => window.location.search, () => '')
+  const [chosen, setChosen] = useState<Budget | null>(null)
+  const budget = useMemo(() => chosen ?? budgetFromSearch(urlSearch), [chosen, urlSearch])
   const budgetOn = budget.min !== undefined || budget.max !== undefined
-
-  // A budget in the address (a shared link, a reload) is applied once the page is up.
-  useEffect(() => {
-    setBudgetState(budgetFromSearch(window.location.search))
-  }, [])
 
   // Changing the budget updates the address too, without adding history entries.
   const setBudget = useCallback((b: Budget) => {
-    setBudgetState(b)
+    setChosen(b)
     const url = new URL(window.location.href)
     url.searchParams.delete('min')
     url.searchParams.delete('max')
