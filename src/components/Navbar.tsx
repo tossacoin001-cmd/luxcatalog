@@ -23,7 +23,7 @@ function CurrencyToggle() {
   const { currency, setCurrency } = useCurrency()
   return (
     <div
-      className="hidden md:flex items-center text-[11px] tracking-[0.1em]"
+      className="hidden lg:flex items-center text-[11px] tracking-[0.1em]"
       style={{ fontFamily: 'var(--font-inter)', border: '1px solid rgba(20,19,15,0.14)' }}
     >
       {(['NGN', 'USD'] as const).map((c) => (
@@ -96,7 +96,7 @@ export default function Navbar() {
   const setOpen = (next: boolean) => setOpenOn(next ? pathname : null)
   const [scrolled, setScrolled] = useState(false)
   // The phone menu holds the page still while it is open.
-  useScrollLock(open, 767)
+  useScrollLock(open, 1023)
   const { data: session } = useSession()
 
   // Airy over the hero, a compact frosted bar once the page moves.
@@ -128,7 +128,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -162,7 +162,7 @@ export default function Navbar() {
           {/* Book a call CTA */}
           <Link
             href="/contact"
-            className="hidden md:inline-flex items-center gap-2 px-5 py-2 text-xs tracking-[0.16em] uppercase transition-colors duration-300"
+            className="hidden lg:inline-flex whitespace-nowrap items-center gap-2 px-5 py-2 text-xs tracking-[0.16em] uppercase transition-colors duration-300"
             style={{
               fontFamily: 'var(--font-inter)',
               border: '1px solid #14130f',
@@ -183,7 +183,7 @@ export default function Navbar() {
 
           {/* Mobile menu button */}
           <button
-            className="md:hidden flex items-center justify-center w-11 h-11 -mr-2 text-lux-text-muted hover:text-lux-gold transition-colors"
+            className="lg:hidden flex items-center justify-center w-11 h-11 -mr-2 text-lux-text-muted hover:text-lux-gold transition-colors"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-label="Toggle menu"
@@ -196,7 +196,7 @@ export default function Navbar() {
       {/* Mobile drawer */}
       {open && (
         <div
-          className="fixed inset-0 z-40 md:hidden"
+          className="fixed inset-0 z-40 lg:hidden"
           onClick={() => setOpen(false)}
         >
           <div className="absolute inset-0" style={{ background: 'rgba(20,19,15,0.35)' }} />

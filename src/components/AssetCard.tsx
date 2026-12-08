@@ -87,8 +87,14 @@ export default function AssetCard({ asset, href, saved = false, onToggleSave }: 
             alt={asset.title}
             fill
             className="img-fade object-cover group-hover:scale-[1.03]"
-            data-loaded={imgLoaded}
-            onLoad={() => setImgLoaded(true)}
+            // Visible until a script says otherwise, so it shows if scripts fail.
+            ref={(img) => {
+              if (img && !img.complete) img.dataset.loaded = 'false'
+            }}
+            onLoad={(e) => {
+              e.currentTarget.dataset.loaded = 'true'
+              setImgLoaded(true)
+            }}
             onError={() => setImgError(true)}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />

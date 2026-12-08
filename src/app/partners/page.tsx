@@ -51,14 +51,14 @@ export default function PartnersPage() {
               <br />
               <em style={{ color: '#7a5c24' }}>Let the right clients find it.</em>
             </h1>
-            <p className="hero-rise text-base md:text-lg leading-relaxed mb-9 max-w-2xl" style={{ color: '#c9bfae', fontFamily: 'var(--font-inter)', animationDelay: '0.24s' }}>
+            <p className="hero-rise text-base md:text-lg leading-relaxed mb-9 max-w-2xl" style={{ color: '#5e584c', fontFamily: 'var(--font-inter)', animationDelay: '0.24s' }}>
               Residences, supercars, superyachts, chauffeurs, protection and luxury interiors. Lux Catalog brings owners and
               discerning buyers and guests together, with verification and secure payments on both sides.
             </p>
             <div className="hero-rise flex flex-col sm:flex-row gap-3" style={{ animationDelay: '0.36s' }}>
               <Link
                 href="/partners/apply"
-                className="sheen group inline-flex items-center justify-center gap-3 min-h-[52px] px-8 text-xs tracking-[0.2em] uppercase"
+                className="sheen group inline-flex items-center justify-center gap-3 min-h-[52px] px-4 sm:px-8 whitespace-nowrap text-xs tracking-[0.12em] sm:tracking-[0.2em] uppercase"
                 style={{ background: '#14130f', color: '#f4f0e8', fontFamily: 'var(--font-inter)' }}
               >
                 Apply to become a partner
@@ -67,7 +67,7 @@ export default function PartnersPage() {
               <RequestButton
                 topic="Becoming a Lux Catalog partner"
                 label="Talk to our partner team"
-                className="inline-flex items-center justify-center min-h-[52px] px-8 text-xs tracking-[0.2em] uppercase transition-colors hover:bg-[rgba(122,92,36,0.05)]"
+                className="inline-flex items-center justify-center min-h-[52px] px-4 sm:px-8 whitespace-nowrap text-xs tracking-[0.12em] sm:tracking-[0.2em] uppercase transition-colors hover:bg-[rgba(122,92,36,0.05)]"
                 style={{ border: '1px solid rgba(20,19,15,0.25)', color: '#7a5c24', fontFamily: 'var(--font-inter)' }}
               >
                 Talk to our partner team

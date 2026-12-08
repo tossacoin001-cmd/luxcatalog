@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { MessageCircle } from 'lucide-react'
+import { MessageCircle, Pause, Play } from 'lucide-react'
 import Reveal from '@/components/motion/Reveal'
 import OpenConcierge from '@/components/concierge/OpenConcierge'
 
@@ -19,7 +19,8 @@ export default function SeasonStrip() {
   const items = [...ticker, ...ticker]
   return (
     <section className="relative overflow-hidden" style={{ background: '#f4f0e8', borderTop: '1px solid rgba(20,19,15,0.14)', borderBottom: '1px solid rgba(20,19,15,0.14)' }}>
-      <div className="py-5 overflow-hidden" style={{ borderBottom: '1px solid rgba(20,19,15,0.14)' }} aria-hidden>
+      <div className="ticker relative" style={{ borderBottom: '1px solid rgba(20,19,15,0.14)' }}>
+      <div className="py-5 overflow-hidden" aria-hidden>
         <div className="flex w-max animate-marquee">
           {items.map((t, i) => (
             <span key={i} className="flex items-center gap-8 px-8 text-sm md:text-base whitespace-nowrap" style={{ fontFamily: 'var(--font-playfair)', color: '#5e584c' }}>
@@ -28,6 +29,14 @@ export default function SeasonStrip() {
             </span>
           ))}
         </div>
+      </div>
+        <label className="absolute inset-y-0 right-0 flex items-center justify-center w-11 cursor-pointer" style={{ background: '#f4f0e8', color: '#5e584c' }}>
+          <input type="checkbox" className="peer sr-only" aria-label="Pause moving text" />
+          <span className="flex items-center justify-center w-8 h-8 peer-focus-visible:outline-2 peer-focus-visible:outline-[#14130f]">
+            <Pause size={14} className="ticker-pause" aria-hidden />
+            <Play size={14} className="ticker-play" aria-hidden />
+          </span>
+        </label>
       </div>
 
       <div className="max-w-7xl mx-auto px-5 md:px-12 py-14 md:py-20 grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-10 md:gap-16 items-center">
@@ -45,13 +54,13 @@ export default function SeasonStrip() {
         <Reveal delay={0.15} className="flex flex-col sm:flex-row md:flex-col lg:flex-row gap-3">
           <Link
             href="/catalog/shortlets"
-            className="sheen inline-flex items-center justify-center gap-3 min-h-[52px] px-8 text-xs tracking-[0.2em] uppercase transition-transform duration-300 active:scale-[0.98]"
+            className="sheen inline-flex items-center justify-center gap-3 min-h-[52px] px-6 whitespace-nowrap text-xs tracking-[0.2em] uppercase transition-transform duration-300 active:scale-[0.98]"
             style={{ background: '#14130f', color: '#f4f0e8', fontFamily: 'var(--font-inter)' }}
           >
             Reserve Your Dates
           </Link>
           <OpenConcierge
-            className="inline-flex items-center justify-center gap-3 min-h-[52px] px-8 text-xs tracking-[0.2em] uppercase transition-colors duration-300 hover:bg-[rgba(122,92,36,0.05)]"
+            className="inline-flex items-center justify-center gap-3 min-h-[52px] px-6 whitespace-nowrap text-xs tracking-[0.2em] uppercase transition-colors duration-300 hover:bg-[rgba(122,92,36,0.05)]"
             style={{ border: '1px solid rgba(20,19,15,0.23)', color: '#7a5c24', fontFamily: 'var(--font-inter)' }}
           >
             <MessageCircle size={15} />
