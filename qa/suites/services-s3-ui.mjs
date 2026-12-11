@@ -2,7 +2,7 @@
 // - guest (phone) reports a concern from their booking page;
 // - admin (desktop) sees it under "Needs attention" and resolves it;
 // - stay page (phone) cross-sells Private Services with group links;
-// - service panel offers "At my Lux Catalog stay" and fills the address.
+// - service panel offers "At my ALLIO stay" and fills the address.
 import { spawn } from 'node:child_process'
 import { createHmac } from 'node:crypto'
 import { writeFileSync, mkdirSync, mkdtempSync } from 'node:fs'
@@ -147,7 +147,7 @@ await shot('4-cross-sell.jpg')
 await click('[data-cross-sell] a[href="/catalog/private-services#dining"]')
 check('tapping Private Dining opens the services page', await waitFor(`location.pathname === '/catalog/private-services' && location.hash === '#dining'`, 10000), await ev('location.href'))
 
-console.log('4. "At my Lux Catalog stay" fills the address (phone)')
+console.log('4. "At my ALLIO stay" fills the address (phone)')
 await load(`${BASE}/catalog/private-services/${slug}`)
 await waitFor(`!!document.querySelector('[data-session-panel] [data-package]')`, 15000)
 await click('[data-package]')
@@ -155,8 +155,8 @@ const target = addDays(STAY_FROM, 2)
 for (let i = 0; i < 3 && !(await ev(`!!document.querySelector('[data-day="${target}"]')`)); i++) { await click('[data-session-panel] button[aria-label="Next month"]'); await sleep(600) }
 await waitFor(`document.querySelector('[data-day="${target}"]')?.disabled === false`, 8000)
 await click(`[data-day="${target}"]`)
-check('stay suggestion offered for a day of the stay', await waitFor(`[...document.querySelectorAll('[data-session-panel] button')].some(b => b.textContent.includes('At my Lux Catalog stay') && b.textContent.includes('Ikoyi Loft UI'))`, 8000))
-await clickText('[data-session-panel] button', 'At my Lux Catalog stay')
+check('stay suggestion offered for a day of the stay', await waitFor(`[...document.querySelectorAll('[data-session-panel] button')].some(b => b.textContent.includes('At my ALLIO stay') && b.textContent.includes('Ikoyi Loft UI'))`, 8000))
+await clickText('[data-session-panel] button', 'At my ALLIO stay')
 check('address filled with the stay', await waitFor(`document.querySelector('[data-session-panel] textarea[name=address]').value.includes('Ikoyi Loft UI') && document.querySelector('[data-session-panel] textarea[name=address]').value.includes(${JSON.stringify(STAY)})`, 3000), await ev(`document.querySelector('[data-session-panel] textarea[name=address]').value`))
 check('area chosen from the stay (Ikoyi)', await ev(`document.querySelector('[data-session-panel] select[name=area]').value === 'Ikoyi'`))
 check('panel fits the phone', await fits())
@@ -167,7 +167,7 @@ for (let i = 0; i < 2 && !(await ev(`!!document.querySelector('[data-day="${outs
 await waitFor(`document.querySelector('[data-day="${outside}"]')?.disabled === false`, 8000)
 await click(`[data-day="${outside}"]`)
 await sleep(1500)
-check('no stay suggestion on a day outside the stay', !(await ev(`[...document.querySelectorAll('[data-session-panel] button')].some(b => b.textContent.includes('At my Lux Catalog stay'))`)))
+check('no stay suggestion on a day outside the stay', !(await ev(`[...document.querySelectorAll('[data-session-panel] button')].some(b => b.textContent.includes('At my ALLIO stay'))`)))
 
 console.log(`\n${pass} passed, ${fail} failed`)
 ws.close(); chrome.kill(); await db.end()

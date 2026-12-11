@@ -143,7 +143,7 @@ export default function ContactPage() {
 
         <p className="mt-8 text-center text-xs" style={{ color: '#5e584c', fontFamily: 'var(--font-inter)' }}>
           All communications are handled with complete discretion. Prefer WhatsApp?{' '}
-          <a data-wa-fallback href={whatsappLink("Hello, I'd like to speak with a Lux Catalog specialist.")} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: '#5e584c' }}>
+          <a data-wa-fallback href={whatsappLink("Hello, I'd like to speak with an ALLIO specialist.")} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: '#5e584c' }}>
             Message us there
           </a>
           .

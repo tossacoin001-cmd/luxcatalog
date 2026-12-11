@@ -5,7 +5,7 @@ import { Search, ShieldCheck, KeyRound, Clock, BadgeCheck, Globe2, Lock } from '
 import Reveal, { EASE_OUT_EXPO } from '@/components/motion/Reveal'
 
 const steps = [
-  { icon: Search, title: 'Choose', body: 'Browse vetted residences, cars, yachts and protection, or tell Lux what you have in mind.' },
+  { icon: Search, title: 'Choose', body: 'Browse vetted residences, cars, yachts and protection, or tell ALLIO what you have in mind.' },
   { icon: ShieldCheck, title: 'Reserve', body: 'Secure it with a refundable holding deposit while we verify every detail with the owner.' },
   { icon: KeyRound, title: 'Arrive', body: 'Keys, chauffeur, crew or close protection ready on your dates. We stay on call throughout.' },
 ]

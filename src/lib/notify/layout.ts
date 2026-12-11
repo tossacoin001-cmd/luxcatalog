@@ -113,8 +113,8 @@ export function renderEmail(c: EmailContent): { html: string; text: string } {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.bg}"><tr><td align="center" style="padding:28px 14px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
   <tr><td style="padding:0 0 22px;border-bottom:1px solid ${C.line}">
-    <span style="font-family:${SERIF};font-size:20px;letter-spacing:6px;color:${C.ink}">LUX</span>
-    <span style="font-family:${SANS};font-size:10px;letter-spacing:4px;color:${C.subtle};padding-left:6px">CATALOG</span>
+    <span style="font-family:${SERIF};font-size:22px;letter-spacing:5px;color:${C.ink}">ALLIO</span>
+    <span style="font-family:${SERIF};font-size:13px;font-style:italic;color:${C.subtle};padding-left:10px">All in one. Privately yours.</span>
   </td></tr>
   <tr><td style="padding:26px 0 6px;font-family:${SANS};font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${C.gold}">${esc(c.eyebrow)}</td></tr>
   <tr><td style="padding:0 0 10px;font-family:${SERIF};font-size:28px;line-height:1.25;color:${C.text}">${esc(c.greeting)}</td></tr>
@@ -124,7 +124,7 @@ export function renderEmail(c: EmailContent): { html: string; text: string } {
   <tr><td style="font-family:${SANS};font-size:12px;line-height:1.7;color:${C.subtle}">
     ${esc(c.reason)}<br>
     <a href="${esc(c.manageUrl)}" style="color:${C.gold}">Manage your emails</a>${c.unsubscribeUrl ? ` &nbsp;&middot;&nbsp; <a href="${esc(c.unsubscribeUrl)}" style="color:${C.gold}">Unsubscribe</a>` : ''}<br>
-    Lux Catalog &middot; Lagos to the World &middot; WhatsApp +234 707 025 2506
+    ALLIO &middot; Private concierge, Lagos &middot; WhatsApp +234 707 025 2506
   </td></tr>
 </table></td></tr></table></body></html>`
 

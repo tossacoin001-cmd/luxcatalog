@@ -68,8 +68,8 @@ for (const [vp, metrics] of [['desktop', { width: 1280, height: 900, deviceScale
   await ev(`try { sessionStorage.clear(); localStorage.clear() } catch {} ; true`)
   await load(BASE + '/')
   await hour(9)
-  check(`${vp}: the floating button appears after scrolling and says Lux, not concierge`, await waitFor(`(window.scrollTo(0, innerHeight * 1.2), !!document.querySelector('[data-lux-button]'))`, 6000) && await ev(`!/concierge/i.test(document.querySelector('[data-lux-button]').getAttribute('aria-label') + document.querySelector('[data-lux-button]').textContent)`))
-  check(`${vp}: the icon is a round monogram (an image with a circle and an "L"), at least 56px, never a plain box`, await ev(`(() => { const b = document.querySelector('[data-lux-button]'); const r = b.getBoundingClientRect(); const svg = b.querySelector('svg'); return r.width >= 56 && Math.abs(r.width - r.height) < 2 && !!svg && svg.querySelectorAll('circle').length >= 3 && /L/.test(svg.textContent) && !/ask lux/i.test([...b.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('')) })()`))
+  check(`${vp}: the floating button appears after scrolling and says ALLIO, not concierge`, await waitFor(`(window.scrollTo(0, innerHeight * 1.2), !!document.querySelector('[data-lux-button]'))`, 6000) && await ev(`!/concierge/i.test(document.querySelector('[data-lux-button]').getAttribute('aria-label') + document.querySelector('[data-lux-button]').textContent)`))
+  check(`${vp}: the icon is a round monogram (an image with a circle and the keyhole A), at least 56px, never a plain box`, await ev(`(() => { const b = document.querySelector('[data-lux-button]'); const r = b.getBoundingClientRect(); const svg = b.querySelector('svg'); return r.width >= 56 && Math.abs(r.width - r.height) < 2 && !!svg && svg.querySelectorAll('circle').length >= 3 && !!svg.querySelector('path[d^="M9 55"]') && !/ask lux/i.test([...b.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('')) })()`))
   check(`${vp}: it is alive: it breathes, a ring pulses, an arc circles and a green dot blinks`, await ev(`(() => { const n = (sel) => document.querySelector('[data-lux-button] ' + sel); return ['.lux-orb-body', '.lux-pulse', '.lux-orbit', '.lux-dot'].every(s => getComputedStyle(n(s)).animationName !== 'none') })()`))
   await sleep(1000) // let it finish sliding in
   check(`${vp}: it sits in the bottom corner, clear of the screen edge`, await ev(`(() => { const r = document.querySelector('[data-lux-button]').getBoundingClientRect(); return r.right <= innerWidth - 8 && r.bottom <= innerHeight - 8 && r.left > innerWidth / 2 && r.top > innerHeight / 2 })()`))
@@ -82,7 +82,7 @@ for (const [vp, metrics] of [['desktop', { width: 1280, height: 900, deviceScale
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] })
   check(`${vp}: tapping it opens the chat`, await openChat())
   check(`${vp}: morning greeting at 9am`, await ev(`/^Good morning/.test(document.querySelector('[data-lux-greeting]')?.innerText ?? '')`))
-  check(`${vp}: the greeting ends with a question and the panel is called Lux`, await ev(`/\\?\\s*$/.test(document.querySelector('[data-lux-greeting]').innerText) && /^Lux/.test(document.querySelector('[data-lux-chat] [data-wordmark]').innerText)`))
+  check(`${vp}: the greeting ends with a question and the panel is called ALLIO`, await ev(`/\\?\\s*$/.test(document.querySelector('[data-lux-greeting]').innerText) && /^ALLIO/.test(document.querySelector("[data-lux-chat] [data-wordmark]").innerText)`))
   check(`${vp}: it is a chat, not an enquiry form (no topic buttons, no message box, no Send request)`, await ev(`!document.querySelector('[data-lux-chat] textarea, [data-lux-chat] [data-topic], [data-concierge-panel]') && !/send request/i.test(document.querySelector('[data-lux-chat]').innerText)`))
   check(`${vp}: 5 to 7 tappable questions, each at least 44px tall`, await ev(`(() => { const c = [...document.querySelectorAll('[data-lux-chip]')]; return c.length >= 5 && c.length <= 7 && c.every(b => b.getBoundingClientRect().height >= 44) })()`))
   check(`${vp}: the message box has a label, 16px text (no zoom on phones) and a 44px send button`, await ev(`(() => { const i = document.querySelector('[data-lux-input]'); const s = document.querySelector('[data-lux-send]'); return !!document.querySelector('label[for="' + i.id + '"]') && parseFloat(getComputedStyle(i).fontSize) >= 16 && s.getBoundingClientRect().width >= 44 && s.getBoundingClientRect().height >= 44 })()`))
@@ -157,7 +157,7 @@ for (const [vp, metrics] of [['desktop', { width: 1280, height: 900, deviceScale
   check(`${vp}: send to the team`, await click('[data-lux-handoff] button[type=submit]'))
   check(`${vp}: a thank-you appears in the chat`, await waitFor(`/thank you/i.test(document.querySelector('[data-lux-log]').innerText)`, 10000))
   let row; for (let i = 0; i < 30 && !row; i++) { row = (await q(`select kind, message, "userId" from "Inquiry" where email=$1`, [`ife.lux.${vp}${stamp}@example.com`]))[0]; if (!row) await sleep(300) }
-  check(`${vp}: the team receives it as one request with the whole conversation`, row?.kind === 'brief' && /Visitor:/.test(row.message) && /Lux:/.test(row.message) && /speak to a person/i.test(row.message), JSON.stringify({ row, recent: await q(`select email, kind, "createdAt" from "Inquiry" order by "createdAt" desc limit 3`), log: await ev(`document.querySelector('[data-lux-log]')?.innerText.slice(-300)`) }))
+  check(`${vp}: the team receives it as one request with the whole conversation`, row?.kind === 'brief' && /Visitor:/.test(row.message) && /ALLIO:/.test(row.message) && /speak to a person/i.test(row.message), JSON.stringify({ row, recent: await q(`select email, kind, "createdAt" from "Inquiry" order by "createdAt" desc limit 3`), log: await ev(`document.querySelector('[data-lux-log]')?.innerText.slice(-300)`) }))
   await closeChat()
 
   console.log(`6. ${vp}: it still works when browser storage is blocked`)
@@ -168,8 +168,8 @@ for (const [vp, metrics] of [['desktop', { width: 1280, height: 900, deviceScale
 
   console.log(`7. ${vp}: on a listing page`)
   await load(`${BASE}/catalog/real-estate/${Loft.slug}`)
-  check(`${vp}: there is an "Ask Lux about this" button on the page`, await ev(`!![...document.querySelectorAll('button')].find(b => /ask lux about this/i.test(b.innerText))`))
-  await ev(`[...document.querySelectorAll('button')].find(b => /ask lux about this/i.test(b.innerText))?.click()`)
+  check(`${vp}: there is an "Ask ALLIO about this" button on the page`, await ev(`!![...document.querySelectorAll('button')].find(b => /ask allio about this/i.test(b.innerText))`))
+  await ev(`[...document.querySelectorAll('button')].find(b => /ask allio about this/i.test(b.innerText))?.click()`)
   check(`${vp}: the chat opens with questions about that listing`, await waitFor(`!!document.querySelector('[data-lux-chat]')`, 5000) && await ev(`[...document.querySelectorAll('[data-lux-chip]')].some(c => /free on my dates/i.test(c.innerText))`))
   await closeChat()
   await load(BASE + '/discover')

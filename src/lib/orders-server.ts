@@ -90,7 +90,7 @@ async function emailOrderPaid(orderId: string) {
     greeting: `Thank you, ${o.shippingName.split(' ')[0] || 'there'}`,
     intro: `Your payment of ${naira(Number(o.total))} was received. Our team will contact you to arrange delivery.`,
     blocks: [{ type: 'bullets', items: [...lines, { text: `Total: ${naira(Number(o.total))}` }, { text: `Deliver to: ${ship}` }, { text: `Reference: ${o.paymentRef}` }] }],
-    reason: 'You receive this because you placed an order on Lux Catalog.',
+    reason: 'You receive this because you placed an order on ALLIO.',
   })
   const owners = [...new Set(o.items.map((i) => i.listing.ownerId).filter((x): x is string => !!x))]
   const staff = await prisma.user.findMany({ where: { OR: [{ role: 'admin' }, { role: 'team', permissions: { has: 'orders' } }, ...(owners.length ? [{ id: { in: owners } }] : [])] }, select: { id: true, email: true, name: true } })
@@ -101,7 +101,7 @@ async function emailOrderPaid(orderId: string) {
       greeting: `A new order, ${u.name.split(' ')[0] || 'there'}`,
       intro: `${o.shippingName} has paid for the pieces below. Please arrange delivery.`,
       blocks: [{ type: 'bullets', items: [...lines, { text: `Deliver to: ${ship}` }, { text: `Contact: ${o.email}${o.phone ? `, ${o.phone}` : ''}` }] }, { type: 'cta', label: 'Open orders', url: `${getAppUrl()}/admin/orders` }],
-      reason: 'You receive this because you handle orders on Lux Catalog.',
+      reason: 'You receive this because you handle orders on ALLIO.',
     })
   }
 }

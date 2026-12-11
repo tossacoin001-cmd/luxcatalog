@@ -40,7 +40,7 @@ function save(m: Msg[]) {
   }
 }
 
-// Lux: a chat, not a form. A greeting from the visitor's own clock, questions
+// ALLIO: a chat, not a form. A greeting from the visitor's own clock, questions
 // to tap, answers with real listings and live availability, and a person on
 // request. The conversation stays in this browser.
 export default function LuxChat({ onClose }: { onClose: () => void }) {
@@ -123,7 +123,7 @@ export default function LuxChat({ onClose }: { onClose: () => void }) {
       <div className="absolute inset-0 sm:hidden pointer-events-auto" style={{ background: 'rgba(20,19,15,0.35)' }} onClick={onClose} />
       <section
         role="dialog"
-        aria-label="Chat with Lux"
+        aria-label="Chat with ALLIO"
         aria-modal="true"
         data-lux-chat
         className="relative pointer-events-auto flex flex-col w-full sm:w-[420px] h-[88dvh] sm:h-[640px] sm:max-h-[calc(100dvh-3rem)]"
@@ -132,7 +132,7 @@ export default function LuxChat({ onClose }: { onClose: () => void }) {
         <header className="flex items-center justify-between gap-3 px-5 py-4" style={{ borderBottom: `1px solid ${rule}` }}>
           <div>
             <p data-wordmark className="text-xl leading-none" style={{ color: ink }}>
-              Lux
+              ALLIO
             </p>
             <p className="text-[11px] tracking-[0.16em] uppercase mt-1" style={{ color: stone }}>
               Homes, stays, cars, yachts, services
@@ -173,7 +173,7 @@ export default function LuxChat({ onClose }: { onClose: () => void }) {
             </div>
           ))}
           {busy && (
-            <div role="status" aria-label="Lux is typing" className="flex gap-1.5 px-1" data-lux-typing>
+            <div role="status" aria-label="ALLIO is typing" className="flex gap-1.5 px-1" data-lux-typing>
               {[0, 1, 2].map((d) => (
                 <span key={d} className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: stone, animationDelay: `${d * 160}ms` }} />
               ))}
@@ -208,7 +208,7 @@ export default function LuxChat({ onClose }: { onClose: () => void }) {
           style={{ borderTop: `1px solid ${rule}`, paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
         >
           <label htmlFor="lux-input" className="sr-only">
-            Message Lux
+            Message ALLIO
           </label>
           <input
             ref={inputRef}
@@ -228,7 +228,7 @@ export default function LuxChat({ onClose }: { onClose: () => void }) {
         </form>
         <p className="px-5 pb-3 pt-1 text-center text-[11px]" style={{ color: stone }}>
           Prefer WhatsApp?{' '}
-          <a data-wa-fallback href={whatsappLink('Hello, I’d like help from Lux Catalog.')} target="_blank" rel="noopener noreferrer" className="underline">
+          <a data-wa-fallback href={whatsappLink('Hello, I’d like help from ALLIO.')} target="_blank" rel="noopener noreferrer" className="underline">
             Message us there
           </a>
         </p>
@@ -299,14 +299,14 @@ function Handoff({ msgs, onDone }: { msgs: Msg[]; onDone: (thanks: string) => vo
     setError(null)
     const transcript = msgs
       .filter((m) => m.content)
-      .map((m) => `${m.role === 'user' ? 'Visitor' : 'Lux'}: ${m.content}`)
+      .map((m) => `${m.role === 'user' ? 'Visitor' : 'ALLIO'}: ${m.content}`)
       .join('\n')
       .slice(-2800)
     try {
       const res = await fetch('/api/inquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...(captchaHeaders(captcha) ?? {}) },
-        body: JSON.stringify({ kind: 'brief', name: n, email: e, message: `Looking for: A conversation with Lux\n\n${transcript}`, captcha }),
+        body: JSON.stringify({ kind: 'brief', name: n, email: e, message: `Looking for: A conversation with ALLIO\n\n${transcript}`, captcha }),
       })
       const d = await res.json().catch(() => ({}))
       if (!res.ok) {

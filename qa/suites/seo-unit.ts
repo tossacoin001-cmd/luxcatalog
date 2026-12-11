@@ -51,7 +51,7 @@ check('the home title says what we are and where', /Lagos/.test(homeTitle()) && 
 check('the home title fits a results page (70 characters)', homeTitle().length <= 70, homeTitle().length)
 check('the home description is a real sentence of a sensible length', homeDescription().length >= 110 && homeDescription().length <= 160, homeDescription().length)
 check('the home description names Lagos and Nigeria', /Lagos/.test(homeDescription()) && /Nigeria/.test(homeDescription() + SITE.country))
-check('the brand name is spelled one way', SITE.name === 'Lux Catalog')
+check('the brand name is spelled one way', SITE.name === 'ALLIO')
 
 console.log('5. Category titles and descriptions')
 const titles = CATEGORIES.map((c) => categoryTitle(c))
@@ -78,7 +78,7 @@ check('an empty location does not leave a dangling comma', !/[,:|-]\s*$/.test(li
 console.log('7. Organization and website data')
 const org = organizationLd(BASE) as Record<string, unknown>
 check('Organization has the schema.org context and type', org['@context'] === 'https://schema.org' && org['@type'] === 'Organization')
-check('it has a stable id, the name, the site address', org['@id'] === `${BASE}/#organization` && org.name === 'Lux Catalog' && org.url === BASE)
+check('it has a stable id, the name, the site address', org['@id'] === `${BASE}/#organization` && org.name === 'ALLIO' && org.url === BASE)
 check('its logo is an absolute address', typeof org.logo === 'string' && (org.logo as string).startsWith(BASE))
 check('it serves Nigeria', JSON.stringify(org.areaServed).includes('Nigeria'))
 check('no empty or undefined fields are emitted', noUndefined(org) && !('sameAs' in org) && !('email' in org))
@@ -86,7 +86,7 @@ const org2 = organizationLd(BASE, { sameAs: ['https://instagram.com/luxcatalog',
 check('social profiles are included, bad ones dropped', JSON.stringify(org2.sameAs) === '["https://instagram.com/luxcatalog"]', org2.sameAs)
 check('a contact email is included when given', JSON.stringify(org2).includes('hello@example.test'))
 const web = websiteLd(BASE) as Record<string, unknown>
-check('WebSite has type, id, url, name and language', web['@type'] === 'WebSite' && web['@id'] === `${BASE}/#website` && web.url === BASE && web.name === 'Lux Catalog' && web.inLanguage === 'en')
+check('WebSite has type, id, url, name and language', web['@type'] === 'WebSite' && web['@id'] === `${BASE}/#website` && web.url === BASE && web.name === 'ALLIO' && web.inLanguage === 'en')
 check('it points at the organization as publisher', JSON.stringify(web.publisher) === `{"@id":"${BASE}/#organization"}`)
 
 console.log('8. Breadcrumbs')
@@ -109,7 +109,7 @@ check('images are absolute and valid', JSON.stringify(p.image) === `["${BASE}/a.
 check('there is an offer with a numeric price in naira', p.offers?.['@type'] === 'Offer' && p.offers.price === 900000000 && p.offers.priceCurrency === 'NGN')
 check('an available listing is InStock', p.offers.availability === 'https://schema.org/InStock')
 check('the offer links to the page', p.offers.url === `${BASE}${href}`)
-check('the brand is Lux Catalog when no partner brand is known', p.brand?.name === 'Lux Catalog')
+check('the brand is ALLIO when no partner brand is known', p.brand?.name === 'ALLIO')
 check('a partner brand is used when known', (listingLd(BASE, { ...L, brand: 'Real Brand Cars' }, href) as any).brand.name === 'Real Brand Cars')
 check('the location is carried as a property', JSON.stringify(p.additionalProperty).includes('Ikoyi, Lagos'))
 check('nothing is undefined or NaN', noUndefined(p) && !/NaN|undefined/.test(JSON.stringify(p)))

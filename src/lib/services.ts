@@ -52,7 +52,7 @@ export function findBannedTerms(...values: unknown[]): string[] {
 }
 
 export function bannedTermsMessage(terms: string[]) {
-  return `Lux Catalog does not allow these words in Private Services: ${terms.map((t) => `“${t}”`).join(', ')}. Please remove them.`
+  return `ALLIO does not allow these words in Private Services: ${terms.map((t) => `“${t}”`).join(', ')}. Please remove them.`
 }
 
 // Minimum "from" price per service (NGN), pre-filled from Lagos market
@@ -72,5 +72,5 @@ export const SERVICE_FLOOR_DEFAULTS: Record<string, number> = {
 }
 
 export function floorMessage(label: string, floor: number) {
-  return `The minimum price for ${label} on Lux Catalog is ₦${floor.toLocaleString('en-NG')}.`
+  return `The minimum price for ${label} on ALLIO is ₦${floor.toLocaleString('en-NG')}.`
 }

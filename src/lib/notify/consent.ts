@@ -22,19 +22,19 @@ export async function sendConsentInvites({ dryRun = true } = {}) {
     results[u.email] = await deliver(
       u,
       'consent_invite',
-      `${name}, choose what Lux Catalog sends you`,
+      `${name}, choose what ALLIO sends you`,
       {
         preheader: 'Hand-picked listings and private offers, only when you want them.',
         eyebrow: 'Your email preferences',
         greeting: greeting(name),
         intro:
-          "Lux Catalog has grown: a new look, our own secure sign-in, and soon online booking for shortlets, cars, cruises and protection. We'd like to keep you in the loop, but only in the way you prefer.",
+          "ALLIO has grown: a new look, our own secure sign-in, and soon online booking for shortlets, cars, cruises and protection. We'd like to keep you in the loop, but only in the way you prefer.",
         blocks: [
           { type: 'heading', text: 'What you can choose' },
           {
             type: 'bullets',
             items: [
-              { text: 'The Lux Edit: hand-picked new listings and private offers, daily or weekly.' },
+              { text: 'The ALLIO Edit: hand-picked new listings and private offers, daily or weekly.' },
               { text: 'Instant alerts when something you saved drops in price or becomes available.' },
               { text: 'Or nothing at all. Booking confirmations and security emails still arrive.' },
             ],
@@ -45,7 +45,7 @@ export async function sendConsentInvites({ dryRun = true } = {}) {
             text: "If you've never signed in since our upgrade, use \"Forgot password\" on the sign-in page to set your new password first.",
           },
         ],
-        reason: "You're receiving this once because you have a Lux Catalog account. We won't send marketing unless you opt in.",
+        reason: "You're receiving this once because you have an ALLIO account. We won't send marketing unless you opt in.",
       },
       { dryRun, minGapHours: 24 * 365 }
     )

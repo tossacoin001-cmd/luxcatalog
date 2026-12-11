@@ -180,9 +180,9 @@ async function emailSignedCopy(record: AgreementRecord, userId: string) {
     preheader: 'Your signed copy is attached for your records.',
     eyebrow: 'Partner agreement',
     greeting: `Thank you, ${record.signedName.split(' ')[0]}`,
-    intro: `You signed the Lux Catalog ${record.title} (version ${record.version}) for ${record.businessName}. Your signed copy is attached as a PDF.`,
+    intro: `You signed the ALLIO ${record.title} (version ${record.version}) for ${record.businessName}. Your signed copy is attached as a PDF.`,
     blocks: [{ type: 'cta', label: 'View your agreements', url: `${getAppUrl()}/partners/agreement` }],
-    reason: 'You receive this because you signed a Lux Catalog partner agreement.',
+    reason: 'You receive this because you signed an ALLIO partner agreement.',
     manageUrl: `${getAppUrl()}/account/notifications`,
   })
   try {
@@ -202,7 +202,7 @@ async function emailSignedCopy(record: AgreementRecord, userId: string) {
 }
 
 export const pdfFileName = (r: { title: string; version: string; signedName?: string }) =>
-  `LuxCatalog-${r.title.replace(/[^a-zA-Z0-9]+/g, '-')}-v${r.version}${r.signedName ? '-' + r.signedName.replace(/[^a-zA-Z0-9]+/g, '-') : ''}.pdf`.replace(/-+/g, '-')
+  `ALLIO-${r.title.replace(/[^a-zA-Z0-9]+/g, '-')}-v${r.version}${r.signedName ? '-' + r.signedName.replace(/[^a-zA-Z0-9]+/g, '-') : ''}.pdf`.replace(/-+/g, '-')
 
 // ---------------------------------------------------------------------------
 // PDF

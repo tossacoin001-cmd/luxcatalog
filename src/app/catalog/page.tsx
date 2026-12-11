@@ -8,7 +8,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = pageMeta({
   title: 'The Full Catalog: Luxury Homes, Cars, Yachts and More',
-  description: 'Browse the full Lux Catalog: prime real estate, supercars, yachts, decor, commercial properties and lifestyle assets.',
+  description: 'Browse the full ALLIO: prime real estate, supercars, yachts, decor, commercial properties and lifestyle assets.',
   path: '/catalog',
 })
 

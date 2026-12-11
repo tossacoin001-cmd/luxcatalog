@@ -73,7 +73,7 @@ export default function HeroCinematic() {
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
       aria-roledescription="carousel"
-      aria-label="Lux Catalog collections"
+      aria-label="ALLIO collections"
     >
       {/* Imagery: crossfade between slides, each drifting slowly (Ken Burns). */}
       <div className="absolute inset-0" style={{ background: '#14130f' }}>
@@ -122,11 +122,11 @@ export default function HeroCinematic() {
             className="hero-rise text-[11px] md:text-xs tracking-[0.32em] uppercase mb-5 md:mb-6"
             style={{ color: '#e8dfcf', fontFamily: 'var(--font-inter)', animationDelay: '0.1s' }}
           >
-            The Luxury Asset Platform &middot; Lagos to the World
+            ALLIO, private concierge, Lagos
           </p>
 
           <h1 className="text-[2.6rem] leading-[1.04] sm:text-6xl md:text-7xl md:leading-[1.02] mb-6" style={{ fontFamily: 'var(--font-playfair)', color: '#f4f0e8' }}>
-            <span className="sr-only">Every Luxury Asset. One Destination.</span>
+            <span className="sr-only">Every Luxury Asset. All in One.</span>
             <span aria-hidden>
               <span
                 className="block hero-rise"
@@ -160,7 +160,7 @@ export default function HeroCinematic() {
                 className="block hero-rise"
                 style={{ color: '#e4d3a8', fontStyle: 'italic', animationDelay: '0.35s' }}
               >
-                One Destination.
+                All in One.
               </em>
             </span>
           </h1>
@@ -190,7 +190,7 @@ export default function HeroCinematic() {
               style={{ border: '1px solid rgba(244,240,232,0.55)', color: '#f4f0e8', fontFamily: 'var(--font-inter)' }}
             >
               <MessageCircle size={15} />
-              Ask Lux
+              Ask ALLIO
             </OpenConcierge>
           </div>
         </div>

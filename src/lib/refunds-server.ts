@@ -84,7 +84,7 @@ async function emailCancelled(bookingId: string, refund: number, by: string) {
         ? `As requested, we've cancelled your booking. ${refund > 0 ? `${naira(refund)} will be refunded to the card or account you paid with, usually within 5 to 10 working days.` : 'Under the cancellation policy, no refund is due.'}`
         : `We're sorry: this booking has had to be cancelled. You'll receive a full refund of ${naira(refund)} to the card or account you paid with, usually within 5 to 10 working days. Our concierge will help you find an alternative.`,
     blocks: [...summary(b), { type: 'cta', label: 'View your booking', url: `${getAppUrl()}/bookings/${b.reference}` }],
-    reason: 'You receive this because you made a booking on Lux Catalog.',
+    reason: 'You receive this because you made a booking on ALLIO.',
   })
   for (const u of await staffAndOwner(b.listing.ownerId)) {
     await send(u.email, u.id, 'booking_cancelled_staff', `Cancelled: ${b.listing.title} (${b.reference})`, {
@@ -93,7 +93,7 @@ async function emailCancelled(bookingId: string, refund: number, by: string) {
       greeting: `Booking cancelled, ${firstName(u.name)}`,
       intro: `${b.guestName}'s booking was cancelled by the ${by}${b.cancelReason ? ` (${b.cancelReason})` : ''}. The dates are open again.${refund > 0 ? ` A refund of ${naira(refund)} is waiting for approval.` : ''}`,
       blocks: [...summary(b), { type: 'cta', label: 'Open bookings', url: `${getAppUrl()}/admin/bookings` }],
-      reason: 'You receive this because a booking on Lux Catalog changed.',
+      reason: 'You receive this because a booking on ALLIO changed.',
     })
   }
 }
@@ -127,7 +127,7 @@ export async function cancelByGuest(bookingId: string, userId: string) {
   return result.refund
 }
 
-// Partner or Lux Catalog cancels: the guest gets everything back.
+// Partner or ALLIO cancels: the guest gets everything back.
 export async function cancelByStaff(bookingId: string, actor: { userId: string; role: 'partner' | 'team' | 'admin' }, reason: string) {
   const refund = await prisma.$transaction(async (tx) => {
     const b = await tx.booking.findUnique({ where: { id: bookingId }, include: { listing: { select: { ownerId: true } } } })
@@ -137,14 +137,14 @@ export async function cancelByStaff(bookingId: string, actor: { userId: string; 
     if (b.unit === 'session' ? b.endDate <= new Date() : toDay(b.endDate) <= lagosToday()) throw new RefundError('This booking has already ended')
     await tx.booking.update({
       where: { id: b.id },
-      data: { status: 'cancelled', cancelledAt: new Date(), cancelledBy: actor.role === 'partner' ? 'partner' : 'Lux Catalog team', cancelReason: reason.slice(0, 300), cautionStatus: 'included' },
+      data: { status: 'cancelled', cancelledAt: new Date(), cancelledBy: actor.role === 'partner' ? 'partner' : 'ALLIO team', cancelReason: reason.slice(0, 300), cautionStatus: 'included' },
     })
     const amount = Number(b.amountDue)
     await tx.refund.create({ data: { bookingId: b.id, kind: 'cancellation', amount, reason: `Cancelled by the ${actor.role === 'partner' ? 'partner' : 'team'}: ${reason}`.slice(0, 400), requestedById: actor.userId } })
     return amount
   })
   await adjustPayoutForCancellation(bookingId, 0).catch((e) => console.error('Payout adjust failed:', e))
-  await emailCancelled(bookingId, refund, actor.role === 'partner' ? 'partner' : 'Lux Catalog team').catch((e) => console.error('Cancel emails failed:', e))
+  await emailCancelled(bookingId, refund, actor.role === 'partner' ? 'partner' : 'ALLIO team').catch((e) => console.error('Cancel emails failed:', e))
   return refund
 }
 
@@ -169,7 +169,7 @@ export async function fileClaim(bookingId: string, partnerId: string, amount: nu
       greeting: `A claim needs a decision, ${firstName(u.name)}`,
       intro: `The partner has claimed ${naira(amount)} of the ${naira(Number(b.cautionDeposit))} caution deposit: "${note.trim().slice(0, 300)}"`,
       blocks: [...summary(full), { type: 'cta', label: 'Decide the claim', url: `${getAppUrl()}/admin/bookings?view=attention` }],
-      reason: 'You receive this because you handle bookings on Lux Catalog.',
+      reason: 'You receive this because you handle bookings on ALLIO.',
     })
   }
 }

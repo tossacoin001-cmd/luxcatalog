@@ -7,15 +7,18 @@
 //
 // Pure module (no DB, no Node APIs) so pages and the PDF builder share it.
 
+import { BRAND } from '@/lib/brand'
 import type { PartnerTypeKey } from '@/lib/partner-requirements'
 
 // Lawyer to confirm: the registered legal entity, RC number and address
 // that contracts with partners. Shown in every agreement's opening.
+// Until the company is registered, the name is ALLIO and the domain. When the
+// CAC name and RC number arrive, put them here and bump every version.
 export const COMPANY = {
-  name: 'Lux Catalog',
-  descriptor: 'the online luxury marketplace operated at luxcatalog.vercel.app and its successor domains',
+  name: BRAND.name,
+  descriptor: `the private concierge operated at ${new URL(BRAND.url).host} and its successor domains, formerly Lux Catalog`,
   address: 'Lagos, Nigeria',
-  email: 'luxurycatalog01@gmail.com',
+  email: BRAND.email,
 }
 
 export type Clause = { heading: string; paragraphs: string[] }
@@ -48,16 +51,16 @@ export const PAYOUT_TIMING_TEXT: Record<string, string> = {
 const MASTER: AgreementTemplate = {
   key: 'master',
   title: 'Partner Agreement',
-  version: '1.0',
+  version: '2.0',
   reviewed: false,
   appliesTo: 'all',
-  summary: 'The main agreement between you and Lux Catalog: how listings, bookings, payments, commission and standards work.',
+  summary: 'The main agreement between you and ALLIO: how listings, bookings, payments, commission and standards work.',
   clauses: [
     {
       heading: 'Who we are and what this agreement covers',
       paragraphs: [
-        `This agreement is between ${COMPANY.name}, ${COMPANY.descriptor} ("Lux Catalog", "we", "us"), and {{businessName}}, represented by {{partnerName}} ("you", "the Partner").`,
-        'Lux Catalog is a marketplace. We present your assets and services to our clients, take bookings and payments for them, and support both sides. You own or are authorised to offer what you list, and you are responsible for delivering it exactly as described.',
+        `This agreement is between ${COMPANY.name}, ${COMPANY.descriptor} ("ALLIO", "we", "us"), and {{businessName}}, represented by {{partnerName}} ("you", "the Partner").`,
+        'ALLIO is a marketplace. We present your assets and services to our clients, take bookings and payments for them, and support both sides. You own or are authorised to offer what you list, and you are responsible for delivering it exactly as described.',
         'This agreement applies together with the schedule for your partner type ({{partnerTypeLabel}}). If the two differ, the schedule applies for matters specific to your category.',
       ],
     },
@@ -80,8 +83,8 @@ const MASTER: AgreementTemplate = {
     {
       heading: 'Bookings and payments',
       paragraphs: [
-        'Clients book and pay through Lux Catalog. We collect payments on your behalf as your limited payment-collection agent, through our payment provider (currently Paystack). Once a client has paid us, their obligation to pay for that booking is met.',
-        'You must not ask a client introduced by Lux Catalog to pay you directly, or add charges outside the platform.',
+        'Clients book and pay through ALLIO. We collect payments on your behalf as your limited payment-collection agent, through our payment provider (currently Paystack). Once a client has paid us, their obligation to pay for that booking is met.',
+        'You must not ask a client introduced by ALLIO to pay you directly, or add charges outside the platform.',
       ],
     },
     {
@@ -96,9 +99,9 @@ const MASTER: AgreementTemplate = {
       ],
     },
     {
-      heading: 'Clients introduced by Lux Catalog',
+      heading: 'Clients introduced by ALLIO',
       paragraphs: [
-        'For 12 months after a client is introduced to you through Lux Catalog, you must not deal with that client directly, or through anyone else, for the same kind of asset or service in a way that avoids our commission.',
+        'For 12 months after a client is introduced to you through ALLIO, you must not deal with that client directly, or through anyone else, for the same kind of asset or service in a way that avoids our commission.',
         'If you do, you must pay us the commission we would have earned, and we may end this agreement.',
       ],
     },
@@ -122,7 +125,7 @@ const MASTER: AgreementTemplate = {
       heading: 'Insurance and responsibility',
       paragraphs: [
         'You will keep the insurance required for your category (see your schedule) in force for as long as you list with us.',
-        'You are responsible for your assets, your staff and contractors, and the services you provide. You agree to compensate Lux Catalog for any claim, loss or penalty caused by your breach of this agreement, your negligence, or your breaking the law.',
+        'You are responsible for your assets, your staff and contractors, and the services you provide. You agree to compensate ALLIO for any claim, loss or penalty caused by your breach of this agreement, your negligence, or your breaking the law.',
         'Our total liability to you under this agreement is limited to the commission we earned from your bookings in the 12 months before the claim. Nothing in this agreement limits liability for fraud, or for death or personal injury caused by negligence.',
       ],
     },
@@ -130,14 +133,14 @@ const MASTER: AgreementTemplate = {
       heading: 'Privacy and confidentiality',
       paragraphs: [
         'You will use client details only to deliver their booking, keep them secure, and comply with the Nigeria Data Protection Act 2023 (and the data protection laws of any other country you operate in).',
-        'You will not market to clients introduced by Lux Catalog, share their details, or disclose their identity or whereabouts to anyone.',
-        'You will keep the terms of this agreement and any non-public information about Lux Catalog confidential.',
+        'You will not market to clients introduced by ALLIO, share their details, or disclose their identity or whereabouts to anyone.',
+        'You will keep the terms of this agreement and any non-public information about ALLIO confidential.',
       ],
     },
     {
       heading: 'Photos, content and reviews',
       paragraphs: [
-        'You allow Lux Catalog to use the photos, videos and content you provide, and your business name and logo, to market your listings and Lux Catalog, for as long as you list with us and for a reasonable time after.',
+        'You allow ALLIO to use the photos, videos and content you provide, and your business name and logo, to market your listings and ALLIO, for as long as you list with us and for a reasonable time after.',
         'Clients may review their experience. We publish genuine reviews and do not remove them because they are negative.',
       ],
     },
@@ -146,7 +149,7 @@ const MASTER: AgreementTemplate = {
       paragraphs: [
         'Either of us may end this agreement with 30 days\' written notice by email.',
         'We may suspend your listings or end this agreement immediately if there is a risk to client safety, suspected fraud, a serious complaint, an expired licence, permit or insurance, or a serious breach of this agreement.',
-        'Confirmed bookings made before the end date must still be honoured, unless we decide it is unsafe to do so. The clauses on payouts owed, clients introduced by Lux Catalog, responsibility and confidentiality continue after this agreement ends.',
+        'Confirmed bookings made before the end date must still be honoured, unless we decide it is unsafe to do so. The clauses on payouts owed, clients introduced by ALLIO, responsibility and confidentiality continue after this agreement ends.',
       ],
     },
     {
@@ -182,7 +185,7 @@ const MASTER: AgreementTemplate = {
 const SHORTLET: AgreementTemplate = {
   key: 'schedule_property',
   title: 'Schedule A: Short-let and Rental Properties',
-  version: '1.0',
+  version: '2.0',
   reviewed: false,
   appliesTo: ['property_host'],
   summary: 'Extra terms for shortlets, long-term rentals and properties for sale.',
@@ -218,7 +221,7 @@ const SHORTLET: AgreementTemplate = {
     {
       heading: 'Deposits and damage',
       paragraphs: [
-        'Security deposits are taken only through Lux Catalog. Damage claims must be made within 48 hours of check-out, with photos and receipts; we will decide them fairly after hearing the guest.',
+        'Security deposits are taken only through ALLIO. Damage claims must be made within 48 hours of check-out, with photos and receipts; we will decide them fairly after hearing the guest.',
       ],
     },
     {
@@ -233,7 +236,7 @@ const SHORTLET: AgreementTemplate = {
 const VEHICLE: AgreementTemplate = {
   key: 'schedule_vehicle',
   title: 'Schedule B: Vehicle Rental',
-  version: '1.0',
+  version: '2.0',
   reviewed: false,
   appliesTo: ['fleet_owner'],
   summary: 'Extra terms for car rental and vehicles for sale.',
@@ -276,7 +279,7 @@ const VEHICLE: AgreementTemplate = {
 const MARINE: AgreementTemplate = {
   key: 'schedule_marine',
   title: 'Schedule C: Boat Cruises, Charters and Aqua Homes',
-  version: '1.0',
+  version: '2.0',
   reviewed: false,
   appliesTo: ['marine_operator'],
   summary: 'Extra terms for boat cruises, charters, aqua homes and vessels for sale.',
@@ -319,7 +322,7 @@ const MARINE: AgreementTemplate = {
 const CHAUFFEUR: AgreementTemplate = {
   key: 'schedule_chauffeur',
   title: 'Schedule D: Chauffeur Services',
-  version: '1.0',
+  version: '2.0',
   reviewed: false,
   appliesTo: ['chauffeur_service'],
   summary: 'Extra terms for chauffeur services.',
@@ -349,7 +352,7 @@ const CHAUFFEUR: AgreementTemplate = {
 const SECURITY: AgreementTemplate = {
   key: 'schedule_security',
   title: 'Schedule E: Close Protection and Security',
-  version: '1.0',
+  version: '2.0',
   reviewed: false,
   appliesTo: ['security_company'],
   summary: 'Extra terms for close protection and security services.',
@@ -364,14 +367,14 @@ const SECURITY: AgreementTemplate = {
     {
       heading: 'Unarmed services only',
       paragraphs: [
-        'Services booked through Lux Catalog are unarmed. Operatives do not carry firearms on these assignments.',
+        'Services booked through ALLIO are unarmed. Operatives do not carry firearms on these assignments.',
         'Operatives act within the law at all times and use no more force than the law allows in self-defence or the defence of others.',
       ],
     },
     {
       heading: 'Incidents',
       paragraphs: [
-        'Any incident during an assignment is reported to the client immediately and to Lux Catalog in writing within 24 hours.',
+        'Any incident during an assignment is reported to the client immediately and to ALLIO in writing within 24 hours.',
       ],
     },
     {
@@ -392,7 +395,7 @@ const SECURITY: AgreementTemplate = {
 const RETAIL: AgreementTemplate = {
   key: 'schedule_retail',
   title: 'Schedule F: Luxury Goods and Interiors',
-  version: '1.0',
+  version: '2.0',
   reviewed: false,
   appliesTo: ['brand_retailer'],
   summary: 'Extra terms for brands and retailers selling luxury goods and interiors.',
@@ -415,7 +418,7 @@ const RETAIL: AgreementTemplate = {
 const AGENT: AgreementTemplate = {
   key: 'schedule_agent',
   title: 'Schedule G: Agents and Brokers',
-  version: '1.0',
+  version: '2.0',
   reviewed: false,
   appliesTo: ['agent'],
   summary: 'Extra terms for agents and brokers listing on behalf of owners.',
@@ -438,7 +441,7 @@ const AGENT: AgreementTemplate = {
 const SERVICES: AgreementTemplate = {
   key: 'schedule_services',
   title: 'Schedule H: Private Services',
-  version: '1.0',
+  version: '2.0',
   reviewed: false,
   appliesTo: ['service_professional'],
   summary: 'Extra terms for professionals who serve clients in their homes and stays.',
@@ -446,7 +449,7 @@ const SERVICES: AgreementTemplate = {
     {
       heading: 'Who attends',
       paragraphs: [
-        'Only you, or a team member who has been vetted and approved by Lux Catalog (identity, police character certificate and, where your trade has one, a recognised certificate), attends a booking. The client is shown the name and photo of the person coming.',
+        'Only you, or a team member who has been vetted and approved by ALLIO (identity, police character certificate and, where your trade has one, a recognised certificate), attends a booking. The client is shown the name and photo of the person coming.',
         'You may not send a substitute who has not been vetted and approved by us in advance. If you cannot attend, tell us at once so we can inform the client.',
       ],
     },
@@ -481,7 +484,7 @@ const SERVICES: AgreementTemplate = {
       heading: 'Prices and payment',
       paragraphs: [
         'The price on your listing includes your time, ingredients, products, equipment and transport within your coverage area, plus only the travel fee shown on the listing. You do not ask clients for extra charges or tips.',
-        'Clients pay through Lux Catalog only. You never ask for or accept payment directly.',
+        'Clients pay through ALLIO only. You never ask for or accept payment directly.',
       ],
     },
     {

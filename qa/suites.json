@@ -12,7 +12,8 @@
     "team-profile-unit",
     "lux-chat-unit",
     "budget-unit",
-    "share-preview-unit"
+    "share-preview-unit",
+    "brand-unit"
   ],
   "e2e": [
     "phase-a-e2e",
@@ -41,7 +42,9 @@
     "db-backup-e2e",
     "share-preview-e2e",
     "auth-e2e",
-    "ratelimit-e2e"
+    "ratelimit-e2e",
+    "rebrand-e2e",
+    "install-app-e2e"
   ],
   "ui": [
     "phase-a-ui",
@@ -63,6 +66,8 @@
     "team-manage-ui",
     "lux-chat-ui",
     "budget-ui",
-    "a11y-polish-ui"
+    "a11y-polish-ui",
+    "rebrand-ui",
+    "install-app-ui"
   ]
 }

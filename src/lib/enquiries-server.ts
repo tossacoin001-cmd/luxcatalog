@@ -38,7 +38,7 @@ export async function notifyEnquiry(id: string) {
         { type: 'bullets', items: details },
         { type: 'cta', label: owner ? 'Open your dashboard' : 'Open enquiries', url: `${getAppUrl()}${owner ? '/admin' : '/admin/inquiries'}` },
       ],
-      reason: 'You receive this because you handle enquiries on Lux Catalog.',
+      reason: 'You receive this because you handle enquiries on ALLIO.',
     })
   }
   await send(e.email, e.userId, 'inquiry_received', viewing ? `Viewing request received: ${what}` : brief ? `We’ve received your request: ${what}` : `We’ve received your enquiry: ${what}`, {
@@ -51,6 +51,6 @@ export async function notifyEnquiry(id: string) {
         ? `We’ve received your request for ${what}. A specialist will reply personally, usually within a few hours.`
         : `We’ve received your enquiry about ${what}. A specialist will reply personally, usually within a few hours.`,
     blocks: [{ type: 'paragraph', text: `Your message: “${e.message.slice(0, 600)}”` }, ...(listingUrl ? [{ type: 'cta' as const, label: 'View the listing', url: listingUrl }] : [])],
-    reason: 'You receive this because you contacted Lux Catalog.',
+    reason: 'You receive this because you contacted ALLIO.',
   })
 }

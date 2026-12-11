@@ -1,4 +1,4 @@
-// What each kind of partner must provide before they can list on Lux Catalog.
+// What each kind of partner must provide before they can list on ALLIO.
 // One source of truth for the application form, the admin review screen and
 // the Watchdog (document expiry). Grounded in Nigerian requirements researched
 // 2026-10-08: CAC registration, NSCDC private guard licensing, LASWA/NIWA
@@ -60,10 +60,10 @@ const IDENTITY: DocRequirement[] = [
 
 const COMMON_DECLARATIONS: Declaration[] = [
   { key: 'accurate', text: 'Everything in this application and my listings is true and up to date.' },
-  { key: 'standards', text: 'I will meet the Lux Catalog standard: punctual, discreet, clean and exactly as listed.' },
+  { key: 'standards', text: 'I will meet the ALLIO standard: punctual, discreet, clean and exactly as listed.' },
   {
     key: 'no_circumvention',
-    text: 'I will not take clients introduced by Lux Catalog off the platform to avoid its commission.',
+    text: 'I will not take clients introduced by ALLIO off the platform to avoid its commission.',
   },
 ]
 
@@ -158,7 +158,7 @@ export const PARTNER_TYPES: PartnerTypeSpec[] = [
       { kind: 'vehicle_insurance', label: 'Vehicle insurance', help: 'If you provide vehicles: insurance covering hire.', required: false, expires: true },
       { kind: 'police_clearance', label: 'Police clearance', help: 'Police character certificate for each chauffeur, if available.', required: false },
     ],
-    declarations: [...COMMON_DECLARATIONS, { key: 'vetted', text: 'Every chauffeur is vetted, trained and represents Lux Catalog with discretion.' }],
+    declarations: [...COMMON_DECLARATIONS, { key: 'vetted', text: 'Every chauffeur is vetted, trained and represents ALLIO with discretion.' }],
   },
   {
     key: 'security_company',
@@ -213,7 +213,7 @@ export const PARTNER_TYPES: PartnerTypeSpec[] = [
     ],
     declarations: [
       ...COMMON_DECLARATIONS,
-      { key: 'fees', text: 'I will not charge clients agency fees above the legal limit or any fee not shown on Lux Catalog.' },
+      { key: 'fees', text: 'I will not charge clients agency fees above the legal limit or any fee not shown on ALLIO.' },
     ],
   },
   {
@@ -256,7 +256,7 @@ export const PARTNER_TYPES: PartnerTypeSpec[] = [
       { key: 'conduct', text: 'I will behave professionally in every client’s home. Any sexual conduct, harassment or theft ends my partnership immediately.' },
       { key: 'discretion', text: 'I will never photograph, record or post about clients, their guests or their homes.' },
       { key: 'hygiene', text: 'My tools, products and equipment are clean, safe and sanitised for every client.' },
-      { key: 'in_person', text: 'Only I, or team members vetted and approved by Lux Catalog, will attend bookings.' },
+      { key: 'in_person', text: 'Only I, or team members vetted and approved by ALLIO, will attend bookings.' },
     ],
   },
 ]
@@ -316,7 +316,7 @@ export function missingForSubmit(app: AppForCheck): string[] {
   }
   if (spec.key === 'service_professional') {
     const banned = findBannedTerms(app.businessName, app.about)
-    if (banned.length) missing.push(`Remove these words from your details, they are not allowed on Lux Catalog: ${banned.map((t) => `“${t}”`).join(', ')}`)
+    if (banned.length) missing.push(`Remove these words from your details, they are not allowed on ALLIO: ${banned.map((t) => `“${t}”`).join(', ')}`)
   }
   const accepted = (app.declarations ?? {}) as Record<string, string>
   for (const d of spec.declarations) if (!accepted[d.key]) missing.push(`Accept: “${d.text}”`)

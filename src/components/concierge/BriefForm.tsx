@@ -13,7 +13,7 @@ const label = 'block text-[11px] tracking-[0.15em] uppercase mb-1.5'
 const muted = { color: '#5e584c', fontFamily: 'var(--font-inter)' }
 
 // "Tell us what you are looking for": a short request that goes straight to
-// the Lux Catalog team (no account needed). WhatsApp is only offered as a
+// the ALLIO team (no account needed). WhatsApp is only offered as a
 // plain link once the request is sent.
 export default function BriefForm({ topic, initialMessage = '', onDone }: { topic: string; initialMessage?: string; onDone?: () => void }) {
   const { data: session } = useSession()
@@ -61,7 +61,7 @@ export default function BriefForm({ topic, initialMessage = '', onDone }: { topi
         </p>
         <p className="text-xs" style={muted}>
           Prefer to talk now?{' '}
-          <a data-wa-fallback href={whatsappLink(`Hello, I just sent a request on Lux Catalog${topic ? ` about: ${topic}` : ''}.`)} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: '#7a5c24' }}>
+          <a data-wa-fallback href={whatsappLink(`Hello, I just sent a request on ALLIO${topic ? ` about: ${topic}` : ''}.`)} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: '#7a5c24' }}>
             Message us on WhatsApp
           </a>
           .

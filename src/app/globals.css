@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* === LUX COLOUR SYSTEM: ivory ground, ink text, one brass accent === */
+  /* === ALLIO COLOUR SYSTEM: ivory ground, ink text, one brass accent === */
   --color-lux-bg:       #f4f0e8;   /* ground */
   --color-lux-surface:  #fbf9f4;   /* paper */
   --color-lux-surface2: #ece6d9;
@@ -289,7 +289,7 @@ a, button, [role='button'], label, summary {
 }
 
 /* =====================================================================
-   LUX ORB: the floating chat icon. All of it is still for people who asked
+   CHAT ORB: the floating chat icon. All of it is still for people who asked
    for reduced motion, and hidden from the keyboard-less screen-reader tree.
    ===================================================================== */
 .lux-orb-body {

@@ -78,7 +78,7 @@ export default function SessionBookingPanel({ listingId }: { listingId: string }
   const [days, setDays] = useState<{ key: string; days: Record<string, string[]> } | null>(null)
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState<string | null>(null)
-  // The guest's own Lux Catalog stays on the chosen day (for the address).
+  // The guest's own ALLIO stays on the chosen day (for the address).
   const [stays, setStays] = useState<{ date: string; list: StayRef[] } | null>(null)
 
   useEffect(() => {
@@ -356,7 +356,7 @@ export default function SessionBookingPanel({ listingId }: { listingId: string }
             )}
             {monthDaysFree && !Object.values(monthDaysFree).some((s) => s.length) && (
               <p className="mt-2 text-xs" style={text}>
-                No free days this month. Try the next month or ask Lux.
+                No free days this month. Try the next month or ask ALLIO.
               </p>
             )}
           </div>
@@ -405,7 +405,7 @@ export default function SessionBookingPanel({ listingId }: { listingId: string }
                 className="w-full text-left p-3 text-sm"
                 style={{ background: 'rgba(122,92,36,0.05)', border: '1px dashed rgba(20,19,15,0.25)', color: '#7a5c24', fontFamily: 'var(--font-inter)' }}
               >
-                At my Lux Catalog stay: {st.title}
+                At my ALLIO stay: {st.title}
                 <span className="block text-xs mt-0.5" style={text}>
                   {st.location} · fills in the address; add your flat or unit
                 </span>
@@ -513,7 +513,7 @@ export default function SessionBookingPanel({ listingId }: { listingId: string }
       <p className="flex items-start gap-2 text-xs leading-relaxed" style={text}>
         <ShieldCheck size={14} className="shrink-0 mt-0.5" style={{ color: '#7a5c24' }} />
         <span>
-          Every professional is identity and police checked by Lux Catalog.{' '}
+          Every professional is identity and police checked by ALLIO.{' '}
           <strong style={{ color: '#3a362d', fontWeight: 500 }}>{info.policy.label} cancellation.</strong> {info.policy.summary}
         </span>
       </p>

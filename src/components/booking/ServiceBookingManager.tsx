@@ -132,7 +132,7 @@ export default function ServiceBookingManager({ listingId, published }: { listin
         </span>
       </label>
 
-      <Section title="Packages" hint={`What guests can book. The listing shows your cheapest package as its "From" price.${floorText ? ` ${floorText} on Lux Catalog.` : ''}`}>
+      <Section title="Packages" hint={`What guests can book. The listing shows your cheapest package as its "From" price.${floorText ? ` ${floorText} on ALLIO.` : ''}`}>
         {s.packages.map((p, i) => (
           <div key={p.id ?? `new-${i}`} data-package-row className="p-4 space-y-3" style={{ border: '1px solid #d6cfbf', background: '#f4f0e8' }}>
             <div className="flex items-start gap-2">

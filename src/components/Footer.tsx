@@ -1,3 +1,4 @@
+import BrandLogo from '@/components/BrandLogo'
 import Link from 'next/link'
 import { MessageCircle, Phone } from 'lucide-react'
 import { whatsappLink, PHONE_LINK, PHONE_DISPLAY } from '@/lib/contact'
@@ -25,6 +26,7 @@ const footerLinks = {
     { label: 'Contact', href: '/contact' },
     { label: 'Privacy Policy', href: '/privacy' },
     { label: 'Terms of Service', href: '/terms' },
+    { label: 'Get the app', href: '/app' },
   ],
 }
 
@@ -41,19 +43,20 @@ export default function Footer() {
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-0 justify-between">
           {/* Brand */}
           <div className="max-w-xs">
-            <Link href="/" className="inline-flex items-center min-h-11" aria-label="Lux Catalog, home">
-              <span data-wordmark className="text-3xl leading-none" style={{ color: '#14130f' }}>Lux Catalog</span>
+            <Link href="/" className="inline-flex items-center min-h-11" aria-label="ALLIO, home">
+              <BrandLogo className="h-8 w-auto" />
             </Link>
             <p
               className="mt-5 text-sm leading-relaxed"
               style={{ color: '#5e584c', fontFamily: 'var(--font-inter)' }}
             >
-              The definitive platform for discovering and acquiring the world&apos;s finest luxury assets.
+              <span className="block text-base italic" style={{ color: '#14130f', fontFamily: 'var(--font-playfair)' }}>All in one. Privately yours.</span>
+              <span className="block mt-2">Homes, stays, cars, yachts and security, arranged by one private team.</span>
             </p>
             {/* Direct contact */}
             <div className="mt-4 flex flex-col">
               <a
-                href={whatsappLink("Hello, I'd like to speak with a Lux Catalog specialist.")}
+                href={whatsappLink("Hello, I'd like to speak with an ALLIO specialist.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 min-h-11 text-sm transition-colors hover:text-lux-text w-fit"
@@ -110,7 +113,7 @@ export default function Footer() {
             className="text-xs tracking-wider"
             style={{ color: '#5e584c', fontFamily: 'var(--font-inter)' }}
           >
-            &copy; {new Date().getFullYear()} Lux Catalog. All rights reserved.
+            &copy; {new Date().getFullYear()} ALLIO. All rights reserved.
           </p>
           <p
             className="text-xs tracking-wider"

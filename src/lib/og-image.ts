@@ -1,10 +1,12 @@
 import sharp from 'sharp'
 import { categoryImages } from '@/lib/utils'
 import { OG, ogSourceAllowed } from '@/lib/og'
+import { tileSvg } from '@/lib/brand'
+import { wordmarkShapes } from '@/lib/brand-art'
 
 // The picture shown when a link is shared: a real photograph, cropped to the
 // shape every app expects (1200 by 630), saved as a JPEG small enough for
-// WhatsApp, with a small Lux Catalog mark in the corner. Pure sharp: no fonts
+// WhatsApp, with the small ALLIO mark in the corner. Pure sharp: no fonts
 // are needed, so it looks the same everywhere.
 
 const HOME_PHOTO = 'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1600&q=80'
@@ -17,11 +19,8 @@ export function categoryPhoto(category: string): string {
 }
 export const homePhoto = () => HOME_PHOTO
 
-// A square mark, drawn with shapes only: ink, an ivory "L" and a brass point.
-const MARK = (px: number) =>
-  Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 64 64"><rect width="64" height="64" fill="#14130f"/><path d="M17 12h10v32h21v10H17z" fill="#f4f0e8"/><rect x="44" y="12" width="7" height="7" fill="#c9a867" transform="rotate(45 47.5 15.5)"/></svg>`,
-  )
+// The ALLIO mark (the keyhole A, ivory on ink), drawn with shapes only.
+const MARK = (px: number) => Buffer.from(tileSvg(px))
 
 async function fetchPhoto(url: string): Promise<Buffer | null> {
   if (!ogSourceAllowed(url)) return null
@@ -52,9 +51,12 @@ async function frame(input: Buffer): Promise<Buffer> {
   return sharp(marked).jpeg({ quality: 36, mozjpeg: true }).toBuffer()
 }
 
-// Last resort when no photo can be fetched: the house colour with the mark.
+// Last resort when no photo can be fetched: the drawn ALLIO wordmark, ivory
+// on ink, centred so a square crop (WhatsApp) still shows it. Shapes only.
 async function brandCard(): Promise<Buffer> {
-  const bg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${OG.width}" height="${OG.height}"><rect width="100%" height="100%" fill="#f4f0e8"/><rect x="540" y="165" width="120" height="120" fill="#14130f"/><path d="M570 190h14v50h38v14h-52z" fill="#f4f0e8"/><rect x="200" y="400" width="800" height="2" fill="#c9a867"/></svg>`)
+  const bg = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${OG.width}" height="${OG.height}"><rect width="100%" height="100%" fill="#14130f"/><g transform="translate(366 245) scale(1.04)">${wordmarkShapes('#f4f0e8', '#c9a867')}</g><rect x="520" y="410" width="160" height="2" fill="#c9a867"/></svg>`,
+  )
   return sharp(bg).jpeg({ quality: 82 }).toBuffer()
 }
 

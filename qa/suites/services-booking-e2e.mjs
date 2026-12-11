@@ -161,7 +161,7 @@ check('a proper address is required', r.status === 400 && /address/i.test(r.json
 r = await P.req('/api/bookings', { method: 'POST', body: sess() })
 check('a partner cannot book their own service', r.status === 403, r.status)
 r = await G.req('/api/bookings', { method: 'POST', body: sess() })
-check('valid booking goes to Paystack', r.status === 200 && /paystack/.test(r.json?.url ?? '') && /^LUX-/.test(r.json?.reference ?? ''), `${r.status} ${JSON.stringify(r.json)}`)
+check('valid booking goes to Paystack', r.status === 200 && /paystack/.test(r.json?.url ?? '') && /^ALO-/.test(r.json?.reference ?? ''), `${r.status} ${JSON.stringify(r.json)}`)
 const ref1 = r.json?.reference
 let b1 = await booking(ref1)
 check('held as a session awaiting payment', b1?.unit === 'session' && b1.status === 'pending_payment' && b1.units === 1, JSON.stringify(b1 && { unit: b1.unit, status: b1.status }))

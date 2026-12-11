@@ -22,7 +22,7 @@ check('a very long address is refused', !A('https://images.unsplash.com/' + 'a'.
 
 console.log('2. The preview words for a listing')
 const t = listingPreviewText({ title: 'Banana Island Villa', priceDisplay: '₦1,900,000,000', price: 1_900_000_000, location: 'Banana Island, Lagos', description: 'A seven-bedroom waterfront villa with a private jetty.', mode: 'sale' })
-check('the title is the listing name', t.title === 'Banana Island Villa | Lux Catalog', t)
+check('the title is the listing name', t.title === 'Banana Island Villa | ALLIO', t)
 check('the description leads with the price and the place, then says what it is', /^₦1,900,000,000 · Banana Island, Lagos\. A seven-bedroom waterfront villa/.test(t.description), t.description)
 check('it stays short enough for every app (under 200 characters)', t.description.length <= 200, t.description.length)
 const long = listingPreviewText({ title: 'X', priceDisplay: '₦1', price: 1, location: 'Lagos', description: 'word '.repeat(200), mode: 'sale' })

@@ -119,7 +119,7 @@ export default function InquiryModal({ listingId, listingTitle }: InquiryModalPr
                 </p>
                 <p className="text-xs" style={muted}>
                   A copy is on its way to your email. Prefer to talk now?{' '}
-                  <a data-wa-fallback href={whatsappLink(`Hello, I just sent ${sent === 'viewing' ? 'a viewing request' : 'an enquiry'} about "${listingTitle}" on Lux Catalog.`)} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: '#7a5c24' }}>
+                  <a data-wa-fallback href={whatsappLink(`Hello, I just sent ${sent === 'viewing' ? 'a viewing request' : 'an enquiry'} about "${listingTitle}" on ALLIO.`)} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: '#7a5c24' }}>
                     Message us on WhatsApp
                   </a>
                   .

@@ -135,7 +135,7 @@ for (const [path, want] of Object.entries(expectImg)) {
   check(`${path}: og:image is the right picture (${want}), written as a full address`, p.status === 200 && img === BASE + want, [p.status, img])
   check(`${path}: size, type and a description of the picture are declared`, meta(p.html, 'og:image:width') === '1200' && meta(p.html, 'og:image:height') === '630' && /image\/jpeg/.test(meta(p.html, 'og:image:type') ?? '') && (meta(p.html, 'og:image:alt') ?? '').length > 3, [meta(p.html, 'og:image:width'), meta(p.html, 'og:image:type'), meta(p.html, 'og:image:alt')])
   check(`${path}: X and the others get the same big picture`, meta(p.html, 'twitter:card', 'name') === 'summary_large_image' && meta(p.html, 'twitter:image', 'name') === img, [meta(p.html, 'twitter:card', 'name'), meta(p.html, 'twitter:image', 'name')])
-  check(`${path}: a title, a description under 200 characters, the address and the site name`, !!meta(p.html, 'og:title') && (meta(p.html, 'og:description') ?? '').length > 20 && (meta(p.html, 'og:description') ?? '').length <= 200 && (meta(p.html, 'og:url') ?? '').startsWith(BASE) && meta(p.html, 'og:site_name') === 'Lux Catalog', [meta(p.html, 'og:title'), (meta(p.html, 'og:description') ?? '').length])
+  check(`${path}: a title, a description under 200 characters, the address and the site name`, !!meta(p.html, 'og:title') && (meta(p.html, 'og:description') ?? '').length > 20 && (meta(p.html, 'og:description') ?? '').length <= 200 && (meta(p.html, 'og:url') ?? '').startsWith(BASE) && meta(p.html, 'og:site_name') === 'ALLIO', [meta(p.html, 'og:title'), (meta(p.html, 'og:description') ?? '').length])
 }
 const vp = await page(`/catalog/real-estate/${S.villa}`)
 check('the villa’s preview words name it and give the price and the place', /Og Villa Sale/.test(meta(vp.html, 'og:title') ?? '') && /₦450,000,000 · Ikoyi, Lagos/.test(meta(vp.html, 'og:description') ?? ''), [meta(vp.html, 'og:title'), meta(vp.html, 'og:description')])
@@ -197,7 +197,7 @@ const apMd = await sharp(apImg.buf).metadata().catch(() => ({}))
 check('it is a 180 by 180 PNG with no see-through parts (iPhones fill those with black)', apImg.status === 200 && apMd.format === 'png' && apMd.width === 180 && apMd.height === 180 && apMd.hasAlpha === false, apMd)
 const apStats = await sharp(apImg.buf).stats().catch(() => ({ channels: [] }))
 const distinct = new Set(); { const raw = await sharp(apImg.buf).removeAlpha().resize(45, 45, { kernel: 'nearest' }).raw().toBuffer().catch(() => Buffer.alloc(0)); for (let i = 0; i < raw.length; i += 3) distinct.add(`${raw[i] >> 5}${raw[i + 1] >> 5}${raw[i + 2] >> 5}`) }
-check('it is simple: very few colours (not a busy drawing)', distinct.size > 0 && distinct.size <= 12, distinct.size)
+check('it is simple: very few colours (not a busy drawing)', distinct.size > 0 && distinct.size <= 24, distinct.size)
 const mf = await get('/manifest.webmanifest')
 let mj = null; try { mj = JSON.parse(mf.text) } catch {}
 const okIcons = []

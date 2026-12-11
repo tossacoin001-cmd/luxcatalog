@@ -4,7 +4,7 @@ import { priceCaption } from '@/lib/listing-views'
 import { quote, selectionToRange } from '@/lib/booking'
 import { blockedRanges, bookableListing } from '@/lib/booking-server'
 
-// Discover and Lux share this: a brief with several needs, each answered from
+// Discover and ALLIO share this: a brief with several needs, each answered from
 // real, published listings of the right kind, with real availability for the
 // dates given. Our own rules choose and order everything, so nothing can be
 // invented.

@@ -46,18 +46,18 @@ export async function createStaffInvitation({
   const link = `${getAppUrl()}/invite?token=${token}`
   const mail = actionEmail({
     heading:
-      role === 'admin' ? 'You have been invited as an admin' : role === 'team' ? 'Welcome to the Lux Catalog team' : 'You have been invited as a partner',
+      role === 'admin' ? 'You have been invited as an admin' : role === 'team' ? 'Welcome to the ALLIO team' : 'You have been invited as a partner',
     body:
       role === 'admin'
-        ? 'You have been given full admin access to Lux Catalog. Accept within 7 days to set up your account.'
+        ? 'You have been given full admin access to ALLIO. Accept within 7 days to set up your account.'
         : role === 'team'
-          ? 'You have been added to the Lux Catalog team, with access to listings, enquiries, orders and partner applications. Accept within 7 days to set up your account.'
-          : 'You have been invited to list and manage your assets on Lux Catalog. Accept within 7 days to set up your account.',
+          ? 'You have been added to the ALLIO team, with access to listings, enquiries, orders and partner applications. Accept within 7 days to set up your account.'
+          : 'You have been invited to list and manage your assets on ALLIO. Accept within 7 days to set up your account.',
     actionLabel: 'Accept invitation',
     actionUrl: link,
   })
   let emailed = true
-  const subject = 'Your Lux Catalog invitation'
+  const subject = 'Your ALLIO invitation'
   try {
     await sendEmail({ to: normalized, subject, ...mail })
     await prisma.emailLog.create({ data: { to: normalized, kind: 'staff_invite', subject, status: 'sent' } })

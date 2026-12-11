@@ -51,7 +51,7 @@ export async function POST(req: Request) {
         messages: [
           {
             role: 'user',
-            content: `You write for Lux Catalog, a luxury marketplace in Lagos. A client answered: ${JSON.stringify(prefs)}. These listings were already chosen for them (do not add or remove any):\n${matches.map((m) => `- ${m.slug}: ${m.title} | ${m.category} | ${m.priceDisplay} | ${byslug.get(m.slug)?.location}`).join('\n')}\nReply with JSON only: {"summary": "one elegant sentence", "reasons": {"<slug>": "one or two sentences on why it suits them"}}`,
+            content: `You write for ALLIO, a luxury marketplace in Lagos. A client answered: ${JSON.stringify(prefs)}. These listings were already chosen for them (do not add or remove any):\n${matches.map((m) => `- ${m.slug}: ${m.title} | ${m.category} | ${m.priceDisplay} | ${byslug.get(m.slug)?.location}`).join('\n')}\nReply with JSON only: {"summary": "one elegant sentence", "reasons": {"<slug>": "one or two sentences on why it suits them"}}`,
           },
         ],
       })

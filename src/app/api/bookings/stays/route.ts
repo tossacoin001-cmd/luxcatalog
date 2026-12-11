@@ -4,7 +4,7 @@ import { prisma } from '@/lib/prisma'
 import { isDay, toDate } from '@/lib/booking'
 
 // The signed-in guest's own confirmed stays covering a night (check-out day
-// excluded), so a Private Service can be booked "at my Lux Catalog stay".
+// excluded), so a Private Service can be booked "at my ALLIO stay".
 export async function GET(req: Request) {
   const session = await getSession()
   if (!session) return NextResponse.json({ error: 'Sign in first' }, { status: 401 })

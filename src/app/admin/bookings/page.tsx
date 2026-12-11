@@ -53,7 +53,7 @@ export default async function AdminBookingsPage({ searchParams }: { searchParams
       take: 200,
       include: {
         listing: { select: { title: true, bookingSettings: { select: { requireGuestId: true } } } },
-        // Guest concerns are for Lux Catalog's team only, never the partner.
+        // Guest concerns are for ALLIO's team only, never the partner.
         concerns: isPartner ? false : { orderBy: { createdAt: 'asc' } },
       },
     }),

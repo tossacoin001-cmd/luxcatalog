@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const { category } = await params
   const key = categorySlugMap[category]
   if (!key) return { title: 'Not Found' }
-  return pageMeta({ title: categoryTitle(key), description: categoryDescription(key), path: `/catalog/${category}`, image: { path: OG.category(category), alt: `${categoryLabels[key]} on Lux Catalog` } })
+  return pageMeta({ title: categoryTitle(key), description: categoryDescription(key), path: `/catalog/${category}`, image: { path: OG.category(category), alt: `${categoryLabels[key]} on ALLIO` } })
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {

@@ -15,7 +15,7 @@ const transporter = smtpConfigured
     })
   : null
 
-const FROM = process.env.EMAIL_FROM ?? `Lux Catalog <${process.env.SMTP_USER ?? 'no-reply@localhost'}>`
+const FROM = process.env.EMAIL_FROM ?? `ALLIO <${process.env.SMTP_USER ?? 'no-reply@localhost'}>`
 
 export const emailConfigured = smtpConfigured
 
@@ -71,7 +71,7 @@ export function actionEmail({ heading, body, actionLabel, actionUrl }: { heading
   const html = `
 <div style="background:#f4f0e8;padding:40px 16px;font-family:Arial,Helvetica,sans-serif">
   <div style="max-width:480px;margin:0 auto;background:#fbf9f4;border:1px solid #d6cfbf;padding:32px">
-    <p style="color:#7a5c24;font-size:11px;letter-spacing:3px;text-transform:uppercase;margin:0 0 16px">Lux Catalog</p>
+    <p style="color:#7a5c24;font-size:11px;letter-spacing:3px;text-transform:uppercase;margin:0 0 16px">ALLIO</p>
     <h1 style="color:#14130f;font-family:Georgia,serif;font-weight:normal;font-size:24px;margin:0 0 16px">${heading}</h1>
     <p style="color:#5e584c;font-size:14px;line-height:1.6;margin:0 0 24px">${body}</p>
     <a href="${actionUrl}" style="display:inline-block;background:#14130f;color:#f4f0e8;text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:12px 24px">${actionLabel}</a>

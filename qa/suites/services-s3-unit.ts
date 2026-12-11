@@ -27,7 +27,7 @@ check('at most 5 reports per booking', MAX_CONCERNS_PER_BOOKING === 5)
 
 console.log('3. Stay prefill')
 const stay = { reference: 'LUX-ABC234', title: 'Ikoyi Penthouse', location: 'Ikoyi, Lagos' }
-check('address names the stay and its reference', stayAddress(stay) === 'Ikoyi Penthouse, Ikoyi, Lagos (Lux Catalog stay LUX-ABC234). Flat/unit: ', stayAddress(stay))
+check('address names the stay and its reference', stayAddress(stay) === 'Ikoyi Penthouse, Ikoyi, Lagos (ALLIO stay LUX-ABC234). Flat/unit: ', stayAddress(stay))
 check('area found from the stay location', areaFromLocation('Ikoyi, Lagos', ['Ikoyi', 'Victoria Island']) === 'Ikoyi')
 check('VI shorthand recognised', areaFromLocation('Adeola Odeku, VI, Lagos', ['Ikoyi', 'Victoria Island']) === 'Victoria Island')
 check('longest match wins (Lekki Phase 1 over Lekki)', areaFromLocation('Lekki Phase 1, Lagos', ['Lekki–Ajah', 'Lekki Phase 1']) === 'Lekki Phase 1')

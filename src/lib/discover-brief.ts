@@ -327,7 +327,7 @@ export function describeBrief(brief: Brief): string {
   const places = (brief.location ?? []).map(areaLabel).filter(Boolean)
   const taste = (brief.lifestyle ?? []).map(tasteLabel).filter(Boolean)
   return [
-    'Hello, I used Discover on Lux Catalog and would like a specialist’s help.',
+    'Hello, I used Discover on ALLIO and would like a specialist’s help.',
     '',
     ...lines,
     ...(places.length ? ['', `Where: ${places.join(', ')}`] : []),

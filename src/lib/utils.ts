@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand'
 import { type ClassValue, clsx } from 'clsx'
 import { twMerge } from 'tailwind-merge'
 
@@ -11,8 +12,13 @@ export function cn(...inputs: ClassValue[]) {
 // here guards every call site without needing to touch the env var itself.
 const BOM = String.fromCharCode(0xfeff)
 
-export function getAppUrl(fallback = 'https://luxcatalog.vercel.app'): string {
-  const raw = process.env.NEXT_PUBLIC_APP_URL || fallback
+export function getAppUrl(fallback: string = BRAND.url): string {
+  // A preview deployment (before the real domain is connected) uses its own
+  // address, so its links, canonical tags and payment returns stay on the preview.
+  const env = process.env.NEXT_PUBLIC_VERCEL_ENV || process.env.VERCEL_ENV
+  const host = process.env.NEXT_PUBLIC_VERCEL_URL || process.env.VERCEL_URL
+  const preview = env === 'preview' && host ? `https://${host}` : ''
+  const raw = process.env.NEXT_PUBLIC_APP_URL || preview || fallback
   return (raw.startsWith(BOM) ? raw.slice(1) : raw).trim()
 }
 

@@ -1,5 +1,6 @@
 'use client'
 
+import BrandLogo from '@/components/BrandLogo'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import UserMenu from '@/components/UserMenu'
@@ -123,8 +124,8 @@ export default function Navbar() {
         }}
       >
         {/* Logo */}
-        <Link href="/" className="flex-shrink-0 inline-flex items-center min-h-11" aria-label="Lux Catalog, home">
-          <span data-wordmark className="text-[1.45rem] md:text-[1.65rem] leading-none" style={{ color: '#14130f' }}>Lux Catalog</span>
+        <Link href="/" className="flex-shrink-0 inline-flex items-center min-h-11" aria-label="ALLIO, home">
+          <BrandLogo className="h-[22px] md:h-[26px] w-auto" />
         </Link>
 
         {/* Desktop nav */}

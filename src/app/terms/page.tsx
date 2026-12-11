@@ -4,16 +4,16 @@ import Footer from '@/components/Footer'
 import { PHONE_DISPLAY } from '@/lib/contact'
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = pageMeta({ title: "Terms of Service", description: "The terms for browsing, enquiring, booking and listing on Lux Catalog, including payments, cancellations and partner conduct.", path: '/terms' })
+export const metadata: Metadata = pageMeta({ title: "Terms of Service", description: "The terms for browsing, enquiring, booking and listing on ALLIO, including payments, cancellations and partner conduct.", path: '/terms' })
 
 const sections = [
   {
     heading: '1. Acceptance of Terms',
-    body: `By accessing or using Lux Catalog ("we", "us", "our", "the Platform"), you agree to be bound by these Terms of Service. If you do not agree, please do not use the Platform.`,
+    body: `By accessing or using ALLIO ("we", "us", "our", "the Platform"), you agree to be bound by these Terms of Service. If you do not agree, please do not use the Platform.`,
   },
   {
     heading: '2. Nature of the Service',
-    body: `Lux Catalog is a curated marketplace and referral platform for luxury real estate, shortlets, vehicles, yachts, interior decor, and related lifestyle services. For most categories, we facilitate introductions and enquiries between clients and asset owners, agents, or vetted service providers, we are not automatically a party to every underlying sale, lease, or booking unless explicitly stated.`,
+    body: `ALLIO is a curated marketplace and referral platform for luxury real estate, shortlets, vehicles, yachts, interior decor, and related lifestyle services. For most categories, we facilitate introductions and enquiries between clients and asset owners, agents, or vetted service providers, we are not automatically a party to every underlying sale, lease, or booking unless explicitly stated.`,
   },
   {
     heading: '3. Enquiries, Reservations & Deposits',
@@ -21,7 +21,7 @@ const sections = [
   },
   {
     heading: '4. Executive Transport & Security Services',
-    body: `"Lux Drive," "Lux Shield," "Lux Escort," and "Lux Arrival" are Lux Catalog service brands under which we connect clients with licensed, independently vetted transport and protection providers. Lux Catalog does not itself employ armed personnel or operate as a private security firm. All such services are subject to the terms, licensing, and insurance of the fulfilling provider, which will be disclosed to you before any booking is confirmed.`,
+    body: `"ALLIO Drive," "ALLIO Shield," "ALLIO Escort," and "ALLIO Arrival" are ALLIO service brands under which we connect clients with licensed, independently vetted transport and protection providers. ALLIO does not itself employ armed personnel or operate as a private security firm. All such services are subject to the terms, licensing, and insurance of the fulfilling provider, which will be disclosed to you before any booking is confirmed.`,
   },
   {
     heading: '5. User Accounts',
@@ -33,11 +33,11 @@ const sections = [
   },
   {
     heading: '7. Intellectual Property',
-    body: `All content on the Platform, including text, images, and branding, is the property of Lux Catalog or its licensors and may not be reproduced without permission, except as necessary to use the Platform normally.`,
+    body: `All content on the Platform, including text, images, and branding, is the property of ALLIO or its licensors and may not be reproduced without permission, except as necessary to use the Platform normally.`,
   },
   {
     heading: '8. Limitation of Liability',
-    body: `The Platform is provided "as is." To the fullest extent permitted by law, Lux Catalog is not liable for indirect, incidental, or consequential damages arising from your use of the Platform or any transaction facilitated through it.`,
+    body: `The Platform is provided "as is." To the fullest extent permitted by law, ALLIO is not liable for indirect, incidental, or consequential damages arising from your use of the Platform or any transaction facilitated through it.`,
   },
   {
     heading: '9. Governing Law',

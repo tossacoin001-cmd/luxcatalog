@@ -8,7 +8,7 @@ const MAX_BODY = 30_000
 const MAX_MESSAGES = 20
 const MAX_CHARS = 600
 
-// Lux, the chat. Reads the conversation, answers from real listings, never
+// ALLIO, the chat. Reads the conversation, answers from real listings, never
 // takes payment or documents, and is rate limited per visitor.
 export async function POST(req: Request) {
   if (!(await rateLimit(`lux:${clientIp(req.headers)}`, 30, 3_600_000))) {
@@ -41,7 +41,7 @@ export async function POST(req: Request) {
   try {
     return NextResponse.json(await luxAnswer(messages, listingSlug))
   } catch (err) {
-    console.error('Lux error:', err)
+    console.error('ALLIO error:', err)
     return NextResponse.json({ error: 'Something went wrong on my side. Please try again, or ask for a person.' }, { status: 500 })
   }
 }

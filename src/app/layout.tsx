@@ -5,6 +5,7 @@ import CurrencyProvider from '@/components/CurrencyProvider'
 import CartProvider from '@/components/CartProvider'
 import ConfirmProvider from '@/components/ConfirmProvider'
 import { MotionProvider } from '@/components/motion/Reveal'
+import ServiceWorker from '@/components/ServiceWorker'
 import { getAppUrl } from '@/lib/utils'
 import { SITE, homeTitle, homeDescription } from '@/lib/seo'
 import './globals.css'
@@ -31,7 +32,9 @@ export const metadata: Metadata = {
   title: { default: homeTitle(), template: `%s | ${SITE.name}` },
   description: homeDescription(),
   applicationName: SITE.name,
-  keywords: ['luxury homes Lagos', 'luxury shortlets Lagos', 'supercar hire Lagos', 'yacht charter Lagos', 'luxury real estate Nigeria', 'Lux Catalog'],
+  // Opened from an iPhone home screen: full screen, named ALLIO.
+  appleWebApp: { capable: true, title: SITE.name, statusBarStyle: 'default' },
+  keywords: ['luxury homes Lagos', 'luxury shortlets Lagos', 'supercar hire Lagos', 'yacht charter Lagos', 'luxury real estate Nigeria', 'ALLIO'],
   // Set these two in the environment once Search Console and Bing give the codes.
   verification: {
     ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
@@ -46,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${newsreader.variable} ${hanken.variable}`} suppressHydrationWarning>
       <body className="min-h-screen" style={{ fontFamily: 'var(--font-inter)' }}>
+        <ServiceWorker />
         <MotionProvider>
           <CurrencyProvider>
             <CartProvider>

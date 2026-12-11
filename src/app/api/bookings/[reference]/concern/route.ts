@@ -4,7 +4,7 @@ import { ConcernError, notifyConcern, reportConcern } from '@/lib/aftercare-serv
 
 export const maxDuration = 60
 
-// A guest reports a problem with their booking. Goes to Lux Catalog's team
+// A guest reports a problem with their booking. Goes to ALLIO's team
 // (admins and bookings), never to the partner.
 export async function POST(req: Request, { params }: { params: Promise<{ reference: string }> }) {
   const session = await getSession()

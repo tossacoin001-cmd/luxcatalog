@@ -104,7 +104,7 @@ export async function approvePayout(payoutId: string, actorId: string) {
   const claimed = await prisma.payout.updateMany({ where: { id: p.id, status: { in: ['pending_approval', 'failed'] } }, data: { status: 'processing', decidedById: actorId, decidedAt: new Date(), failureReason: null } })
   if (!claimed.count) throw new PayoutError('This payout is already being processed')
   try {
-    const t = await initiateTransfer({ amountKobo: toKobo(Number(p.amount)), recipient: account.recipientCode, reference: p.reference, reason: `Lux Catalog payout ${p.reference}` })
+    const t = await initiateTransfer({ amountKobo: toKobo(Number(p.amount)), recipient: account.recipientCode, reference: p.reference, reason: `ALLIO payout ${p.reference}` })
     if (t.status === 'otp') {
       await prisma.payout.update({ where: { id: p.id }, data: { status: 'failed', transferCode: t.transfer_code, failureReason: 'Paystack asked for an OTP. Turn off OTP for transfers in Paystack (Settings > Preferences).' } })
       throw new PayoutError('Paystack is asking for an OTP. Turn off OTP for transfers in your Paystack settings, then retry.', 502)

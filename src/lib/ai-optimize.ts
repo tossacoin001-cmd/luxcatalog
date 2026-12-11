@@ -61,7 +61,7 @@ export async function optimizeListingDraft(draft: ListingDraft): Promise<Optimiz
     const client = new Anthropic()
     const categoryLabel = categoryLabels[draft.category] ?? draft.category
 
-    const prompt = `You are the editorial copywriter for Lux Catalog, a luxury marketplace (Lagos first, expanding worldwide). A partner submitted a listing in plain language. Polish it and structure it, using only facts present in their text.
+    const prompt = `You are the editorial copywriter for ALLIO, a luxury marketplace (Lagos first, expanding worldwide). A partner submitted a listing in plain language. Polish it and structure it, using only facts present in their text.
 
 LISTING SUBMITTED BY PARTNER
 - Category: ${categoryLabel}
@@ -71,7 +71,7 @@ LISTING SUBMITTED BY PARTNER
 - Description (raw): ${draft.description}
 
 Produce:
-- description: an elegant 2-4 sentence description in Lux Catalog's voice. Tell the story; leave itemised facts to highlights.
+- description: an elegant 2-4 sentence description in ALLIO's voice. Tell the story; leave itemised facts to highlights.
 - highlights: the concrete things a client gets, one per item, each short and scannable (2-8 words, no trailing full stop), most important first. Example: "4 en-suite bedrooms", "Private chef on request", "24/7 power and security". Up to 12 items.
 - specs: short label/value facts genuinely stated or clearly implied (e.g. Bedrooms: 4, Year: 2023, Capacity: 12 guests). Empty if nothing fits.
 - priceDisplay: the price tidied (thousands separators, currency symbol), otherwise unchanged.

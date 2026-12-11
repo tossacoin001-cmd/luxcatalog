@@ -73,7 +73,7 @@ export default function AdminEmailTools({ lastRun }: { lastRun: { at: string; st
             Emails &amp; Watchdog
           </p>
           <p className="text-sm" style={text}>
-            Daily at 7am Lagos time the Watchdog checks the platform, then sends your Lux Briefing and partner updates.
+            Daily at 7am Lagos time the Watchdog checks the platform, then sends your ALLIO Briefing and partner updates.
             {lastRun && (
               <>
                 {' '}Last run {new Date(lastRun.at).toLocaleString('en-GB', { timeZone: 'Africa/Lagos', dateStyle: 'medium', timeStyle: 'short' })}:{' '}

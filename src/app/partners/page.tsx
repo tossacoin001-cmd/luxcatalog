@@ -11,7 +11,7 @@ import RequestButton from '@/components/concierge/RequestButton'
 
 export const metadata: Metadata = pageMeta({
   title: 'List Your Luxury Property, Cars or Services',
-  description: 'List your luxury property, cars, yachts, services or products on Lux Catalog. Verified partners, discerning clients, Lagos to the world.',
+  description: 'List your luxury property, cars, yachts, services or products on ALLIO. Verified partners, discerning clients, Lagos to the world.',
   path: '/partners',
 })
 
@@ -24,7 +24,7 @@ const steps = [
 
 const benefits = [
   { icon: BadgeCheck, title: 'A trusted stage', body: 'Clients book with confidence because every partner is verified. That trust converts.' },
-  { icon: Wallet, title: 'Secure payouts', body: 'Clients pay Lux Catalog up front, so every booking is secured. You are paid on the schedule in your agreement, never chasing money.' },
+  { icon: Wallet, title: 'Secure payouts', body: 'Clients pay ALLIO up front, so every booking is secured. You are paid on the schedule in your agreement, never chasing money.' },
   { icon: Compass, title: 'Presentation handled', body: 'Professional copy, outlined highlights and a cinematic listing page for every asset.' },
 ]
 
@@ -44,7 +44,7 @@ export default function PartnersPage() {
           </div>
           <div className="max-w-3xl">
             <p className="hero-rise text-xs tracking-[0.32em] uppercase mb-5" style={{ color: '#7a5c24', fontFamily: 'var(--font-inter)' }}>
-              The Lux Catalog Partner Programme
+              The ALLIO Partner Programme
             </p>
             <h1 className="hero-rise text-4xl md:text-6xl leading-[1.05] mb-6" style={{ fontFamily: 'var(--font-playfair)', color: '#14130f', animationDelay: '0.12s' }}>
               Own something exceptional?
@@ -52,7 +52,7 @@ export default function PartnersPage() {
               <em style={{ color: '#7a5c24' }}>Let the right clients find it.</em>
             </h1>
             <p className="hero-rise text-base md:text-lg leading-relaxed mb-9 max-w-2xl" style={{ color: '#5e584c', fontFamily: 'var(--font-inter)', animationDelay: '0.24s' }}>
-              Residences, supercars, superyachts, chauffeurs, protection and luxury interiors. Lux Catalog brings owners and
+              Residences, supercars, superyachts, chauffeurs, protection and luxury interiors. ALLIO brings owners and
               discerning buyers and guests together, with verification and secure payments on both sides.
             </p>
             <div className="hero-rise flex flex-col sm:flex-row gap-3" style={{ animationDelay: '0.36s' }}>
@@ -65,7 +65,7 @@ export default function PartnersPage() {
                 <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
               </Link>
               <RequestButton
-                topic="Becoming a Lux Catalog partner"
+                topic="Becoming an ALLIO partner"
                 label="Talk to our partner team"
                 className="inline-flex items-center justify-center min-h-[52px] px-4 sm:px-8 whitespace-nowrap text-xs tracking-[0.12em] sm:tracking-[0.2em] uppercase transition-colors hover:bg-[rgba(122,92,36,0.05)]"
                 style={{ border: '1px solid rgba(20,19,15,0.25)', color: '#7a5c24', fontFamily: 'var(--font-inter)' }}

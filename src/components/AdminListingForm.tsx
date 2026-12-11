@@ -405,7 +405,7 @@ export default function AdminListingForm({ listing, restricted }: { listing?: Ad
       {!restricted && form.category === 'supercar' && (
         <div className="p-8" style={{ background: '#fbf9f4', border: '1px solid #d6cfbf' }}>
           <p className="text-[11px] tracking-[0.2em] uppercase mb-6" style={{ color: '#7a5c24', fontFamily: 'var(--font-inter)' }}>
-            Chauffeur Hire (Lux Drive)
+            Chauffeur Hire (ALLIO Drive)
           </p>
           <div className="flex items-center gap-3 mb-5">
             <input

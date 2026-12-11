@@ -46,7 +46,7 @@ export default function SignInForm({ redirectUrl }: { redirectUrl: string | null
       title="Welcome Back"
       footer={
         <>
-          New to Lux Catalog?{' '}
+          New to ALLIO?{' '}
           <Link href={signUpHref} className="inline-flex items-center min-h-11 text-lux-gold hover:text-lux-gold-light">
             Create an account
           </Link>

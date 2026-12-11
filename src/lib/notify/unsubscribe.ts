@@ -1,9 +1,9 @@
 import { prisma } from '@/lib/prisma'
 
 export const UNSUB_KINDS = {
-  lux_edit: { field: 'luxEdit', value: 'off', label: 'The Lux Edit (curated picks)' },
+  lux_edit: { field: 'luxEdit', value: 'off', label: 'The ALLIO Edit (curated picks)' },
   partner_digest: { field: 'partnerDigest', value: false, label: 'partner performance updates' },
-  admin_briefing: { field: 'adminBriefing', value: false, label: 'the daily Lux Briefing' },
+  admin_briefing: { field: 'adminBriefing', value: false, label: 'the daily ALLIO Briefing' },
 } as const
 
 export type UnsubKind = keyof typeof UNSUB_KINDS
