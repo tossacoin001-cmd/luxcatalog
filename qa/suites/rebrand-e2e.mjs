@@ -23,7 +23,7 @@ const metaProp = (h, k) => ((head(h).match(new RegExp(`<meta[^>]*property="${k}"
 const ld = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => { try { const j = JSON.parse(m[1]); return j['@graph'] ?? [j] } catch { return [] } })
 // The old name as a person would read it: whole word, case-sensitive, so code
 // names in the page scripts (LuxChat, lux-cart) do not count.
-const oldName = (h) => [...new Set((h.match(/[^\s"'<>]{0,20}\bLux\b[^"'<>]{0,25}|luxcatalog\.vercel\.app/g) ?? []).filter((s) => !/formerly Lux Catalog|"Lux Catalog"\]/.test(s)))]
+const oldName = (h) => [...new Set((h.match(/[^\s"'<>]{0,20}\bLux\b[^"'<>]{0,25}|luxcatalog\.vercel\.app/g) ?? []).filter((s) => !/formerly Lux Catalog|"Lux Catalog"\]|Lux Test/.test(s)))]
 // a raw request with any Host header (fetch will not send a custom Host)
 const raw = (path, host, method = 'GET', body = '', headers = {}) => new Promise((res, rej) => {
   const u = new URL(BASE)
@@ -31,7 +31,8 @@ const raw = (path, host, method = 'GET', body = '', headers = {}) => new Promise
   r.on('error', rej); if (body) r.write(body); r.end()
 })
 
-const listingPath = ((await get('/catalog')).text.match(/href="(\/catalog\/[a-z-]+\/[a-z0-9-]+)"/) ?? [])[1]
+// a listing whose own title does not contain "Lux" (test listings may)
+const listingPath = [...(await get('/catalog')).text.matchAll(/href="(\/catalog\/[a-z-]+\/[a-z0-9-]+)"/g)].map((m) => m[1]).find((p) => !/lux/.test(p))
 
 console.log('1. Pages say ALLIO and never the old name')
 const pages = ['/', '/catalog', '/partners', '/sign-in', '/sign-up', '/terms', '/privacy', '/no-such-page-' + Date.now(), ...(listingPath ? [listingPath] : [])]

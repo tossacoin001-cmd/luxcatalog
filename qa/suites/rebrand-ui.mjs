@@ -34,7 +34,7 @@ for (const [label, w] of [['phone', 390], ['desktop', 1280]]) {
     const seen = await ev(`(() => {
       const text = document.body.innerText
       const labels = [...document.querySelectorAll('[aria-label],[alt],[title]')].map((e) => e.getAttribute('aria-label') || e.getAttribute('alt') || e.getAttribute('title')).join(' | ')
-      return { old: (text + ' | ' + labels + ' | ' + document.title).match(/\\bLux\\b[^|\\n]{0,25}/g) ?? [], title: document.title }
+      return { old: ((text + ' | ' + labels + ' | ' + document.title).match(/\\bLux\\b[^|\\n]{0,25}/g) ?? []).filter((x) => !x.startsWith('Lux Test')), title: document.title }
     })()`)
     check(`${label} ${path}: no "Lux" in visible text, labels or tab title`, seen.old.length === 0, seen.old.slice(0, 5))
   }
