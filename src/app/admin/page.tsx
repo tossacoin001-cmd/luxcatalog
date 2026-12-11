@@ -127,7 +127,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <div className="max-w-7xl mx-auto flex items-end justify-between">
           <div>
             <p className="text-xs tracking-[0.3em] uppercase mb-4" style={{ color: '#7a5c24', fontFamily: 'var(--font-inter)' }}>
-              {role === 'team' ? 'Lux Catalog team' : 'Administration'}
+              {role === 'team' ? 'ALLIO team' : 'Administration'}
             </p>
             <h1 className="text-4xl md:text-5xl" style={{ fontFamily: 'var(--font-playfair)', color: '#14130f' }}>
               {role === 'team' ? 'Team Dashboard' : 'Admin Dashboard'}

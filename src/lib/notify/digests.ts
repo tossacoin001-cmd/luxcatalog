@@ -46,7 +46,7 @@ async function viewCounts(since: Date, listingIds?: string[]) {
 }
 
 // ---------------------------------------------------------------------------
-// Admin: the 7am Lux Briefing. Always sent (admins opted in by role), because
+// Admin: the 7am ALLIO Briefing. Always sent (admins opted in by role), because
 // "nothing happened" plus "all systems healthy" is itself useful news.
 // ---------------------------------------------------------------------------
 export async function sendAdminBriefings(checks: Check[], { dryRun = false } = {}) {
@@ -130,19 +130,19 @@ export async function sendAdminBriefings(checks: Check[], { dryRun = false } = {
       a,
       'admin_briefing',
       status === 'fail'
-        ? `Lux Briefing: action needed today, ${name}`
+        ? `ALLIO Briefing: action needed today, ${name}`
         : enquiryCount
-          ? `Lux Briefing: ${enquiryCount} new enquir${enquiryCount === 1 ? 'y' : 'ies'}, ${name}`
-          : `Your Lux Briefing, ${name}`,
+          ? `ALLIO Briefing: ${enquiryCount} new enquir${enquiryCount === 1 ? 'y' : 'ies'}, ${name}`
+          : `Your ALLIO Briefing, ${name}`,
       {
         preheader: `${enquiryCount} enquiries · ${totalViews} views · ${status === 'ok' ? 'all systems healthy' : 'Watchdog needs a look'}`,
-        eyebrow: 'The Lux Briefing',
+        eyebrow: 'The ALLIO Briefing',
         greeting: greeting(name),
         intro: quiet
           ? 'A quiet 24 hours on the platform. Everything below is ready for the day ahead.'
-          : "Here's what happened on Lux Catalog in the last 24 hours, and what needs you today.",
+          : "Here's what happened on ALLIO in the last 24 hours, and what needs you today.",
         blocks,
-        reason: 'You receive this daily briefing because you are a Lux Catalog admin.',
+        reason: 'You receive this daily briefing because you are an ALLIO admin.',
       },
       { dryRun }
     )
@@ -173,12 +173,12 @@ export async function sendPartnerDigests({ dryRun = false, now = new Date() } = 
         continue
       }
       results[p.email] = await deliver(p, 'partner_digest', `${name}, your first listing is a few minutes away`, {
-        preheader: 'Buyers and guests are browsing Lux Catalog right now.',
+        preheader: 'Buyers and guests are browsing ALLIO right now.',
         eyebrow: 'Partner update',
         greeting: greeting(name),
-        intro: "You don't have a listing on Lux Catalog yet. Shortlets, cars and protection are in high demand for the festive season. Add your first listing and our team will polish and publish it.",
+        intro: "You don't have a listing on ALLIO yet. Shortlets, cars and protection are in high demand for the festive season. Add your first listing and our team will polish and publish it.",
         blocks: [{ type: 'cta', label: 'Add a listing', url: `${getAppUrl()}/admin/listings/new` }],
-        reason: 'You receive partner updates because you list with Lux Catalog.',
+        reason: 'You receive partner updates because you list with ALLIO.',
       }, { dryRun, minGapHours: 6 * 24 })
       continue
     }
@@ -221,17 +221,17 @@ export async function sendPartnerDigests({ dryRun = false, now = new Date() } = 
       ? `${name}, ${enquiries} new enquir${enquiries === 1 ? 'y' : 'ies'} on your listings`
       : totalViews
         ? `${name}, your listings had ${totalViews} view${totalViews === 1 ? '' : 's'} ${period}`
-        : `${name}, your weekly Lux Catalog summary`
+        : `${name}, your weekly ALLIO summary`
 
     results[p.email] = await deliver(p, 'partner_digest', subject, {
       preheader: `${totalViews} views · ${saves} saves · ${enquiries} enquiries ${period}`,
-      eyebrow: isMonday ? 'Your week on Lux Catalog' : 'Your day on Lux Catalog',
+      eyebrow: isMonday ? 'Your week on ALLIO' : 'Your day on ALLIO',
       greeting: greeting(name),
       intro: activity
         ? `Here's how your listings performed ${period}.`
         : 'A quieter week. Small improvements below can make a real difference before the festive rush.',
       blocks,
-      reason: 'You receive partner updates because you list with Lux Catalog.',
+      reason: 'You receive partner updates because you list with ALLIO.',
     }, { dryRun })
   }
   return results

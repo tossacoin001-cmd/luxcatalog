@@ -320,7 +320,7 @@ export default function AdminTeamManager({
             Invited as partners
           </p>
           <p className="text-sm mb-4" style={muted}>
-            These accounts were invited with the old &ldquo;partner&rdquo; option and never applied as a brand. If they work for Lux Catalog, move them
+            These accounts were invited with the old &ldquo;partner&rdquo; option and never applied as a brand. If they work for ALLIO, move them
             to the team and choose their access. Until then they are treated as partners.
           </p>
           <div className="space-y-3">

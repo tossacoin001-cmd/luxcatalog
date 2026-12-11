@@ -67,7 +67,7 @@ for (const [p, r] of Object.entries(pages)) {
   const t = titleOf(r.text), d = meta(r.text, 'description'), c = canonical(r.text)
   titles[p] = t; descs[p] = d
   check(`${p}: opens`, r.status === 200, `${r.status}`)
-  check(`${p}: title present, names the brand, fits 70 characters`, !!t && /Lux Catalog/.test(t) && t.length <= 70, `${t} (${t?.length})`)
+  check(`${p}: title present, names the brand, fits 70 characters`, !!t && /ALLIO/.test(t) && t.length <= 70, `${t} (${t?.length})`)
   check(`${p}: description present, 70 to 165 characters`, !!d && d.length >= 70 && d.length <= 165, `${d?.length}`)
   check(`${p}: canonical is absolute, on this site, no query, matches the page`, c === `${BASE}${p === '/' ? '' : p}` || c === `${BASE}${p}`, c)
   check(`${p}: exactly one heading level 1`, h1s(r.text).length === 1 && h1s(r.text)[0].length > 2, h1s(r.text))
@@ -77,19 +77,19 @@ check('no two pages share a title', new Set(Object.values(titles)).size === Obje
 check('no two pages share a description', new Set(Object.values(descs)).size === Object.keys(descs).length, Object.entries(descs).filter(([, t], i, a) => a.filter(([, u]) => u === t).length > 1).map(([p]) => p))
 
 console.log('3. Brand and place words where searchers look')
-check('the home title starts with the brand', /^Lux Catalog/.test(titles['/']), titles['/'])
+check('the home title starts with the brand', /^ALLIO/.test(titles['/']), titles['/'])
 check('the home title and description say Lagos', /Lagos/.test(titles['/']) && /Lagos/.test(descs['/']))
 check('the home description says Nigeria somewhere in the page data', /Nigeria/.test(descs['/']) || JSON.stringify(ld(pages['/'].text)).includes('Nigeria'))
 check('real estate, shortlets, cars and yachts pages say Lagos in the title', ['/catalog/real-estate', '/catalog/shortlets', '/catalog/supercars', '/catalog/yachts'].every((p) => /Lagos/.test(titles[p])), ['/catalog/real-estate', '/catalog/shortlets', '/catalog/supercars', '/catalog/yachts'].map((p) => titles[p]))
 check('the services page title says what the services are', /Chef|Massage|Barber/i.test(titles['/catalog/private-services']), titles['/catalog/private-services'])
 check('a listing page title carries the listing name and the place', /Seo Villa Sale/.test(titles[LISTING[0]]) && /Ikoyi|Lagos/.test(titles[LISTING[0]]), titles[LISTING[0]])
 check('html language is declared', /<html[^>]*lang="en/.test(pages['/'].text))
-check('the brand is spelled "Lux Catalog" in the site name and nowhere as "LuxCatalog" or "Lux-Catalog" in titles', Object.values(titles).every((t) => !/LuxCatalog|Lux-Catalog/.test(t)))
+check('the brand is spelled "ALLIO" in the site name and nowhere as "LuxCatalog" or "Lux-Catalog" in titles', Object.values(titles).every((t) => !/LuxCatalog|Lux-Catalog/.test(t)))
 
 console.log('4. Link previews (Open Graph and Twitter)')
 for (const p of ['/', '/catalog', '/catalog/real-estate', LISTING[0]]) {
   const h = pages[p].text
-  check(`${p}: og title, description, url, site name, type, locale`, !!meta(h, 'og:title', 'property') && !!meta(h, 'og:description', 'property') && meta(h, 'og:url', 'property')?.startsWith(BASE) && meta(h, 'og:site_name', 'property') === 'Lux Catalog' && !!meta(h, 'og:type', 'property') && /en_NG|en_US|en/.test(meta(h, 'og:locale', 'property') ?? ''), { t: meta(h, 'og:title', 'property'), u: meta(h, 'og:url', 'property'), l: meta(h, 'og:locale', 'property') })
+  check(`${p}: og title, description, url, site name, type, locale`, !!meta(h, 'og:title', 'property') && !!meta(h, 'og:description', 'property') && meta(h, 'og:url', 'property')?.startsWith(BASE) && meta(h, 'og:site_name', 'property') === 'ALLIO' && !!meta(h, 'og:type', 'property') && /en_NG|en_US|en/.test(meta(h, 'og:locale', 'property') ?? ''), { t: meta(h, 'og:title', 'property'), u: meta(h, 'og:url', 'property'), l: meta(h, 'og:locale', 'property') })
   const img = meta(h, 'og:image', 'property')
   check(`${p}: og image is an absolute address on this site`, !!img && img.startsWith(BASE), img)
   check(`${p}: twitter card is the large-image kind with an image`, meta(h, 'twitter:card') === 'summary_large_image' && !!meta(h, 'twitter:image'), meta(h, 'twitter:card'))
@@ -107,9 +107,9 @@ for (const p of [...STATIC, ...CATS, ...LISTING]) {
   check(`${p}: every JSON-LD block is valid JSON with a schema.org context`, blocks.every((b) => !b.__bad && JSON.stringify(b).includes('schema.org')), blocks.filter((b) => b.__bad))
 }
 const homeOrg = ldOfType(pages['/'].text, 'Organization')
-check('home: Organization with name, url, absolute logo, Nigeria', homeOrg?.name === 'Lux Catalog' && homeOrg.url === BASE && homeOrg.logo?.startsWith(BASE) && JSON.stringify(homeOrg).includes('Nigeria'), homeOrg)
+check('home: Organization with name, url, absolute logo, Nigeria', homeOrg?.name === 'ALLIO' && homeOrg.url === BASE && homeOrg.logo?.startsWith(BASE) && JSON.stringify(homeOrg).includes('Nigeria'), homeOrg)
 check('home: its logo address loads as an image', homeOrg?.logo && (await get(new URL(homeOrg.logo).pathname)).status === 200)
-check('home: WebSite with name and url', ldOfType(pages['/'].text, 'WebSite')?.name === 'Lux Catalog')
+check('home: WebSite with name and url', ldOfType(pages['/'].text, 'WebSite')?.name === 'ALLIO')
 check('Organization is on the home page only (once, not repeated on every page)', STATIC.slice(1).concat(CATS).every((p) => !ldOfType(pages[p].text, 'Organization')))
 const bcReal = ldOfType(pages['/catalog/real-estate'].text, 'BreadcrumbList')
 check('a category page has breadcrumbs: Home, Catalog, the category', bcReal?.itemListElement?.length === 3 && bcReal.itemListElement[0].item === `${BASE}/` && bcReal.itemListElement[2].item === `${BASE}/catalog/real-estate`, bcReal)
@@ -182,7 +182,7 @@ const mf = await get('/manifest.webmanifest')
 let mj = null; try { mj = JSON.parse(mf.text) } catch {}
 check('the manifest loads and is valid', mf.status === 200 && !!mj, `${mf.status}`)
 check('it has name, short name, start address, display and colours', mj?.name && mj.short_name && mj.start_url && mj.display && mj.theme_color && mj.background_color, mj)
-check('its name is the brand', /Lux Catalog/.test(mj?.name ?? ''))
+check('its name is the brand', /ALLIO/.test(mj?.name ?? ''))
 check('every icon it lists loads as an image', await (async () => { for (const i of mj?.icons ?? []) { const r = await get(new URL(i.src, BASE).pathname); if (r.status !== 200 || !/image/.test(r.headers.get('content-type') ?? '')) return [i.src, r.status] } return (mj?.icons ?? []).length >= 2 })())
 check('the page links to the manifest and an icon', /rel="manifest"/.test(head(pages['/'].text)) && /rel="icon"/.test(head(pages['/'].text)))
 check('there is an Apple touch icon, and it loads', await (async () => { const m = head(pages['/'].text).match(/<link[^>]*rel="apple-touch-icon"[^>]*href="([^"]*)"/); return !!m && (await get(new URL(m[1], BASE).pathname)).status === 200 })())

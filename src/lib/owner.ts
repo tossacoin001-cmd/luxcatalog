@@ -1,6 +1,6 @@
 // One administrator: the owner. Pure rules, no database.
 //
-// Lux Catalog has a single administrator, identified by the address in the
+// ALLIO has a single administrator, identified by the address in the
 // OWNER_EMAIL setting. Anyone else who somehow holds the admin role in the
 // database (a leftover, a typo, an attacker with a stray write) is not trusted
 // as an admin: they get no admin pages and no admin APIs. The team page can

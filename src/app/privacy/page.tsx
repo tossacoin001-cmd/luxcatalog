@@ -4,7 +4,7 @@ import Footer from '@/components/Footer'
 import { PHONE_DISPLAY } from '@/lib/contact'
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = pageMeta({ title: "Privacy Policy", description: "How Lux Catalog collects, uses and protects your personal information, and the choices you have.", path: '/privacy' })
+export const metadata: Metadata = pageMeta({ title: "Privacy Policy", description: "How ALLIO collects, uses and protects your personal information, and the choices you have.", path: '/privacy' })
 
 const sections = [
   {

@@ -182,7 +182,7 @@ export default async function BookingPage({ params }: { params: Promise<{ refere
                 </p>
               )}
               <p className="mt-2 flex items-center gap-1.5 text-xs" style={{ color: '#5e584c', fontFamily: 'var(--font-inter)' }}>
-                <ShieldCheck size={14} style={{ color: '#2f6b45' }} /> Vetted by Lux Catalog: identity and police character checked.
+                <ShieldCheck size={14} style={{ color: '#2f6b45' }} /> Vetted by ALLIO: identity and police character checked.
               </p>
             </div>
           </section>

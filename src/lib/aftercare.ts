@@ -1,5 +1,5 @@
 // After a booking is made: session reminders, guests reporting a concern,
-// and linking a service to a guest's Lux Catalog stay. Pure: no database.
+// and linking a service to a guest's ALLIO stay. Pure: no database.
 
 // The daily job (07:00 Lagos) reminds every paid session starting within
 // this many hours, so each session is reminded between 0 and 36 hours ahead.
@@ -33,9 +33,9 @@ export function validateConcern(kind: unknown, message: unknown): string | null 
 
 export type StayRef = { reference: string; title: string; location: string }
 
-// Prefilled address for a service at the guest's Lux Catalog stay. The guest
+// Prefilled address for a service at the guest's ALLIO stay. The guest
 // adds their flat or unit after it.
-export const stayAddress = (s: StayRef) => `${s.title}, ${s.location} (Lux Catalog stay ${s.reference}). Flat/unit: `
+export const stayAddress = (s: StayRef) => `${s.title}, ${s.location} (ALLIO stay ${s.reference}). Flat/unit: `
 
 const ALIASES: Record<string, string[]> = { 'Victoria Island': ['VI', 'V.I.'] }
 

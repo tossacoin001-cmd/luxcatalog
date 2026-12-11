@@ -5,7 +5,7 @@ import { budgetPresets, mergeReads, readMessage, starters, type BudgetPreset, ty
 import { formatNaira } from '@/lib/budget'
 import { KNOWLEDGE } from '@/lib/lux-knowledge'
 
-// Lux answers from real listings only. Our own rules read the message and pick
+// ALLIO answers from real listings only. Our own rules read the message and pick
 // the listings; the wording is plain and ours. (A model can later rewrite the
 // wording; it never chooses what is shown.)
 export type LuxMessage = { role: 'user' | 'assistant'; content: string }

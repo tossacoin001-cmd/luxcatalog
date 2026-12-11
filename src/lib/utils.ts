@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand'
 import { type ClassValue, clsx } from 'clsx'
 import { twMerge } from 'tailwind-merge'
 
@@ -11,7 +12,7 @@ export function cn(...inputs: ClassValue[]) {
 // here guards every call site without needing to touch the env var itself.
 const BOM = String.fromCharCode(0xfeff)
 
-export function getAppUrl(fallback = 'https://luxcatalog.vercel.app'): string {
+export function getAppUrl(fallback: string = BRAND.url): string {
   const raw = process.env.NEXT_PUBLIC_APP_URL || fallback
   return (raw.startsWith(BOM) ? raw.slice(1) : raw).trim()
 }

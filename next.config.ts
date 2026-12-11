@@ -34,6 +34,9 @@ const nextConfig: NextConfig = {
       { source: '/((?!api/).*)', headers: [{ key: 'Content-Security-Policy', value: "frame-ancestors 'none'" }] },
       { source: PRIVATE, headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       { source: '/api/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      // The service worker must never be cached, or fixes would not reach installed apps.
+      { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache, max-age=0' }, { key: 'Content-Type', value: 'application/javascript; charset=utf-8' }] },
+      { source: '/offline', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     ]
   },
 }

@@ -1,4 +1,4 @@
-// Link previews: what an app shows when someone shares a Lux Catalog link.
+// Link previews: what an app shows when someone shares an ALLIO link.
 // Pure rules only (addresses, safe picture sources, the words for a listing),
 // so the page, the picture routes and the tests agree.
 import { categoryHrefs } from '@/lib/utils'
@@ -55,6 +55,6 @@ export function listingPreviewText(l: { title: string; priceDisplay?: string | n
   const unit = l.price && l.priceNote ? ` ${l.priceNote}` : ''
   const place = clean(l.location).split(',').map((x) => x.trim()).filter(Boolean).slice(0, 2).join(', ')
   const lead = `${price}${unit}${place ? ` · ${place}` : ''}.`
-  const about = clean(l.description) || 'See the price, check the dates, then book or enquire on Lux Catalog.'
+  const about = clean(l.description) || 'See the price, check the dates, then book or enquire on ALLIO.'
   return { title: `${clean(l.title)} | ${SITE.name}`, description: cut(`${lead} ${about}`, 200) }
 }

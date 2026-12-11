@@ -246,7 +246,7 @@ export default function QuickListingForm({
               style={{ accentColor: '#7a5c24' }}
             />
             <label htmlFor="marginRequested" className="text-xs leading-relaxed cursor-pointer" style={{ color: '#5e584c', fontFamily: 'var(--font-inter)' }}>
-              Add Lux Catalog&rsquo;s margin to this price before it goes live. Leave unchecked if the price above already reflects our agreement.
+              Add ALLIO&rsquo;s margin to this price before it goes live. Leave unchecked if the price above already reflects our agreement.
             </label>
           </div>
 

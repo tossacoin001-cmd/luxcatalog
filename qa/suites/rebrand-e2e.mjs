@@ -23,7 +23,7 @@ const metaProp = (h, k) => ((head(h).match(new RegExp(`<meta[^>]*property="${k}"
 const ld = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => { try { const j = JSON.parse(m[1]); return j['@graph'] ?? [j] } catch { return [] } })
 // The old name as a person would read it: whole word, case-sensitive, so code
 // names in the page scripts (LuxChat, lux-cart) do not count.
-const oldName = (h) => [...new Set((h.match(/[^\s"'<>]{0,20}\bLux\b[^"'<>]{0,25}|luxcatalog\.vercel\.app/g) ?? []).filter((s) => !/formerly Lux Catalog|"Lux Catalog"\]|Lux Test/.test(s)))]
+const oldName = (h) => [...new Set((h.match(/[^\s"'<>]{0,20}(?:\bLux\b|\bLUX\b(?!-)|LuxCatalog)[^"'<>]{0,25}|luxcatalog\.vercel\.app/g) ?? []).filter((s) => !/formerly Lux Catalog|"Lux Catalog"\]|Lux Test/.test(s)))]
 // a raw request with any Host header (fetch will not send a custom Host)
 const raw = (path, host, method = 'GET', body = '', headers = {}) => new Promise((res, rej) => {
   const u = new URL(BASE)

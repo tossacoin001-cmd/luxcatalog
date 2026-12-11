@@ -8,7 +8,7 @@ import { clientIp } from '@/lib/protect'
 
 // Roles live on our own User row:
 // - 'partner': an outside brand or owner; manages only their own listings.
-// - 'team': Lux Catalog staff; reaches only the areas an admin gave them
+// - 'team': ALLIO staff; reaches only the areas an admin gave them
 //   (User.permissions, see lib/access).
 // - 'admin': everything, including managing the team and bulk email.
 // Anything not explicitly opened to an area stays admin-only. Staff access

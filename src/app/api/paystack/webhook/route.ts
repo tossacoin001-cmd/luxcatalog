@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { validSignature, type PaystackTransaction } from '@/lib/paystack'
 import { applyPayment } from '@/lib/bookings-server'
+import { isBookingReference } from '@/lib/brand'
 import { applyRefundEvent } from '@/lib/refunds-server'
 import { applyTransferEvent } from '@/lib/payouts-server'
 import { applyOrderPayment } from '@/lib/orders-server'
@@ -20,7 +21,7 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ error: 'Bad payload' }, { status: 400 })
   }
-  if (event.event === 'charge.success' && event.data?.reference?.startsWith('LUX-')) {
+  if (event.event === 'charge.success' && event.data && isBookingReference(event.data.reference)) {
     try {
       const result = await applyPayment(event.data)
       return NextResponse.json({ received: true, outcome: result.outcome })

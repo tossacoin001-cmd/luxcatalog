@@ -1,10 +1,11 @@
+import BrandLogo from '@/components/BrandLogo'
 import Link from 'next/link'
 import PasswordInput from '@/components/auth/PasswordInput'
 
 // Shared frame for every auth screen (sign in/up, reset, 2FA) so they read
 // as one flow and match the storefront's palette.
 export default function AuthShell({
-  eyebrow = 'Lux Catalog',
+  eyebrow = 'ALLIO',
   title,
   subtitle,
   children,
@@ -28,10 +29,9 @@ export default function AuthShell({
           <Link
             href="/"
             className="inline-flex items-center min-h-11 mb-1"
-            data-wordmark
-            style={{ color: '#14130f', fontSize: '1.6rem' }}
+            aria-label={`${eyebrow}, home`}
           >
-            {eyebrow}
+            <BrandLogo className="h-7 w-auto" />
           </Link>
           <h1 className="text-3xl" style={{ fontFamily: 'var(--font-playfair)', color: '#14130f' }}>
             {title}

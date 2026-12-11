@@ -142,7 +142,7 @@ async function sendTransactional(
 ) {
   const { html, text } = renderEmail({
     ...content,
-    reason: 'You receive this because of your Lux Catalog partner application.',
+    reason: 'You receive this because of your ALLIO partner application.',
     manageUrl: `${getAppUrl()}/account/notifications`,
   })
   try {
@@ -186,7 +186,7 @@ export async function emailAdminsNewApplication(app: { id: string; businessName:
       preheader: `${spec?.label ?? 'Partner'} in ${app.city} is waiting for review.`,
       eyebrow: 'Review queue',
       greeting: `New application, ${first(a.name)}`,
-      intro: `${app.businessName} (${spec?.label ?? 'partner'}, ${app.city}) has applied to list on Lux Catalog.`,
+      intro: `${app.businessName} (${spec?.label ?? 'partner'}, ${app.city}) has applied to list on ALLIO.`,
       blocks: [{ type: 'cta', label: 'Review application', url: `${getAppUrl()}/admin/applications/${app.id}` }],
     })
   }
@@ -202,10 +202,10 @@ export async function emailApplicationDecision(
   const content =
     decision === 'approved'
       ? {
-          subject: `Welcome to Lux Catalog, ${name}`,
+          subject: `Welcome to ALLIO, ${name}`,
           eyebrow: 'Application approved',
           greeting: `You're in, ${name}`,
-          intro: `${app.businessName} is now a Lux Catalog partner. Next, read and sign your partner agreement (it takes a few minutes), then add your first listing; our team polishes and publishes it.`,
+          intro: `${app.businessName} is now an ALLIO partner. Next, read and sign your partner agreement (it takes a few minutes), then add your first listing; our team polishes and publishes it.`,
           blocks: [
             ...(note ? [{ type: 'paragraph' as const, text: note }] : []),
             { type: 'cta' as const, label: 'Sign your partner agreement', url: `${getAppUrl()}/partners/agreement` },
@@ -223,7 +223,7 @@ export async function emailApplicationDecision(
             ],
           }
         : {
-            subject: `Your Lux Catalog partner application`,
+            subject: `Your ALLIO partner application`,
             eyebrow: 'Application update',
             greeting: `Thank you, ${name}`,
             intro: "After careful review, we can't approve your application at this time.",

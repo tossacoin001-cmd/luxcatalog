@@ -50,7 +50,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       return NextResponse.json(result)
     }
     if (body.action === 'resolve_concern') {
-      // Guest concerns are handled by Lux Catalog only, never the partner.
+      // Guest concerns are handled by ALLIO only, never the partner.
       if (!handlesBookings) return NextResponse.json({ error: 'Unauthorized' }, { status: 403 })
       await resolveConcern(id, String(body.concernId ?? ''), staff.userId, String(body.note ?? ''))
       await audit(staff.userId, 'booking.concern_resolved', String(body.concernId), { bookingId: id })

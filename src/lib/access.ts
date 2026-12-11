@@ -1,4 +1,4 @@
-// What a Lux Catalog team member can be given access to. Client-safe.
+// What an ALLIO team member can be given access to. Client-safe.
 // Admins always have every area plus team management and bulk email;
 // partners never use these (they only see their own listings).
 

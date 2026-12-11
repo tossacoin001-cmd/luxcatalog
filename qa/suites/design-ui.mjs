@@ -61,7 +61,7 @@ const PROBE = `(() => {
   const out = { h1Font: '', bodyFont: '', bodyBg: '', h1Weight: '', fonts: {}, glow: 0, gradientText: 0, rounded: [], sparkles: 0, emoji: 0, wordmark: '', prices: [], gold: 0 }
   const h1 = document.querySelector('h1'); if (h1) { out.h1Font = first(getComputedStyle(h1).fontFamily); out.h1Weight = getComputedStyle(h1).fontWeight }
   out.bodyFont = first(getComputedStyle(document.body).fontFamily); out.bodyBg = getComputedStyle(document.body).backgroundColor
-  const wm = document.querySelector('[data-wordmark]'); out.wordmark = wm ? first(getComputedStyle(wm).fontFamily) + '|' + wm.textContent.trim() : ''
+  const wm = document.querySelector('header a[href="/"]'); out.wordmark = wm && wm.querySelector('svg[data-brand-logo]') ? (wm.getAttribute('aria-label') || '') : ''
   for (const el of document.querySelectorAll('body *')) {
     if (!vis(el) || el.closest('script,style,svg')) continue
     const cs = getComputedStyle(el)
@@ -103,7 +103,7 @@ for (const [vp, metrics] of [['phone', PHONE], ['desktop', DESKTOP]]) {
     check(`${tag}: no gold borders on boxes (hairlines are ink or stone)`, r.gold === 0, r.gold)
     check(`${tag}: square corners (nothing rounded but circles and photographs)`, r.rounded.length === 0, r.rounded.slice(0, 4))
     check(`${tag}: no sparkle icons and no emoji`, r.sparkles === 0 && r.emoji === 0, { s: r.sparkles, e: r.emoji })
-    check(`${tag}: the wordmark is "Lux Catalog" in Newsreader`, r.wordmark === 'Newsreader|Lux Catalog', r.wordmark)
+    check(`${tag}: the header shows the drawn ALLIO wordmark, named for screen readers`, r.wordmark === 'ALLIO, home', r.wordmark)
     for (const pr of r.prices) {
       check(`${tag}: price "${pr.text}" uses tabular lining figures`, /tabular-nums/.test(pr.nums) && /lining-nums/.test(pr.nums), pr.nums)
       // Words such as "Price on request" have no currency sign to size; every real figure does.

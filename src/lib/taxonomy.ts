@@ -1,4 +1,4 @@
-// LuxCatalog's catalogue structure: main categories (the Category enum) and
+// ALLIO's catalogue structure: main categories (the Category enum) and
 // the sub-collections customers actually shop for. One source of truth for
 // admin forms, catalog filters and (later) the booking engine.
 
@@ -131,7 +131,7 @@ export function specTemplate(subcategory: string | null | undefined): string[] {
 // 2026-10-08. Real values live in CommissionRule rows and can
 // be changed per category or per partner by an admin; these only seed them.
 export const DEFAULT_COMMISSION: { category?: string; subcategory?: string; mode?: Mode; ratePercent: number; payoutTiming: string; notes: string }[] = [
-  { subcategory: 'luxury_shortlets', ratePercent: 15, payoutTiming: 'after_checkin', notes: 'Self-managed host. Lux Managed: 20-25% (set per partner).' },
+  { subcategory: 'luxury_shortlets', ratePercent: 15, payoutTiming: 'after_checkin', notes: 'Self-managed host. ALLIO Managed: 20-25% (set per partner).' },
   { subcategory: 'aqua_homes', ratePercent: 15, payoutTiming: 'after_checkin', notes: 'As shortlets.' },
   { subcategory: 'car_rental', ratePercent: 18, payoutTiming: 'after_checkin', notes: 'Chauffeur-driven first; 15-20% range.' },
   { subcategory: 'chauffeur', ratePercent: 18, payoutTiming: 'after_checkin', notes: '15-20% range.' },
@@ -140,7 +140,7 @@ export const DEFAULT_COMMISSION: { category?: string; subcategory?: string; mode
   { subcategory: 'for_rent', ratePercent: 5, payoutTiming: 'on_completion_of_sale', notes: 'Max 5% of annual rent (Lagos tenancy reform).' },
   // Private Services: 20%, released after the session ends (approved 2026-10-10).
   ...SUBCATEGORIES.private_services.map((s) => ({ subcategory: s.key, ratePercent: 20, payoutTiming: 'after_completion', notes: 'Private Services default.' })),
-  { mode: 'sale', ratePercent: 3, payoutTiming: 'on_completion_of_sale', notes: 'Success fee; negotiate per deal or Lux Partner Pro subscription.' },
+  { mode: 'sale', ratePercent: 3, payoutTiming: 'on_completion_of_sale', notes: 'Success fee; negotiate per deal or ALLIO Partner Pro subscription.' },
 ]
 
 const MODES: Mode[] = ['sale', 'rent', 'booking', 'request']

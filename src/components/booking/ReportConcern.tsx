@@ -8,7 +8,7 @@ import { CONCERN_KINDS } from '@/lib/aftercare'
 const text = { color: '#5e584c', fontFamily: 'var(--font-inter)' }
 const field = { background: '#f4f0e8', border: '1px solid #d6cfbf', color: '#14130f', fontFamily: 'var(--font-inter)' }
 
-// Guest: tell Lux Catalog something went wrong. Reaches our team only.
+// Guest: tell ALLIO something went wrong. Reaches our team only.
 export default function ReportConcern({ reference }: { reference: string }) {
   const [open, setOpen] = useState(false)
   const [kind, setKind] = useState('')
@@ -51,7 +51,7 @@ export default function ReportConcern({ reference }: { reference: string }) {
         Report a concern
       </p>
       <p className="text-xs leading-relaxed" style={text}>
-        Your report goes straight to the Lux Catalog team, not to the professional or host. If you are in danger, call 112 first.
+        Your report goes straight to the ALLIO team, not to the professional or host. If you are in danger, call 112 first.
       </p>
       <select name="kind" value={kind} onChange={(e) => setKind(e.target.value)} className="w-full h-11 px-3 text-sm" style={field}>
         <option value="">What is it about?</option>

@@ -113,7 +113,7 @@ console.log('8. The old name is nowhere a person can see')
 const allowed = (file: string, line: string) => file.endsWith(join('lib', 'brand.ts')) || /formerly Lux Catalog|alternateName/.test(line)
 const hits: string[] = []
 for (const f of readdirSync('src', { recursive: true }).map(String).filter((x) => /\.(ts|tsx|css|md|json)$/.test(x))) {
-  read(join('src', f)).split('\n').forEach((line, i) => { if (/\bLux\b|luxcatalog\.vercel\.app|luxurycatalog01/.test(line) && !allowed(f, line)) hits.push(`${f}:${i + 1}`) })
+  read(join('src', f)).split('\n').forEach((line, i) => { if (/\bLux\b|\bLUX\b(?!-)|LuxCatalog|luxcatalog\.vercel\.app|luxurycatalog01/.test(line) && !allowed(f, line)) hits.push(`${f}:${i + 1}`) })
 }
 check('no "Lux", "Lux Catalog" or old address left in pages, emails, PDFs or terms', hits.length === 0, hits.slice(0, 25))
 const chat = read('src/components/lux/LuxChat.tsx') + read('src/components/ConciergeButton.tsx')

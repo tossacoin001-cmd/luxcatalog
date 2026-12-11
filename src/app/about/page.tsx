@@ -6,7 +6,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = pageMeta({
   title: 'About Our Luxury Marketplace in Lagos',
-  description: "Lux Catalog is Nigeria's destination for luxury real estate, shortlets, supercars, yachts, executive transport and security, and bespoke interior decor.",
+  description: "ALLIO is Nigeria's destination for luxury real estate, shortlets, supercars, yachts, executive transport and security, and bespoke interior decor.",
   path: '/about',
 })
 
@@ -18,13 +18,13 @@ export default function AboutPage() {
       <div className="pt-32 pb-16 px-6 md:px-12" style={{ borderBottom: '1px solid rgba(20,19,15,0.14)' }}>
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-xs tracking-[0.3em] uppercase mb-4" style={{ color: '#7a5c24', fontFamily: 'var(--font-inter)' }}>
-            About Lux Catalog
+            About ALLIO
           </p>
           <h1 className="text-4xl md:text-5xl mb-6" style={{ fontFamily: 'var(--font-playfair)', color: '#14130f' }}>
-            Every luxury asset.<br />One destination.
+            Every luxury asset.<br />All in one.
           </h1>
           <p className="text-sm leading-relaxed" style={{ color: '#5e584c', fontFamily: 'var(--font-inter)' }}>
-            Lux Catalog is Nigeria&rsquo;s curated marketplace for the finest real estate, shortlets, supercars,
+            ALLIO is Nigeria&rsquo;s curated marketplace for the finest real estate, shortlets, supercars,
             yachts, executive transport &amp; security, interior decor, and lifestyle assets, built for a
             Lagos-first, globally-reachable clientele.
           </p>

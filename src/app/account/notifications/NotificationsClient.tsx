@@ -73,16 +73,16 @@ export default function NotificationsClient({ role, initial }: { role: string; i
     }
   }
 
-  // The Lux Edit is marketing: choosing daily/weekly also records consent.
+  // The ALLIO Edit is marketing: choosing daily/weekly also records consent.
   const editValue: Freq = prefs.marketingConsent ? prefs.luxEdit : 'off'
 
   return (
     <div className="space-y-4">
       <Row
-        title="The Lux Edit"
+        title="The ALLIO Edit"
         body="Hand-picked new listings in the collections you browse, price drops on what you've saved, and seasonal offers. Only sent when there's something new for you."
       >
-        <div className="flex" role="radiogroup" aria-label="Lux Edit frequency" style={{ border: '1px solid rgba(20,19,15,0.15)' }}>
+        <div className="flex" role="radiogroup" aria-label="ALLIO Edit frequency" style={{ border: '1px solid rgba(20,19,15,0.15)' }}>
           {(['daily', 'weekly', 'off'] as const).map((f) => (
             <button
               key={f}
@@ -92,7 +92,7 @@ export default function NotificationsClient({ role, initial }: { role: string; i
               onClick={() =>
                 update(
                   f === 'off' ? { luxEdit: 'off' } : { luxEdit: f, marketingConsent: true },
-                  f === 'off' ? 'The Lux Edit is paused.' : `You'll get the Lux Edit ${f === 'daily' ? 'daily' : 'weekly'}.`
+                  f === 'off' ? 'The ALLIO Edit is paused.' : `You'll get the ALLIO Edit ${f === 'daily' ? 'daily' : 'weekly'}.`
                 )
               }
               className="min-h-11 px-4 text-xs tracking-[0.14em] uppercase transition-colors"
@@ -119,7 +119,7 @@ export default function NotificationsClient({ role, initial }: { role: string; i
       )}
 
       {role === 'admin' && (
-        <Row title="The Lux Briefing" body="Your 7am summary: enquiries, orders, new members, approvals waiting, and the Watchdog's system health report.">
+        <Row title="The ALLIO Briefing" body="Your 7am summary: enquiries, orders, new members, approvals waiting, and the Watchdog's system health report.">
           <Toggle on={prefs.adminBriefing} label="Daily admin briefing" onChange={(v) => update({ adminBriefing: v }, v ? 'Daily briefing on.' : 'Daily briefing off.')} />
         </Row>
       )}

@@ -47,7 +47,7 @@ export async function checkServiceListing(
       return { status: 403, error: 'Private Services can only be listed by an approved service professional. Apply as a service professional first.' }
     }
     if (!app.collections.includes(key)) {
-      return { status: 403, error: `You are not approved to offer ${label} yet. Ask the Lux Catalog team to add it to your approved services.` }
+      return { status: 403, error: `You are not approved to offer ${label} yet. Ask the ALLIO team to add it to your approved services.` }
     }
   }
 

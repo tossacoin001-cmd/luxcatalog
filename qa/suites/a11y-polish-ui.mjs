@@ -42,7 +42,7 @@ check('the opening paragraph stands out from the page (4.5:1 or better)', p >= 4
 console.log('2. The keyboard outline shows on dark ground')
 await load('/')
 await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Shift' })
-for (const label of ['Explore the Collection', 'Ask Lux', 'Prime Real Estate']) {
+for (const label of ['Explore the Collection', 'Ask ALLIO', 'Prime Real Estate']) {
   const r = await run(`const hero = document.querySelector('section'); const el = [...hero.querySelectorAll('a,button')].find((e) => e.textContent.trim().toLowerCase() === ${JSON.stringify(label.toLowerCase())}); if (!el) return null; el.focus({ focusVisible: true }); const s = getComputedStyle(el); return { style: s.outlineStyle, ratio: ratio(s.outlineColor, 'rgb(20, 19, 15)') }`)
   check(`hero "${label}": outline is visible against the dark photo`, !!r && r.style !== 'none' && r.ratio >= 3, r)
 }

@@ -146,7 +146,7 @@ export default function AdminInquiriesTable({ inquiries, canDelete = false }: { 
               <div className="flex flex-row md:flex-col gap-2 flex-shrink-0">
                 {inq.phone && (
                   <a
-                    href={whatsappLink(`Hi ${inq.name}, following up on your enquiry with Lux Catalog.`)}
+                    href={whatsappLink(`Hi ${inq.name}, following up on your enquiry with ALLIO.`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2 text-xs tracking-wider uppercase"

@@ -35,7 +35,7 @@ export default async function UnsubscribePage({ searchParams }: { searchParams: 
             Choose What You Receive
           </Link>
           <Link href="/" className="flex items-center justify-center min-h-11 text-xs tracking-[0.18em] uppercase" style={{ color: '#5e584c', fontFamily: 'var(--font-inter)' }}>
-            Back to Lux Catalog
+            Back to ALLIO
           </Link>
         </div>
       </AuthShell>

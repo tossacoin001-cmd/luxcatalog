@@ -87,7 +87,7 @@ let b1 = await booking(ref1)
 const holdMin = b1 ? (b1.holdExpiresAt - b1.createdAt) / 60000 : 0
 check('booking held for 15 minutes while paying', b1?.status === 'pending_payment' && holdMin > 14.5 && holdMin < 15.5, `${b1?.status} ${holdMin}`)
 check('price snapshotted: 3 nights + cleaning + deposit', Number(b1?.total) === 1400000 && Number(b1?.amountDue) === 1600000 && b1?.units === 3 && b1?.guests === 2, JSON.stringify({ total: b1?.total, due: b1?.amountDue }))
-check('reference looks like LUX-XXXXXX', /^LUX-[2-9A-HJ-NP-Z]{6}$/.test(ref1 ?? ''), ref1)
+check('reference looks like ALO-XXXXXX', /^ALO-[2-9A-HJ-NP-Z]{6}$/.test(ref1 ?? ''), ref1)
 r = await anon.req(`/api/listings/${L}/availability`)
 check('held dates shown as taken', r.json?.blocked?.some((x) => x.start === day(30) && x.end === day(33)))
 r = await H.req('/api/bookings', { method: 'POST', body: { listingId: L, start: day(31), end: day(34) } })

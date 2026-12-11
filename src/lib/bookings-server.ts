@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto'
+import { newBookingReference } from '@/lib/brand'
 import { Prisma } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
 import { sendEmail } from '@/lib/email'
@@ -16,12 +16,9 @@ export const HOLD_MINUTES = 15
 export const REQUEST_HOURS = 12
 export const PAY_AFTER_ACCEPT_HOURS = 24
 
-// LUX- plus 6 characters without look-alikes (no 0/O, 1/I/L).
-const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'
-export function newReference() {
-  const bytes = randomBytes(6)
-  return `LUX-${[...bytes].map((b) => ALPHABET[b % ALPHABET.length]).join('')}`
-}
+// New references come from the brand rule: ALO- plus 6 characters (old
+// bookings keep their LUX- references and are still confirmed when paid).
+export const newReference = newBookingReference
 
 export class BookingError extends Error {
   constructor(message: string, public status = 409) {
@@ -229,7 +226,7 @@ async function emailConfirmed(bookingId: string) {
           ]
         : []),
     ],
-    reason: 'You receive this because you made a booking on Lux Catalog.',
+    reason: 'You receive this because you made a booking on ALLIO.',
   })
 
   const staffAndOwner = await prisma.user.findMany({
@@ -251,7 +248,7 @@ async function emailConfirmed(bookingId: string) {
           : `${b.guestName} has booked and paid for ${b.listing.title}. The dates are now closed on your calendar.`
         : `${b.guestName} has booked and paid for ${b.listing.title}.`,
       blocks: [...summary(b, true), { type: 'cta', label: isOwner ? 'Open your bookings' : 'Open bookings', url: `${getAppUrl()}/admin/bookings` }],
-      reason: 'You receive this because a booking was made on Lux Catalog.',
+      reason: 'You receive this because a booking was made on ALLIO.',
     })
   }
 }
@@ -266,7 +263,7 @@ async function emailRefundNeeded(bookingId: string) {
       greeting: `Refund needed, ${u.name.split(' ')[0] || 'there'}`,
       intro: `A payment for ${b.listing.title} can't be kept: ${b.note ?? 'see the booking'}`,
       blocks: [...summary(b), { type: 'cta', label: 'Open bookings', url: `${getAppUrl()}/admin/bookings` }],
-      reason: 'You receive this as a Lux Catalog admin.',
+      reason: 'You receive this as an ALLIO admin.',
     })
   }
 }
@@ -314,7 +311,7 @@ export async function emailRequested(bookingId: string) {
         ? `We've sent your request for ${b.listing.title}. The professional replies within ${REQUEST_HOURS} hours, and your time is held until then. You only pay once they accept.`
         : `We've sent your request for ${b.listing.title} to the host. They reply within ${REQUEST_HOURS} hours, and your dates are held until then. You only pay once they accept.`,
     blocks: [...summary(b, true), { type: 'cta', label: 'View your request', url: `${getAppUrl()}/bookings/${b.reference}` }],
-    reason: 'You receive this because you requested a booking on Lux Catalog.',
+    reason: 'You receive this because you requested a booking on ALLIO.',
   })
   for (const u of await bookingStaff(b.listing.ownerId)) {
     const owner = u.id === b.listing.ownerId
@@ -324,7 +321,7 @@ export async function emailRequested(bookingId: string) {
       greeting: `New request, ${fname(u.name)}`,
       intro: `${b.guestName} would like to book ${b.listing.title}. ${owner ? 'Please' : 'The partner should'} accept or decline within ${REQUEST_HOURS} hours. After that the request expires and the dates reopen.`,
       blocks: [...summary(b), { type: 'cta', label: 'Accept or decline', url: `${getAppUrl()}/admin/bookings` }],
-      reason: 'You receive this because a booking was requested on Lux Catalog.',
+      reason: 'You receive this because a booking was requested on ALLIO.',
     })
   }
 }
@@ -347,7 +344,7 @@ export async function acceptRequest(bookingId: string, actor: { userId: string; 
     greeting: `Good news, ${fname(full.guestName)}`,
     intro: `The host has accepted your request. Pay ${naira(Number(full.amountDue))} within ${PAY_AFTER_ACCEPT_HOURS} hours to confirm your booking. The dates are held for you until then.`,
     blocks: [...summary(full), { type: 'cta', label: 'Pay and confirm', url: `${getAppUrl()}/bookings/${full.reference}` }],
-    reason: 'You receive this because you requested a booking on Lux Catalog.',
+    reason: 'You receive this because you requested a booking on ALLIO.',
   }).catch((e) => console.error('Accept email failed:', e))
 }
 
@@ -363,7 +360,7 @@ export async function declineRequest(bookingId: string, actor: { userId: string;
     greeting: `We're sorry, ${fname(full.guestName)}`,
     intro: `The host can't accommodate this request${reason ? ` (${reason})` : ''}. No payment was taken. Reply to this email and our concierge will suggest similar options for your dates.`,
     blocks: [...summary(full), { type: 'cta', label: 'Explore alternatives', url: `${getAppUrl()}/catalog` }],
-    reason: 'You receive this because you requested a booking on Lux Catalog.',
+    reason: 'You receive this because you requested a booking on ALLIO.',
   }).catch((e) => console.error('Decline email failed:', e))
 }
 
@@ -380,7 +377,7 @@ export async function expireUnansweredRequests(now = new Date()) {
       greeting: `We're sorry, ${fname(b.guestName)}`,
       intro: 'The host did not reply in time, so your request has expired. No payment was taken. Our concierge will gladly help you find something similar.',
       blocks: [...summary(b), { type: 'cta', label: 'Explore alternatives', url: `${getAppUrl()}/catalog` }],
-      reason: 'You receive this because you requested a booking on Lux Catalog.',
+      reason: 'You receive this because you requested a booking on ALLIO.',
     }).catch(() => {})
   }
   return stale.length

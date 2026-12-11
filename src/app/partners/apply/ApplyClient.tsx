@@ -197,7 +197,7 @@ export default function ApplyClient({
     return (
       <StatusCard
         icon={<CheckCircle2 size={22} style={{ color: '#2f6b45' }} />}
-        title="You're on the Lux Catalog team"
+        title="You're on the ALLIO team"
         body="Team accounts don't apply as partners. Partner applications are reviewed in the admin panel."
         cta={{ label: 'Review applications', href: '/admin/applications' }}
       />
@@ -226,7 +226,7 @@ export default function ApplyClient({
     return (
       <StatusCard
         icon={<CheckCircle2 size={22} style={{ color: '#2f6b45' }} />}
-        title="Approved: welcome to Lux Catalog"
+        title="Approved: welcome to ALLIO"
         body="Next, sign your partner agreement, then add your first listing from the partner dashboard."
         cta={{ label: 'Sign your partner agreement', href: '/partners/agreement' }}
       />
@@ -437,7 +437,7 @@ export default function ApplyClient({
       {step === 3 && app && spec && (
         <div className="space-y-4">
           <p className="text-sm" style={text}>
-            Lux Catalog clients trust every partner. Please confirm each commitment.
+            ALLIO clients trust every partner. Please confirm each commitment.
           </p>
           {spec.declarations.map((d) => {
             const on = !!app.declarations?.[d.key]

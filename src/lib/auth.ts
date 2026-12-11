@@ -6,7 +6,7 @@ import { prisma } from '@/lib/prisma'
 import { actionEmail, sendEmail } from '@/lib/email'
 import { getAppUrl } from '@/lib/utils'
 
-// Lux Catalog's own authentication. Users, password hashes (scrypt),
+// ALLIO's own authentication. Users, password hashes (scrypt),
 // sessions and 2FA secrets all live in our Postgres, the only outside
 // services involved are SMTP (to deliver links) and, when configured,
 // Cloudflare Turnstile (bot check on sign-in/up/reset).
@@ -18,7 +18,7 @@ const vercelOrigins = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL]
   .map((h) => `https://${h}`)
 
 export const auth = betterAuth({
-  appName: 'Lux Catalog',
+  appName: 'ALLIO',
   baseURL: process.env.BETTER_AUTH_URL ?? vercelOrigins[0] ?? getAppUrl('http://localhost:3000'),
   trustedOrigins: vercelOrigins,
   secret: process.env.BETTER_AUTH_SECRET,
@@ -36,11 +36,11 @@ export const auth = betterAuth({
     sendResetPassword: async ({ user, url }) => {
       const mail = actionEmail({
         heading: 'Reset your password',
-        body: 'We received a request to reset the password on your Lux Catalog account. This link expires in one hour.',
+        body: 'We received a request to reset the password on your ALLIO account. This link expires in one hour.',
         actionLabel: 'Choose a new password',
         actionUrl: url,
       })
-      await sendEmail({ to: user.email, subject: 'Reset your Lux Catalog password', ...mail })
+      await sendEmail({ to: user.email, subject: 'Reset your ALLIO password', ...mail })
     },
   },
 
@@ -63,7 +63,7 @@ export const auth = betterAuth({
         actionLabel: 'Confirm email',
         actionUrl: url,
       })
-      await sendEmail({ to: user.email, subject: 'Confirm your Lux Catalog email', ...mail })
+      await sendEmail({ to: user.email, subject: 'Confirm your ALLIO email', ...mail })
     },
   },
 
@@ -73,7 +73,7 @@ export const auth = betterAuth({
       // visitor can't register themselves as admin by adding a field.
       role: { type: 'string', required: false, defaultValue: 'customer', input: false },
       phone: { type: 'string', required: false },
-      // Opt-in for the marketing Lux Edit, ticked by the user at sign-up.
+      // Opt-in for the marketing ALLIO Edit, ticked by the user at sign-up.
       marketingConsent: { type: 'boolean', required: false, defaultValue: false },
       consentAt: { type: 'date', required: false, input: false },
     },
@@ -100,7 +100,7 @@ export const auth = betterAuth({
   },
 
   plugins: [
-    twoFactor({ issuer: 'Lux Catalog' }),
+    twoFactor({ issuer: 'ALLIO' }),
     ...(process.env.TURNSTILE_SECRET_KEY
       ? [
           captcha({

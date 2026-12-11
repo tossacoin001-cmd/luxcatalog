@@ -39,10 +39,10 @@ export async function sendSessionReminders(now = new Date()) {
       intro: `${pro?.brandName ?? 'Your professional'} will arrive ${when} at ${time} (Lagos time) for ${b.packageName ?? 'your session'}. If anything has changed, or if they are running late, reply to this email or message our concierge.`,
       blocks: [
         ...summary(b, true),
-        { type: 'paragraph', text: `Who’s coming: ${pro?.brandName ?? 'your professional'}, vetted by Lux Catalog (identity and police character checked).` },
+        { type: 'paragraph', text: `Who’s coming: ${pro?.brandName ?? 'your professional'}, vetted by ALLIO (identity and police character checked).` },
         { type: 'cta', label: 'View your booking', url: `${getAppUrl()}/bookings/${b.reference}` },
       ],
-      reason: 'You receive this because you booked a session on Lux Catalog.',
+      reason: 'You receive this because you booked a session on ALLIO.',
     })
     if (b.listing.ownerId) {
       const owner = await prisma.user.findUnique({ where: { id: b.listing.ownerId }, select: { id: true, email: true, name: true } })
@@ -53,7 +53,7 @@ export async function sendSessionReminders(now = new Date()) {
           greeting: `Your session ${when}, ${fname(owner.name)}`,
           intro: `${b.guestName} is expecting you ${when} at ${time} (Lagos time). Please arrive on time; if you are delayed, tell the guest${b.guestPhone ? ` (${b.guestPhone})` : ''} and our concierge straight away.`,
           blocks: [...summary(b, true), { type: 'cta', label: 'Open your bookings', url: `${getAppUrl()}/admin/bookings` }],
-          reason: 'You receive this because you have a booking on Lux Catalog.',
+          reason: 'You receive this because you have a booking on ALLIO.',
         })
       }
     }
@@ -99,7 +99,7 @@ export async function notifyConcern(concernId: string) {
       greeting: `${k.urgent ? 'Please act now' : 'A guest needs help'}, ${fname(u.name)}`,
       intro: `${full.guestName} reported “${k.label}” on ${full.listing.title}: “${message.trim().slice(0, 600)}”${k.urgent ? ' Contact the guest straight away.' : ''}`,
       blocks: [...summary(full, true), { type: 'paragraph', text: `Guest: ${full.guestName}, ${full.guestEmail}${full.guestPhone ? `, ${full.guestPhone}` : ''}. Paid ${naira(Number(full.amountDue))}.` }, { type: 'cta', label: 'Open needs attention', url: `${getAppUrl()}/admin/bookings?view=attention` }],
-      reason: 'You receive this because you handle bookings on Lux Catalog.',
+      reason: 'You receive this because you handle bookings on ALLIO.',
     })
   }
   await send(full.guestEmail, full.userId, 'booking_concern_received', `We’ve received your report (${full.reference})`, {
@@ -110,7 +110,7 @@ export async function notifyConcern(concernId: string) {
       ? 'We’ve received your report and our team is acting on it now. If you feel unsafe, please call the emergency services first (112), then our concierge.'
       : 'We’ve received your report. Our team will look into it and contact you, usually within a few hours.',
     blocks: [{ type: 'paragraph', text: `What you told us (${k.label}): “${message.trim().slice(0, 600)}”` }, { type: 'cta', label: 'View your booking', url: `${getAppUrl()}/bookings/${full.reference}` }],
-    reason: 'You receive this because you reported a concern on Lux Catalog.',
+    reason: 'You receive this because you reported a concern on ALLIO.',
   })
 }
 

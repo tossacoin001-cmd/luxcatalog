@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   })
   return pageMeta({
     title: listingTitle(listing),
-    description: trimDescription(`${listing.description} Available through Lux Catalog${place ? ` in ${place}` : ''}.`, 155),
+    description: trimDescription(`${listing.description} Available through ALLIO${place ? ` in ${place}` : ''}.`, 155),
     path: `${categoryHrefs[listing.category] ?? '/catalog'}/${listing.slug}`,
     // A listing shared on its own shows its own photo, its name, its price and place.
     image: { path: OG.listing(listing.slug), alt: listing.title },
@@ -289,13 +289,13 @@ export default async function AssetDetailPage({ params }: { params: Promise<{ ca
             {booking ? (
               <div className="text-center space-y-2">
                 <p className="text-[11px] leading-relaxed" style={{ color: '#5e584c', fontFamily: 'var(--font-inter)' }}>
-                  Questions before you book? Ask Lux and a specialist will help if needed.
+                  Questions before you book? Ask ALLIO and a specialist will help if needed.
                 </p>
                 <OpenConcierge
                   className="inline-flex items-center justify-center gap-2 min-h-11 px-4 text-xs tracking-[0.14em] uppercase"
                   style={{ border: '1px solid #14130f', color: '#14130f', fontFamily: 'var(--font-inter)' }}
                 >
-                  <MessageCircle size={14} /> Ask Lux about this
+                  <MessageCircle size={14} /> Ask ALLIO about this
                 </OpenConcierge>
               </div>
             ) : listing.category === 'decor' ? (

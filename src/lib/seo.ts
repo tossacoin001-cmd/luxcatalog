@@ -3,8 +3,10 @@
 // Every address is built from the site address given by the caller, so moving
 // to a new domain means changing one environment variable and nothing else.
 
+import { BRAND } from '@/lib/brand'
+
 export const SITE = {
-  name: 'Lux Catalog',
+  name: BRAND.name,
   city: 'Lagos',
   country: 'Nigeria',
   locale: 'en_NG',
@@ -66,7 +68,7 @@ const CATEGORY_DESCRIPTION: Record<string, string> = {
   real_estate: 'Browse vetted luxury homes in Lagos and across Nigeria: houses and apartments to buy, rent or lease, with real prices and photographs.',
   shortlet: 'Luxury shortlets in Lagos, booked by the night. See real nightly rates, check your dates and reserve a vetted apartment or villa.',
   supercar: 'Supercars for sale and for hire in Lagos, from rare collectibles to chauffeur-driven rentals, with prices and dates you can check.',
-  yacht: 'Yachts for sale, boat cruises and charters, and stays aboard in Lagos. See rates, check dates and enquire with Lux Catalog.',
+  yacht: 'Yachts for sale, boat cruises and charters, and stays aboard in Lagos. See rates, check dates and enquire with ALLIO.',
   decor: 'Statement furniture, lighting and decor pieces for high-end homes in Nigeria, with prices and photographs of every piece.',
   commercial: 'Offices, towers and commercial space in Lagos and Abuja to buy or lease, with real prices and photographs.',
   lifestyle: 'Private jets and luxury experiences arranged from Lagos. Tell us what you have in mind and a specialist will arrange it.',
@@ -113,6 +115,9 @@ export function organizationLd(base: string, opts: { sameAs?: string[]; email?: 
     '@type': 'Organization',
     '@id': `${root}/#organization`,
     name: SITE.name,
+    // The former name, so search engines join the two.
+    alternateName: [BRAND.formerly],
+    slogan: BRAND.tagline,
     url: root,
     logo: `${root}/icons/icon-512.png`,
     description: homeDescription(),
@@ -131,6 +136,7 @@ export function websiteLd(base: string) {
     '@id': `${root}/#website`,
     url: root,
     name: SITE.name,
+    alternateName: [BRAND.formerly],
     inLanguage: 'en',
     publisher: { '@id': `${root}/#organization` },
   }

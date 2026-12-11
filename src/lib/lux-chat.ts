@@ -1,4 +1,4 @@
-// Lux, the chat: the pure rules. A greeting that follows the visitor's own
+// ALLIO, the chat: the pure rules. A greeting that follows the visitor's own
 // hour, questions they can tap, and a reader that turns a plain message into
 // what they want (what, budget, bedrooms, guests, dates). Nothing here talks
 // to the database or a model; the answer is always built from real listings
@@ -21,7 +21,7 @@ export function greeting(hour: number, firstName?: string | null): string {
   const h = Number.isInteger(hour) && hour >= 0 && hour <= 23 ? hour : -1
   const word = h < 0 ? 'Hello' : h >= 5 && h <= 11 ? 'Good morning' : h >= 12 && h <= 16 ? 'Good afternoon' : h >= 17 && h <= 21 ? 'Good evening' : 'Still up'
   const hello = word === 'Still up' ? (name ? `Still up, ${name}?` : 'Still up?') : name ? `${word}, ${name}.` : `${word}.`
-  return `${hello} I’m Lux. What can I help you find today?`
+  return `${hello} I’m ALLIO. What can I help you find today?`
 }
 
 // ---- Tappable questions --------------------------------------------------------

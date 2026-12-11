@@ -20,7 +20,7 @@ export async function notifyListingPending(listingId: string, byUserId: string, 
       greeting: `A listing needs you, ${a.name.split(' ')[0] || 'there'}`,
       intro: `${who} ${kind === 'new' ? 'submitted' : 'changed'} “${listing.title}” (${listing.location}). It stays hidden from customers until you approve it.`,
       blocks: [{ type: 'cta', label: 'Review the listing', url: `${getAppUrl()}/admin/listings` }],
-      reason: 'You receive this because you approve listings on Lux Catalog.',
+      reason: 'You receive this because you approve listings on ALLIO.',
     })
   }
 }

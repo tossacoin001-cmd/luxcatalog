@@ -26,7 +26,7 @@ const mark = () => {
   }
 }
 
-// Lux: a small round monogram that floats at the bottom corner on every screen
+// The concierge button: a small round ALLIO mark that floats at the bottom corner on every screen
 // size. It breathes, a thin brass arc circles it, a soft ring pulses outward,
 // a green dot says someone is here, and after a few seconds it says hello once
 // in the visitor's own time of day. Everything that moves stops for people who
@@ -46,10 +46,19 @@ export default function ConciergeButton() {
     const onOpen = () => setOpen(true)
     window.addEventListener(CONCIERGE_EVENT, onOpen)
     const wait = window.setTimeout(() => setWaited(true), 3500)
+    // The installed app's "Chat with ALLIO" shortcut opens /?chat=1.
+    const fromShortcut = new URLSearchParams(window.location.search).get('chat') === '1'
+    const shortcut = fromShortcut
+      ? window.setTimeout(() => {
+          setWaited(true)
+          setOpen(true)
+        }, 0)
+      : 0
     return () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener(CONCIERGE_EVENT, onOpen)
       window.clearTimeout(wait)
+      window.clearTimeout(shortcut)
     }
   }, [])
 
@@ -116,7 +125,7 @@ export default function ConciergeButton() {
               type="button"
               data-lux-button
               onClick={openChat}
-              aria-label="Chat with Lux"
+              aria-label="Chat with ALLIO"
               className="lux-orb group relative inline-flex items-center justify-center w-16 h-16 active:scale-95 transition-transform"
             >
               {/* A label that slides out on wide screens when the icon is hovered or focused. */}
@@ -125,7 +134,7 @@ export default function ConciergeButton() {
                 className="hidden lg:flex absolute right-12 top-1/2 -translate-y-1/2 h-11 items-center pl-5 pr-9 text-xs tracking-[0.16em] uppercase whitespace-nowrap origin-right scale-x-0 opacity-0 transition-[transform,opacity] duration-500 group-hover:scale-x-100 group-hover:opacity-100 group-focus-visible:scale-x-100 group-focus-visible:opacity-100"
                 style={{ background: '#14130f', color: '#f4f0e8', fontFamily: 'var(--font-inter)' }}
               >
-                Ask Lux
+                Ask ALLIO
               </span>
               <svg viewBox="0 0 64 64" width="64" height="64" className="relative lux-orb-body" aria-hidden focusable="false">
                 {/* Soft rings that drift outward and fade, one after the other. */}
@@ -134,10 +143,12 @@ export default function ConciergeButton() {
                 <circle cx="32" cy="32" r="29" fill="#14130f" />
                 {/* A thin brass arc that circles the disc. */}
                 <circle className="lux-orbit" cx="32" cy="32" r="29.5" fill="none" stroke="#c9a867" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="46 140" />
-                <text x="32" y="42" textAnchor="middle" fontSize="30" fontStyle="italic" fill="#f4f0e8" style={{ fontFamily: 'var(--font-playfair)' }}>
-                  L
-                </text>
-                <rect x="41" y="38" width="4" height="4" fill="#c9a867" transform="rotate(45 43 40)" />
+                {/* The ALLIO keyhole A, drawn small. */}
+                <g transform="translate(32 33) scale(0.5) translate(-32 -32)">
+                  <path d="M9 55L28 9H36L55 55H45L32 21L19 55Z" fill="#f4f0e8" />
+                  <circle cx="32" cy="38" r="5.2" fill="#c9a867" />
+                  <path d="M30.2 40L33.8 40L36.2 51L27.8 51Z" fill="#c9a867" />
+                </g>
                 {/* Someone is here. */}
                 <circle cx="52" cy="13" r="5" fill="#14130f" />
                 <circle className="lux-dot" cx="52" cy="13" r="3.2" fill="#5fae7a" />

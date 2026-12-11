@@ -56,7 +56,7 @@ export default async function ProfilePage() {
       <AdminNavbar role={role} />
       <div className="pt-32 pb-10 px-6 md:px-12" style={{ borderBottom: '1px solid rgba(20,19,15,0.14)' }}>
         <div className="max-w-3xl mx-auto">
-          <p className="text-xs tracking-[0.3em] uppercase mb-4" style={gold}>{role === 'team' ? 'Lux Catalog team' : 'Administration'}</p>
+          <p className="text-xs tracking-[0.3em] uppercase mb-4" style={gold}>{role === 'team' ? 'ALLIO team' : 'Administration'}</p>
           <h1 className="text-4xl" style={{ fontFamily: 'var(--font-playfair)', color: '#14130f' }}>{user?.name ?? 'My Profile'}</h1>
           <p className="mt-2 text-sm" style={muted}>{user?.email}</p>
         </div>

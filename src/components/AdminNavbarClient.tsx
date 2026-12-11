@@ -25,7 +25,7 @@ export default function AdminNavbarClient({ links, badge }: { links: NavLink[]; 
         <div className="flex items-center gap-8">
           <Link href="/admin" className="flex items-baseline gap-2">
             <span style={{ fontFamily: 'var(--font-playfair)', color: '#14130f', fontSize: '1.1rem' }}>
-              Lux Catalog
+              ALLIO
             </span>
             <span
               className="text-[11px] tracking-[0.2em] uppercase px-2 py-0.5"

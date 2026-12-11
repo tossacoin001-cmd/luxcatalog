@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { getSessionCookie } from 'better-auth/cookies'
+import { oldHostRedirect } from '@/lib/brand'
+import { getAppUrl } from '@/lib/utils'
 
 // Optimistic gate only: bounces visitors with no session cookie to sign-in
 // before rendering protected pages. It does not validate the session, every
@@ -16,6 +18,11 @@ export function proxy(req: NextRequest) {
   } catch {
     return new NextResponse('Bad request', { status: 400 })
   }
+  // The old address (OLD_HOSTS in brand.ts) sends people to the same page on
+  // the site address, permanently, once that address is the new domain. The
+  // API, payment webhook included, is outside this proxy and never moves.
+  const moved = oldHostRedirect(req.headers.get('host'), getAppUrl(), pathname + search)
+  if (moved) return NextResponse.redirect(moved, 308)
   if (!PROTECTED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
     return NextResponse.next()
   }
