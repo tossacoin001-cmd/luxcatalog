@@ -13,7 +13,12 @@ export function cn(...inputs: ClassValue[]) {
 const BOM = String.fromCharCode(0xfeff)
 
 export function getAppUrl(fallback: string = BRAND.url): string {
-  const raw = process.env.NEXT_PUBLIC_APP_URL || fallback
+  // A preview deployment (before the real domain is connected) uses its own
+  // address, so its links, canonical tags and payment returns stay on the preview.
+  const env = process.env.NEXT_PUBLIC_VERCEL_ENV || process.env.VERCEL_ENV
+  const host = process.env.NEXT_PUBLIC_VERCEL_URL || process.env.VERCEL_URL
+  const preview = env === 'preview' && host ? `https://${host}` : ''
+  const raw = process.env.NEXT_PUBLIC_APP_URL || preview || fallback
   return (raw.startsWith(BOM) ? raw.slice(1) : raw).trim()
 }
 

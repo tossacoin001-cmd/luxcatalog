@@ -97,7 +97,7 @@ export default function InstallApp() {
           <section key={p} data-platform={p} aria-labelledby={`install-${p}`}>
             <h2 id={`install-${p}`} className="text-2xl" style={{ fontFamily: 'var(--font-playfair)', color: '#14130f' }}>
               {STEPS[p].title}
-              {p === platform && <span className="ml-3 text-sm align-middle" style={{ color: '#7a5c24', ...sans }}>your device</span>}
+              {p === platform && <span className="block sm:inline sm:ml-3 text-sm sm:align-middle" style={{ color: '#7a5c24', ...sans }}>Your device</span>}
             </h2>
             <ol className="mt-4 flex flex-col gap-3 list-decimal pl-5 text-base leading-relaxed" style={{ color: '#3d3a33', ...sans }}>
               {STEPS[p].steps.map((s) => (
