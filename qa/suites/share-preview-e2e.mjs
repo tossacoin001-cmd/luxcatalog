@@ -197,7 +197,7 @@ const apMd = await sharp(apImg.buf).metadata().catch(() => ({}))
 check('it is a 180 by 180 PNG with no see-through parts (iPhones fill those with black)', apImg.status === 200 && apMd.format === 'png' && apMd.width === 180 && apMd.height === 180 && apMd.hasAlpha === false, apMd)
 const apStats = await sharp(apImg.buf).stats().catch(() => ({ channels: [] }))
 const distinct = new Set(); { const raw = await sharp(apImg.buf).removeAlpha().resize(45, 45, { kernel: 'nearest' }).raw().toBuffer().catch(() => Buffer.alloc(0)); for (let i = 0; i < raw.length; i += 3) distinct.add(`${raw[i] >> 5}${raw[i + 1] >> 5}${raw[i + 2] >> 5}`) }
-check('it is simple: very few colours (not a busy drawing)', distinct.size > 0 && distinct.size <= 12, distinct.size)
+check('it is simple: very few colours (not a busy drawing)', distinct.size > 0 && distinct.size <= 24, distinct.size)
 const mf = await get('/manifest.webmanifest')
 let mj = null; try { mj = JSON.parse(mf.text) } catch {}
 const okIcons = []

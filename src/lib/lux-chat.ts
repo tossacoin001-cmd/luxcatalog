@@ -268,7 +268,7 @@ export function readMessage(input: unknown, today: string): Read {
   if (/\b(pay|payment|card|transfer|deposit|invoice)\b/.test(t)) asks.add('payment')
   if (/\b(cancel|cancellation|refund|change my booking)\b/.test(t)) asks.add('cancel')
   if (/\b(list (my|our)|become a partner|partner with|i own a|my property|host with you|sell through)\b/.test(t)) asks.add('partner')
-  if (/\b(what is lux|who are you|about (you|lux)|what do you (do|sell|offer))\b/.test(t)) asks.add('about')
+  if (/\b(what is (lux|allio)|who are you|about (you|lux|allio)|what do you (do|sell|offer))\b/.test(t)) asks.add('about')
   if (/\b(safe|security|safety|secure|trust|legit|scam)\b/.test(t)) asks.add('safety')
   out.asks = [...asks]
   return out

@@ -113,7 +113,7 @@ console.log('7. Agreement')
 const req = requiredAgreements('service_professional').map((a) => a.key)
 check('service professionals sign master + services schedule', JSON.stringify(req) === JSON.stringify(['master', 'schedule_services']), req)
 const sch = agreementByKey('schedule_services')!
-check('schedule titled "Schedule H: Private Services", v1.0, awaiting legal review', sch?.title === 'Schedule H: Private Services' && sch.version === '1.0' && sch.reviewed === false, sch?.title)
+check('schedule titled "Schedule H: Private Services", v2.0, awaiting legal review', sch?.title === 'Schedule H: Private Services' && sch.version === '2.0' && sch.reviewed === false, sch?.title)
 const body = JSON.stringify(sch?.clauses ?? [])
 check('zero tolerance for sexual misconduct', /sexual/i.test(body) && /immediately/i.test(body))
 check('no photos or posting about clients or homes', /photograph/i.test(body) && /social media/i.test(body))

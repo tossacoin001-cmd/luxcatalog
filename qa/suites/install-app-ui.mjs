@@ -38,13 +38,33 @@ check('Chrome read the manifest without errors', (manifest.errors ?? []).length 
 check('the service worker is registered for the whole site', await ev(`navigator.serviceWorker.getRegistration('/').then((r) => !!r && r.scope === location.origin + '/')`))
 check('the service worker controls the page', await ev('!!navigator.serviceWorker.controller'))
 
+// The page's offline switch does not reach the service worker's own network,
+// so the worker is switched through the browser connection as well.
+async function workerOffline(offline) {
+  const info = await (await fetch('http://127.0.0.1:9383/json/version')).json()
+  const bws = new WebSocket(info.webSocketDebuggerUrl); await new Promise((r) => (bws.onopen = r))
+  let n = 0; const waiting = new Map()
+  bws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id) } }
+  const call = (method, params = {}, sessionId) => new Promise((r) => { const i = ++n; waiting.set(i, r); bws.send(JSON.stringify({ id: i, method, params, ...(sessionId ? { sessionId } : {}) })) })
+  const targets = (await call('Target.getTargets')).result.targetInfos
+  const sw = targets.find((x) => x.type === 'service_worker' && /\/sw\.js$/.test(x.url))
+  if (!sw) { bws.close(); return false }
+  const { sessionId } = (await call('Target.attachToTarget', { targetId: sw.targetId, flatten: true })).result
+  await call('Network.enable', {}, sessionId)
+  await call('Network.emulateNetworkConditions', { offline, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }, sessionId)
+  if (offline) globalThis.__swBws = bws; else bws.close()
+  return true
+}
+
 console.log('2. Offline')
+check('the service worker is reachable for the offline test', await workerOffline(true))
 await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
 await load('/catalog/never-visited-' + Date.now())
 const offText = await ev('document.body.innerText')
 check('a page never visited opens the offline page, not the browser error', /offline|connection/i.test(offText ?? '') && /ALLIO/.test(offText ?? ''), (offText ?? '').slice(0, 120))
 await shot('install-offline.jpg')
 await send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
+await workerOffline(false); globalThis.__swBws?.close()
 
 console.log('3. Get the app page')
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'

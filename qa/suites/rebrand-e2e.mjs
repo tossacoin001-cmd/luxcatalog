@@ -23,7 +23,8 @@ const metaProp = (h, k) => ((head(h).match(new RegExp(`<meta[^>]*property="${k}"
 const ld = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => { try { const j = JSON.parse(m[1]); return j['@graph'] ?? [j] } catch { return [] } })
 // The old name as a person would read it: whole word, case-sensitive, so code
 // names in the page scripts (LuxChat, lux-cart) do not count.
-const oldName = (h) => [...new Set((h.match(/[^\s"'<>]{0,20}(?:\bLux\b|\bLUX\b(?!-)|LuxCatalog)[^"'<>]{0,25}|luxcatalog\.vercel\.app/g) ?? []).filter((s) => !/formerly Lux Catalog|"Lux Catalog"\]|Lux Test/.test(s)))]
+const stripFormerName = (h) => h.replace(/alternateName\\*"\s*:\s*\[[^\]]*\]/g, '')
+const oldName = (h) => [...new Set((stripFormerName(h).match(/[^\s"'<>]{0,20}(?:\bLux\b|\bLUX\b(?!-)|LuxCatalog)[^"'<>]{0,25}|luxcatalog\.vercel\.app/g) ?? []).filter((s) => !/formerly Lux Catalog|"Lux Catalog"\]|Lux Test/.test(s)))]
 // a raw request with any Host header (fetch will not send a custom Host)
 const raw = (path, host, method = 'GET', body = '', headers = {}) => new Promise((res, rej) => {
   const u = new URL(BASE)
@@ -69,7 +70,8 @@ console.log('3. The old address moves people to the new one')
 for (const path of ['/', '/catalog/real-estate?budget=5000000', '/terms']) {
   const r = await raw(path, OLD_HOST)
   check(`${OLD_HOST}${path} answers 308 (permanent, keeps the method)`, r.status === 308, r.status)
-  check(`${OLD_HOST}${path} goes to the same path on the site address`, r.location === new URL(path, BASE).href, r.location)
+  // The local server is itself on the site address, so Next shortens a same-site Location to its path; on the real domain it is absolute (brand-unit checks that).
+  check(`${OLD_HOST}${path} goes to the same path on the site address`, r.location === new URL(path, BASE).href || r.location === path, r.location)
 }
 const here = await raw('/', new URL(BASE).host)
 check('the site address itself is not redirected (no loop)', here.status === 200, here.status)

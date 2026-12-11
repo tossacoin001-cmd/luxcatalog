@@ -56,6 +56,7 @@ for (const [label, w] of [['phone', 390], ['desktop', 1280]]) {
   check(`${label}: the page links its tab icon and Apple icon`, icons.some((h) => /icon|favicon/.test(h)) && icons.some((h) => /apple-icon/.test(h)), icons)
   const theme = await ev(`document.querySelector('meta[name="theme-color"]')?.content ?? null`)
   check(`${label}: the browser bar colour matches the brand ground`, !theme || /^#(f4f0e8|14130f)$/i.test(theme), theme)
+  await ev(`window.scrollTo(0, innerHeight * 1.2)`); await sleep(5000)
   const chat = await ev(`(() => { const b = [...document.querySelectorAll('button,a')].find((e) => /chat with/i.test(e.getAttribute('aria-label') || e.innerText || '')); return b ? (b.getAttribute('aria-label') || b.innerText).trim() : null })()`)
   check(`${label}: the concierge button reads "Chat with ALLIO"`, chat === 'Chat with ALLIO', chat)
   const foot = await ev(`(() => { const f = document.querySelector('footer'); return f ? f.innerText : '' })()`)
