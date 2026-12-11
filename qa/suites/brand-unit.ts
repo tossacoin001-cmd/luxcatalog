@@ -16,6 +16,7 @@ type Brand = {
   isBookingReference: (ref: unknown) => boolean
   BOOKING_PREFIX: string
   LEGACY_BOOKING_PREFIXES: readonly string[]
+  oldHostRedirect: (host: string | null, appUrl: string, pathAndQuery: string) => string | null
 }
 async function main() {
 const brand = await load<Brand>('../../src/lib/brand')
@@ -135,6 +136,18 @@ for (const [app, fx] of [['src/app/favicon.ico', 'favicon.ico'], ['src/app/icon.
 const ogImg = read('src/lib/og-image.ts')
 check('listing previews draw the ALLIO mark in the corner, taken from brand.ts', /from '@\/lib\/brand'/.test(ogImg) && !/Lux/.test(ogImg))
 check('fixtures are in place (16, 32, 48 favicon; og under 300 KB)', existsSync(join(F, 'favicon.ico')) && readFileSync(join(F, 'favicon.ico')).readUInt16LE(4) === 3 && statSync(join(F, 'og.png')).size < 300_000)
+
+console.log('11. The old address forwards only once the new domain is live')
+if (brand) {
+  const r = brand.oldHostRedirect
+  check('old address, site set to the new domain: forwards to the same path and query', r('luxcatalog.vercel.app', 'https://allioprivate.com', '/catalog/yacht?budget=5') === 'https://allioprivate.com/catalog/yacht?budget=5', r('luxcatalog.vercel.app', 'https://allioprivate.com', '/catalog/yacht?budget=5'))
+  check('old address, site still set to the old address (domain not bought yet): no forwarding', r('luxcatalog.vercel.app', 'https://luxcatalog.vercel.app', '/') === null)
+  check('the payment webhook is never forwarded', r('luxcatalog.vercel.app', 'https://allioprivate.com', '/api/paystack/webhook') === null)
+  check('the new address and preview addresses are never forwarded', r('allioprivate.com', 'https://allioprivate.com', '/') === null && r('luxcatalog-git-x.vercel.app', 'https://allioprivate.com', '/') === null)
+  check('the host is matched without its port and case', r('LuxCatalog.Vercel.App:443', 'https://allioprivate.com', '/') === 'https://allioprivate.com/')
+  check('no host header: no forwarding', r(null, 'https://allioprivate.com', '/') === null)
+  check('a trailing slash on the site address does not double up', r('luxcatalog.vercel.app', 'https://allioprivate.com/', '/terms') === 'https://allioprivate.com/terms')
+}
 
 console.log(`${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)

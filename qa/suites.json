@@ -43,7 +43,8 @@
     "share-preview-e2e",
     "auth-e2e",
     "ratelimit-e2e",
-    "rebrand-e2e"
+    "rebrand-e2e",
+    "install-app-e2e"
   ],
   "ui": [
     "phase-a-ui",
@@ -66,6 +67,7 @@
     "lux-chat-ui",
     "budget-ui",
     "a11y-polish-ui",
-    "rebrand-ui"
+    "rebrand-ui",
+    "install-app-ui"
   ]
 }
